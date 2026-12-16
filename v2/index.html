@@ -1,315 +1,2531 @@
 <!doctype html>
-<html lang="it"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><link rel="manifest" href="manifest.webmanifest">
-<title>La tua finanza · V2</title>
-<style>
-:root{--bg:#0b1220;--p:#121d2e;--p2:#18263a;--line:#26364d;--txt:#edf3fb;--muted:#9aabc1;--green:#42c99a;--blue:#6ea8ff;--gold:#e8bd68;--red:#ff7777}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b1220,#101a2a 50%,#0b1220);color:var(--txt);font:15px system-ui;padding-bottom:90px}
-.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px 20px}header{padding:22px 2px 12px;display:flex;justify-content:space-between;align-items:center}h1{font-size:21px;margin:0}header p,.muted,small{color:var(--muted)}header p{font-size:12px;margin:4px 0}.pill,.tag{border:1px solid var(--line);border-radius:99px;padding:6px 9px;color:var(--green);font-size:10px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:center;background:#101a2af2;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
-nav button{background:none;border:0;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:60px;padding:5px}nav button.active{color:var(--green)}nav b{font-size:18px}
-.panel{background:linear-gradient(145deg,var(--p),#142136);border:1px solid var(--line);border-radius:17px;padding:16px;margin:11px 0}.hero{background:linear-gradient(135deg,#183d47,#14263a 70%)}.eyebrow{font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.big{font-size:32px;font-weight:750;margin:5px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{background:#ffffff08;border:1px solid #ffffff0d;border-radius:12px;padding:11px}.metric strong{display:block;font-size:18px;margin-top:5px}
-.section{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 8px}.section h2{font-size:16px;margin:0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff10}.row:last-child{border:0}.row small{display:block;margin-top:3px}.amount{font-weight:700;white-space:nowrap}.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.primary{background:var(--green);color:#082019;border:0;border-radius:11px;padding:11px 14px;font-weight:700}.secondary{background:var(--p2);border:1px solid var(--line);color:var(--txt);border-radius:11px;padding:9px 12px;font-size:12px}.danger{color:var(--red)}input,select,textarea{width:100%;background:#0d1726;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px}textarea{min-height:75px}label{display:block;color:var(--muted);font-size:12px;margin:11px 0 5px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions{display:flex;gap:8px;flex-wrap:wrap}.notice{font-size:12px;line-height:1.5;color:var(--muted);background:#ffffff08;border-radius:11px;padding:11px;margin-top:11px}.empty{text-align:center;padding:22px;color:var(--muted);font-size:13px}.bar{height:7px;background:#ffffff12;border-radius:99px;overflow:hidden;margin-top:7px}.bar span{display:block;height:100%;background:var(--green)}.modalback{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:10}.modal{width:min(760px,100%);max-height:92vh;overflow:auto;background:#111d2e;border:1px solid var(--line);border-radius:20px 20px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#e8f7f1;color:#10251e;padding:10px 15px;border-radius:99px;display:none;z-index:20;font-weight:650}
-@media(min-width:600px){.app{padding-left:24px;padding-right:24px}.modalback{align-items:center}.modal{border-radius:20px;max-width:560px}}
-input,select,.formgrid>*{min-width:0}button{margin-top:5px}.row{flex-wrap:wrap}nav button{font-size:clamp(9px,2.7vw,12px);padding-inline:1px} .panel{overflow-wrap:anywhere}body{background:#09121f;font-variant-numeric:tabular-nums;padding-bottom:115px}header{padding-top:18px}h1{font-size:20px}.hero{background:linear-gradient(125deg,#104744,#132b42 85%);padding:22px;border-radius:22px}.big{font-size:clamp(32px,10vw,54px);letter-spacing:-1px;margin:6px 0}.panel{margin:12px 0;padding:17px;border-radius:19px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 0}.duo b{display:block;font-size:19px;margin-top:4px}.duo div{border-top:1px solid #ffffff30;padding-top:12px}summary{cursor:pointer;font-weight:650}small{display:block;line-height:1.55}button{cursor:pointer}nav button{flex:1;max-width:110px;min-width:0}nav [data-tab=add] b{color:#082e27;background:var(--green);border-radius:50%;width:28px;line-height:28px}nav{align-items:center}h2{font-size:19px}.primary{margin-top:12px}.row{gap:7px}.modal{max-height:88dvh;overflow:auto}input,select{font-size:16px;max-width:100%}.hero small{color:#c4dfdf}.tag{color:#8debc6;font-size:11px;letter-spacing:1.5px;font-weight:700}.line{display:flex;justify-content:space-between;gap:8px;margin:13px 0}.line b{white-space:nowrap}progress{width:100%;accent-color:var(--green);height:9px}.notice{margin:12px 0}button.secondary{padding:10px}header button{font-size:12px} 
-</style></head><body><div class="app"><header><div><h1>La tua finanza</h1><p>Versione 2.2</p></div><button class="secondary" onclick="go('settings')">⚙ Impostazioni</button></header><main id="view"></main></div>
-<nav><button data-tab="home" class="active"><b>⌂</b>Home</button><button data-tab="activity"><b>↕</b>Movimenti</button><button data-tab="add"><b>＋</b>Registra</button><button data-tab="wallets"><b>◫</b>Portafogli</button><button data-tab="plan"><b>✧</b>Consigli</button></nav><div class="toast" id="toast"></div><div id="modalRoot"></div>
-<script>
-const euro=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(Number(n)||0),today=()=>data.clock||iso(new Date()),uid=()=>crypto.randomUUID();
-const seed={version:21,profile:{initial:0,payDay:27,cashBuffer:200},wallets:[
-{id:'food',name:'Alimentari',icon:'🛒',kind:'periodic',target:300,balance:0,period:'monthly',priority:2},
-{id:'emergency',name:'Fondo emergenze',icon:'🛟',kind:'saving',target:6000,balance:0,priority:1},
-{id:'invest',name:'Investimenti',icon:'📈',kind:'saving',target:0,balance:0,priority:3},
-{id:'deposit',name:'Conto deposito',icon:'🏦',kind:'saving',balance:0,target:0,priority:4},
-{id:'travel',name:'Vacanze e viaggi',icon:'✈️',kind:'goal',target:1500,balance:0,priority:5}
-],transactions:[],recurring:[],cycles:[]};
-let sim=localStorage.pfm_mode==='lab',data=load(),tab='home';
-function upgrade(x){
- if(x.version===21){
- let last=x.transactions.filter(t=>t.type==='income'&&t.category==='Stipendio').sort((a,b)=>b.date.localeCompare(a.date))[0]
- if(last){x.start=last.date;x.ref=last.date.slice(0,7);x.marker=last.id;x.migrated=true}
- }
- x.version=22
- x.profile={low:8,aim:10,high:13,weights:[[60,20,15,5],[40,25,25,10],[15,30,45,10]],...x.profile}
- if(!x.wallets.some(w=>w.id==='fun'))x.wallets.push({id:'fun',name:'Svago',icon:'🎟️',target:200,kind:'fun',balance:0,priority:99})
- return x
-}
-function load(){return upgrade(JSON.parse(localStorage.getItem(sim?'pfm_lab':'pfm_v22')||localStorage.pfm_v21||'null')||structuredClone(seed))}
-function save(){if((localStorage.pfm_mode==='lab')!==sim)throw Error('Modalità cambiata in altra scheda. Ricarica');localStorage.setItem(sim?'pfm_lab':'pfm_v22',JSON.stringify(data))}
-function by(id){return data.wallets.find(w=>w.id===id)}
-function plus(s,n){let d=date(s);d.setDate(d.getDate()+n);return iso(d)}
-function span(a,b){return Math.round((date(b)-date(a))/86400000)}
-function nextPay(){
- let day=data.profile.payDay,x=shift(today(),0,day)
- let expected=data.ref?shift(data.ref+'-01',1,day):x>today()?x:shift(today(),1,day)
- return expected<=today()?shift(today(),1,day):expected
-}
-function late(){return data.ref&&shift(data.ref+'-01',1,data.profile.payDay)<=today()}
-function days(){return Math.max(1,span(today(),nextPay()))}
-function start(){return data.start||shift(nextPay(),-1,data.profile.payDay)}
-function period(t){return t.date>=start()&&(!data.marker||t.date>start()||data.transactions.indexOf(t)>=data.transactions.findIndex(u=>u.id===data.marker))}
-function foodTx(w,t){return t.type==='expense'&&(t.wallet===w.id||w.id==='food'&&t.category==='Alimentari')}
-function spent(w){return sum(data.transactions.filter(t=>period(t)&&foodTx(w,t)),t=>ct(t.amount))}
-function budget(w){return Math.max(0,ct(w.target)-spent(w)-ct(w.balance)-(w.over||0))}
-function funRoom(){return Math.max(0,ct(by('fun').target)-sum(data.transactions.filter(t=>period(t)&&t.wallet==='fun'&&t.type==='transfer'&&!t.back),t=>ct(t.amount)))}
-function amend(w,n){
- for(let c of data.cycles)c.left[w.id]=0
- if(n)data.cycles.at(-1).left[w.id]=n
-}
-function receive(t,f){
- let salary=t.category==='Stipendio',extra=salary?ct(+f.extra||0):0
- if(salary){
- if(data.start&&t.date<data.start)return alert('Data precedente al ciclo aperto')
- if(!/^\d{4}-\d\d$/.test(f.ref)||f.ref<=(data.ref||'')||extra>=ct(t.amount)||shift(f.ref+'-01',1,data.profile.payDay)<=t.date)return alert('Verifica mensilità, duplicati e quota aggiuntiva')
- if(by('fun').balance&&!confirm('Hai riportato sul conto il residuo Svago di '+euro(by('fun').balance)+'? Conferma per registrare il rientro e aprire il ciclo.'))return
- if(by('fun').balance)transfer(by('fun'),ct(by('fun').balance),true,t.date)
- for(let w of data.wallets){
- if(w.kind==='periodic'){w.over=Math.max(0,spent(w)-ct(w.target));amend(w,0)}
- if(w.id==='fun')amend(w,0)
- }
- delete data.migrated;data.start=t.date;data.marker=t.id;data.ref=t.ref=f.ref;t.amount-=extra/100;t.amount=ct(t.amount)/100
- }
- data.transactions.push(t)
- if(extra)data.transactions.push({...t,id:uid(),category:f.special,description:f.special,amount:extra/100})
- createPlan(t,extra);done();go('plan')
-}
-function createPlan(t,extra=0){
- let amount=ct(t.amount)+extra,p=data.profile,available=Math.max(0,free()-totalPlan()),pool=Math.min(amount,available),left={}
- function put(w,n){let a=Math.min(pool,Math.max(0,Math.round(n)));left[w.id]=(left[w.id]||0)+a;pool-=a}
- for(let w of [...data.wallets].sort((a,b)=>a.priority-b.priority))if(w.kind==='periodic')put(w,budget(w)-pending(w))
- let margin=available-(Math.min(amount,available)-pool),d=days()
- let rate=Math.min(ct(p.high),Math.max(ct(p.low),Math.floor(margin/(3*d))))
- if(rate>=ct(p.aim))rate=Math.min(rate,ct(p.aim)+Math.floor(Math.max(0,margin-4*d*ct(p.aim))/(6*d)))
- let hold=Math.min(margin,d*rate)
- pool=Math.min(pool,margin-hold)
- if(t.category==='Stipendio')put(by('fun'),Math.min(funRoom(),Math.floor(pool/3)))
- let e=by('emergency'),progress=(ct(e.balance)+pending(e))/Math.max(1,ct(e.target||6000))
- let stage=progress<.5?0:progress<.85?1:2
- let weights=p.weights[stage],ids=['emergency','deposit','invest','travel']
- let ws=data.wallets.filter(w=>!['fun','periodic'].includes(w.kind))
- let gap=w=>w.target?Math.max(0,ct(w.target-w.balance)-pending(w)-(left[w.id]||0)):Infinity
- let weight=w=>(weights[ids.indexOf(w.id)]??5)*(w.deadline&&span(today(),w.deadline)<=90?1.5:1)
- while(pool){
- let eligible=ws.filter(w=>gap(w)>0&&weight(w)>0)
- if(!eligible.length)break
- let base=pool,total=sum(eligible,weight)
- for(let w of eligible){let a=Math.min(gap(w),Math.round(base*weight(w)/total));put(w,a);base-=a;total-=weight(w)}
- }
- data.ceiling=undefined
- data.cycles.push({id:t.id,date:t.date,left,amount,stage,hold,category:t.category+(extra?' + mensilità aggiuntiva':'')})
-}
-function sum(a,f){return a.reduce((s,x)=>s+f(x),0)}
-function month(d=today()){return d.slice(0,7)}
-function txMonth(){return data.transactions.filter(t=>month(t.date)===month())}
-function income(){return sum(txMonth().filter(t=>t.type==='income'),t=>t.amount)}
-function expenses(){return sum(txMonth().filter(t=>t.type==='expense'&&!t.partner),t=>t.amount)}
-function fmt(d){return new Date(d+'T12:00:00').toLocaleDateString('it-IT')}
-function toast(s){let e=document.getElementById('toast');e.textContent=s;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){document.querySelector('header p').textContent='2.2 · '+(sim?'SIMULAZIONE · '+fmt(today()):'Conto personale');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));let v=document.getElementById('view');v.innerHTML=({add:addView,home:homeView,activity:activityView,wallets:walletView,plan:planView,settings:settingsView})[tab]();if(tab==="activity")renderActivity()}
-function go(t){tab=t;render();window.scrollTo(0,0)}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
-function wallet(w){let p=w.target>0?Math.min(100,w.balance/w.target*100):0;return `<div class="panel"><div class="row"><div><b>${esc(w.icon)} ${esc(w.name)}</b><small>${({periodic:'Budget periodico',fun:'Limite per ciclo',saving:'Risparmio accumulativo',goal:'Obiettivo dedicato'})[w.kind]} · ${w.target?('Target '+euro(w.target)): 'senza target'}</small></div><b>${euro(w.balance)}</b></div>${w.target?`<div class="bar"><span style="width:${p}%"></span></div>`:''}</div>`}
-function txrow(t){let sign=t.type==='income'?'+':t.type==='expense'?'−':'⇄',cl=t.type==='income'?'green':t.type==='expense'?'red':'gold';return `<div class="row"><div><b>${esc(t.description)}</b><small>${fmt(t.date)} · ${esc(t.category||'Altro')} · ${t.type==='transfer'?'Trasferimento':t.type==='income'?'Entrata':'Spesa'}</small></div><span class="amount ${cl}">${sign} ${euro(t.amount)}</span></div>`}
-function activityView(){return `<div class="section"><h2>Cronologia movimenti</h2></div><div class="formgrid"><div><label>Tipo</label><select id="fType" onchange="renderActivity()"><option value="all">Tutti</option><option value="income">Entrate</option><option value="expense">Spese</option><option value="transfer">Trasferimenti</option></select></div><div><label>Categoria</label><select id="fCat" onchange="renderActivity()"><option value="all">Tutte</option>${[...new Set(data.transactions.map(t=>t.category).filter(Boolean))].map(c=>`<option>${esc(c)}</option>`).join('')}</select></div><div><label>Dal</label><input id="fFrom" type="date" onchange="renderActivity()"></div><div><label>Al</label><input id="fTo" type="date" onchange="renderActivity()"></div></div><div id="activityRows" class="panel"></div><div id="activityTotals" class="notice"></div>`}
-function renderActivity(){let type=document.getElementById('fType')?.value||'all',cat=document.getElementById('fCat')?.value||'all',from=document.getElementById('fFrom')?.value||'',to=document.getElementById('fTo')?.value||'';let a=data.transactions.filter(t=>(type==='all'||t.type===type)&&(cat==='all'||t.category===cat)&&(!from||t.date>=from)&&(!to||t.date<=to)).sort((x,y)=>y.date.localeCompare(x.date));let inc=sum(a.filter(t=>t.type==='income'),t=>t.amount),out=sum(a.filter(t=>t.type==='expense'&&!t.partner),t=>t.amount);document.getElementById('activityRows').innerHTML=a.map(t=>txrow(t.partner?{...t,description:"Compagna · "+t.description}:t)).join('')||'<div class="empty">Nessun movimento per i filtri selezionati.</div>';document.getElementById('activityTotals').innerHTML=`Entrate: <b class="green">${euro(inc)}</b> · Spese: <b>${euro(out)}</b>`}
-function walletView(){return `<div class="section"><h2>I tuoi portafogli</h2><button class="primary" onclick="openWallet()">＋ Crea</button></div>${data.wallets.map(w=>wallet(w)+`<div class="actions"><button class="secondary" onclick="openWallet('${w.id}')">Modifica</button><button class="secondary" onclick="openTx('transfer','${w.id}')">Registra versamento</button></div>`).join('')}`}
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#faf7f0" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>La tua finanza · V2.3</title>
+    <link rel="icon" href="icon-192.png" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        --paper: #faf7f0;
+        --ink: #092819;
+        --muted: #51665a;
+        --card: #fffefa;
+        --soft: #e6f1e4;
+        --line: #dce4dc;
+        --accent: #144f31;
+        --on: #fff;
+        --red: #af372c;
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          15px/1.45 system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+        padding-bottom: calc(114px + env(safe-area-inset-bottom));
+      }
+      body[data-theme="sage"] {
+        --paper: #e9eee5;
+        --accent: #46643e;
+      }
+      body[data-theme="dark"] {
+        color-scheme: dark;
+        --paper: #0e1925;
+        --ink: #f2f7ff;
+        --muted: #b8c8d7;
+        --card: #192a3c;
+        --soft: #23394c;
+        --line: #415267;
+        --accent: #abd8fb;
+        --on: #092138;
+        --red: #ffafa2;
+      }
+      @media (prefers-color-scheme: dark) {
+        body[data-theme="auto"] {
+          color-scheme: dark;
+          --paper: #0e1925;
+          --ink: #f2f7ff;
+          --muted: #b8c8d7;
+          --card: #192a3c;
+          --soft: #23394c;
+          --line: #415267;
+          --accent: #abd8fb;
+          --on: #092138;
+          --red: #ffafa2;
+        }
+      }
+      .app,
+      nav {
+        max-width: 620px;
+        margin: auto;
+      }
+      .app {
+        padding: env(safe-area-inset-top) 15px 20px;
+      }
+      button,
+      input,
+      select {
+        color: inherit;
+        font: inherit;
+        min-width: 0;
+      }
+      button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 9px 5px;
+        font-weight: 600;
+      }
+      button:disabled {
+        opacity: 0.68;
+      }
+      button:active {
+        transform: scale(0.98);
+      }
+      button svg {
+        vertical-align: middle;
+      }
+      header,
+      .section,
+      .actions,
+      .row,
+      .item,
+      .line,
+      .pair,
+      .cta,
+      .insight,
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        justify-content: space-between;
+      }
+      header {
+        padding-top: 10px;
+      }
+      .date {
+        text-align: left;
+        margin-right: auto;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .date:first-letter {
+        text-transform: uppercase;
+      }
+      .date small {
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+      h1 {
+        font-size: clamp(23px, 6.6vw, 32px);
+        letter-spacing: -0.7px;
+        margin: 6px 0 15px;
+      }
+      h2 {
+        font-size: 19px;
+        margin: 21px 0 12px;
+      }
+      .section h2 {
+        margin: 8px 0;
+      }
+      small,
+      .muted,
+      label {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 400;
+      }
+      .bank,
+      .panel,
+      .tile,
+      nav {
+        box-shadow:
+          0 6px 17px #4429030c,
+          0 1px 3px #4429030c;
+        border-radius: 22px;
+        background: var(--card);
+      }
+      .bank {
+        color: white;
+        background: #154529 url("foglie.svg") center/cover;
+        padding: 17px 19px;
+        margin: 0 0 14px;
+        box-shadow: 0 6px 15px #153d2026;
+      }
+      .bank.plain {
+        background-image: none;
+      }
+      .bank button:first-child {
+        width: 100%;
+        display: block;
+        text-align: left;
+        padding: 0;
+        font-size: 17px;
+        font-weight: 500;
+      }
+      .bank span {
+        float: right;
+        font-size: 28px;
+        line-height: 20px;
+      }
+      .bank strong,
+      .big {
+        display: block;
+        font-weight: 700;
+        letter-spacing: -1px;
+        font-size: clamp(29px, 9vw, 44px);
+      }
+      .bank .verify {
+        border: 1px solid #fff9;
+        border-radius: 10px;
+        margin-top: 12px;
+        padding: 7px 12px;
+        font-size: 14px;
+      }
+      .panel {
+        padding: 16px;
+        margin: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      .budget {
+        text-align: center;
+      }
+      .ring {
+        width: clamp(175px, 52vw, 238px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        margin: 0 auto 12px;
+        background: conic-gradient(var(--color) var(--pct), var(--soft) 0);
+        padding: 12px;
+        transition: background 0.3s;
+      }
+      .ring > div {
+        height: 100%;
+        background: var(--card);
+        border-radius: 50%;
+        display: grid;
+        align-content: center;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .ring strong {
+        font-size: clamp(26px, 8vw, 38px);
+        letter-spacing: -1px;
+      }
+      .ring small {
+        border-top: 1px solid var(--line);
+        margin: 7px auto 0;
+        padding-top: 7px;
+      }
+      .pair > div {
+        flex: 1;
+        font-size: 14px;
+      }
+      .pair > div + div {
+        border-left: 1px solid var(--line);
+      }
+      .pair b {
+        display: block;
+        font-size: clamp(18px, 5.6vw, 25px);
+      }
+      .insight,
+      .notice,
+      .secondary {
+        background: var(--soft);
+        border-radius: 13px;
+        padding: 11px 13px;
+        font-size: 14px;
+      }
+      .insight {
+        width: 100%;
+        justify-content: start;
+        text-align: left;
+      }
+      .insight svg {
+        flex-shrink: 0;
+      }
+      .cta,
+      .primary {
+        background: var(--accent);
+        color: var(--on);
+        border-radius: 15px;
+        padding: 12px 16px;
+        margin: 12px 0 4px;
+      }
+      .cta {
+        width: 100%;
+        text-align: left;
+        font-size: 18px;
+        gap: 16px;
+      }
+      .cta div {
+        flex: 1;
+      }
+      .cta small {
+        color: inherit;
+      }
+      .actions,
+      .row,
+      .section {
+        flex-wrap: wrap;
+      }
+      .actions {
+        justify-content: flex-start;
+      }
+      .row,
+      .item {
+        width: 100%;
+        padding: 11px 0;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+      }
+      .due div {
+        width: 100%;
+      }
+      .line {
+        margin: 12px 0;
+      }
+      .line b {
+        white-space: nowrap;
+      }
+      summary,
+      .transaction {
+        cursor: pointer;
+      }
+      summary {
+        font-weight: 650;
+      }
+      input,
+      select {
+        display: block;
+        width: 100%;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 11px;
+        font-size: 16px;
+        margin: 6px 0 12px;
+      }
+      input[hidden] {
+        display: none;
+      }
+      label {
+        margin-top: 12px;
+      }
+      label input[type="checkbox"] {
+        display: inline;
+      }
+      .formgrid,
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .tile {
+        padding: 16px 12px;
+        text-align: left;
+        overflow-wrap: anywhere;
+        font-size: 14px;
+      }
+      .tile strong {
+        display: block;
+        font-size: 20px;
+        margin-top: 8px;
+      }
+      .tile:nth-child(4n + 2) {
+        background: var(--soft);
+      }
+      progress {
+        width: 100%;
+        height: 8px;
+        accent-color: #27855b;
+      }
+      .red,
+      .danger {
+        color: var(--red);
+      }
+      .green {
+        color: var(--accent);
+      }
+      .gold {
+        color: var(--muted);
+      }
+      nav {
+        position: fixed;
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        left: 10px;
+        right: 10px;
+        padding: 6px;
+        z-index: 5;
+        gap: 0;
+        box-shadow: 0 3px 25px #0e332331;
+      }
+      nav button {
+        flex: 1;
+        display: grid;
+        justify-items: center;
+        gap: 4px;
+        padding: 6px 0;
+        font-size: clamp(9px, 2.7vw, 12px);
+        font-weight: 500;
+      }
+      nav button.active {
+        font-weight: 800;
+        color: var(--accent);
+      }
+      nav .add svg {
+        background: var(--accent);
+        color: var(--on);
+        border-radius: 50%;
+        width: 44px;
+        height: 44px;
+        padding: 9px;
+      }
+      .modalback {
+        position: fixed;
+        inset: 0;
+        background: #00180f70;
+        display: flex;
+        align-items: end;
+        justify-content: center;
+        z-index: 10;
+      }
+      .modal {
+        width: min(100%, 620px);
+        border-radius: 24px 24px 0 0;
+        padding: 20px 18px calc(28px + env(safe-area-inset-bottom));
+        background: var(--paper);
+        overflow: auto;
+        max-height: 92vh;
+        max-height: 92dvh;
+      }
+      .toast {
+        display: none;
+        position: fixed;
+        z-index: 15;
+        bottom: 105px;
+        background: var(--ink);
+        color: var(--paper);
+        padding: 12px;
+        border-radius: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: max-content;
+        max-width: 90%;
+        pointer-events: none;
+      }
+      .item button {
+        text-align: left;
+      }
+      .item button + button {
+        white-space: nowrap;
+      }
+      .secondary {
+        margin: 4px 1px;
+      }
+      .panel .secondary {
+        font-size: 13px;
+      }
+      .notice {
+        margin: 12px 0;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid var(--line);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .budget,
+        .tile {
+          animation: appear 0.24s ease-out;
+        }
+        @keyframes appear {
+          from {
+            opacity: 0.65;
+            transform: translateY(3px);
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header></header>
+      <main id="view"></main>
+    </div>
+    <nav></nav>
+    <div class="toast" id="toast"></div>
+    <div id="modalRoot"></div>
+    <script>
+      const euro = (n) =>
+          new Intl.NumberFormat("it-IT", {
+            style: "currency",
+            currency: "EUR",
+          }).format(Number(n) || 0),
+        today = () => data.clock || iso(new Date()),
+        uid = () => crypto.randomUUID();
+      const seed = {
+        version: 21,
+        profile: { initial: 0, payDay: 27, cashBuffer: 200 },
+        wallets: [
+          {
+            id: "food",
+            name: "Alimentari",
+            icon: "🛒",
+            kind: "periodic",
+            target: 300,
+            balance: 0,
+            period: "monthly",
+            priority: 2,
+          },
+          {
+            id: "emergency",
+            name: "Fondo emergenze",
+            icon: "🛟",
+            kind: "saving",
+            target: 6000,
+            balance: 0,
+            priority: 1,
+          },
+          {
+            id: "invest",
+            name: "Investimenti",
+            icon: "📈",
+            kind: "saving",
+            target: 0,
+            balance: 0,
+            priority: 3,
+          },
+          {
+            id: "deposit",
+            name: "Conto deposito",
+            icon: "🏦",
+            kind: "saving",
+            balance: 0,
+            target: 0,
+            priority: 4,
+          },
+          {
+            id: "travel",
+            name: "Vacanze e viaggi",
+            icon: "✈️",
+            kind: "goal",
+            target: 1500,
+            balance: 0,
+            priority: 5,
+          },
+        ],
+        transactions: [],
+        recurring: [],
+        cycles: [],
+      };
+      let sim = (localStorage.mode23 || localStorage.pfm_mode) === "lab",
+        data = load(),
+        tab = "home",
+        lastSaved = "",
+        privateMode = false;
+      function upgrade(x) {
+        if (x.version === 21) {
+          let last = x.transactions
+            .filter((t) => t.type === "income" && t.category === "Stipendio")
+            .sort((a, b) => b.date.localeCompare(a.date))[0];
+          if (last) {
+            x.start = last.date;
+            x.ref = last.date.slice(0, 7);
+            x.marker = last.id;
+            x.migrated = true;
+          }
+        }
+        x.version = 23;
+        x.profile = {
+          low: 8,
+          aim: 10,
+          high: 13,
+          weights: [
+            [60, 20, 15, 5],
+            [40, 25, 25, 10],
+            [15, 30, 45, 10],
+          ],
+          ...x.profile,
+        };
+        if (!x.wallets.some((w) => w.id === "fun"))
+          x.wallets.push({
+            id: "fun",
+            name: "Svago",
+            icon: "🎟️",
+            target: 200,
+            kind: "fun",
+            balance: 0,
+            priority: 99,
+          });
+        return x;
+      }
+      function key() {
+        return sim ? "lab23" : "main23";
+      }
+      function load() {
+        return upgrade(
+          JSON.parse(
+            localStorage.getItem(key()) ||
+              (sim ? localStorage.pfm_lab : localStorage.pfm_v22) ||
+              localStorage.pfm_v21 ||
+              "null",
+          ) || structuredClone(seed),
+        );
+      }
+      function init23() {
+        if (sim) data.clock ??= iso(new Date());
+        data.subs ??= ["Da ripartire", "ETF", "Crypto", "Azioni"].map(
+          (name, i) => ({
+            name,
+            id: i ? uid() : "pool",
+            value: i ? 0 : ct(by("invest").balance),
+            capital: i ? 0 : ct(by("invest").balance),
+          }),
+        );
+        data.history ??= [];
+        data.samples ??= [];
+        data.checked ??= today();
+        data.profile.mode ??= "regular";
+        data.profile.investMode ??= "regular";
+      }
+      function validate(x) {
+        const safe = (s) => typeof s === "string" && /^[\w-]+$/.test(s);
+        const day = (d) =>
+          typeof d === "string" &&
+          /^\d{4}-\d{2}-\d{2}$/.test(d) &&
+          iso(date(d)) === d;
+        const fail = () => {
+          throw Error("Backup non valido");
+        };
+        for (const list of [
+          x.wallets,
+          x.subs || [],
+          x.transactions,
+          x.recurring,
+        ]) {
+          if (
+            !Array.isArray(list) ||
+            new Set(list.map((a) => a.id)).size !== list.length ||
+            list.some(
+              (a) => !safe(a.id) || Object.hasOwn(Object.prototype, a.id),
+            )
+          )
+            fail();
+        }
+        for (const p of [x.profile, x.custom || {}]) {
+          for (const k of ["low", "aim", "high", "manual", "fun"])
+            if (p[k] != null && !Number.isFinite(p[k])) fail();
+          if (
+            p.weights &&
+            (p.weights.length !== 3 ||
+              p.weights.some(
+                (row) =>
+                  !Array.isArray(row) ||
+                  row.some((v) => !Number.isFinite(v) || v < 0) ||
+                  sum(row, (v) => v) !== 100,
+              ))
+          )
+            fail();
+        }
+        if (
+          [x.start, x.clock, x.checked].some((d) => d && !day(d)) ||
+          (x.ref && !/^\d{4}-\d{2}$/.test(x.ref))
+        )
+          fail();
+        if (
+          x.transactions.some(
+            (t) =>
+              !day(t.date) ||
+              (t.dueBefore && (!day(t.dueBefore.due) || !safe(t.dueBefore.id))),
+          ) ||
+          x.cycles.some(
+            (c) =>
+              !day(c.date) ||
+              (c.amount != null && !Number.isSafeInteger(c.amount)),
+          )
+        )
+          fail();
+        if (
+          (x.history || []).some(
+            (a) => !day(a.date) || !Number.isSafeInteger(a.value),
+          ) ||
+          (x.samples || []).some(
+            (a) => !day(a.d) || ![a.v, a.c, a.p].every(Number.isFinite),
+          )
+        )
+          fail();
+        if (
+          x.subs &&
+          (x.subs.length < 2 ||
+            x.subs.some(
+              (a) =>
+                a.weight != null &&
+                (!Number.isInteger(a.weight) || a.weight < 0),
+            ) ||
+            ![0, 100].includes(sum(x.subs, (a) => a.weight || 0)))
+        )
+          fail();
+        if (
+          x.transactions.some((t) => !safe(t.id)) ||
+          (x.subs &&
+            (!Array.isArray(x.subs) ||
+              x.subs[0]?.id !== "pool" ||
+              x.subs.some(
+                (a) =>
+                  !safe(a.id) ||
+                  !Number.isSafeInteger(a.value) ||
+                  a.value < 0 ||
+                  !Number.isSafeInteger(a.capital),
+              ) ||
+              sum(x.subs, (a) => a.value) !==
+                ct(x.wallets.find((w) => w.id === "invest").balance))) ||
+          (x.version === 23 && !x.wallets.some((w) => w.id === "fun"))
+        )
+          throw Error("Dati incoerenti");
+        if (
+          x.profile.payDay < 1 ||
+          x.profile.payDay > 31 ||
+          (x.profile.weights &&
+            x.profile.weights.some(
+              (a) => a.length !== 4 || a.some((n) => n < 0),
+            ))
+        )
+          throw Error("Profilo non valido");
+      }
+      function snapList() {
+        return JSON.parse(localStorage.getItem(key() + "undo") || "[]");
+      }
+      function save(remember = true) {
+        if (
+          (localStorage.mode23 === "lab") !== sim ||
+          (lastSaved && localStorage.getItem(key()) !== lastSaved)
+        ) {
+          alert("Dati cambiati in un’altra scheda. Ricarico.");
+          location.reload();
+          throw Error("Stato superato");
+        }
+        const rec = {
+          d: today(),
+          v: ct(by("invest").balance),
+          c: sum(data.subs, (a) => a.capital),
+          p: cashNow() + sum(data.wallets, (w) => ct(w.balance)),
+        };
+        if (data.samples.at(-1)?.d === rec.d) data.samples.pop();
+        data.samples.push(rec);
+        let s = JSON.stringify(data);
+        if (lastSaved === s) return;
+        try {
+          if (remember && lastSaved) {
+            let a = snapList();
+            a.push(lastSaved);
+            while (a.length > 32 || JSON.stringify(a).length > 780000)
+              a.shift();
+            localStorage.setItem(key() + "undo", JSON.stringify(a));
+          }
+          localStorage.setItem(key(), s);
+          lastSaved = s;
+        } catch (err) {
+          if (lastSaved) data = JSON.parse(lastSaved);
+          alert(
+            "Spazio insufficiente. Operazione non salvata. Esporta il backup.",
+          );
+          throw err;
+        }
+      }
+      function undo() {
+        let a = snapList();
+        if (!a.length) return alert("Nessuna azione recente disponibile");
+        if (
+          !confirm(
+            "Ripristinare la situazione precedente all’ultima modifica in questa modalità?",
+          )
+        )
+          return;
+        data = JSON.parse(a.pop());
+        localStorage.setItem(key() + "undo", JSON.stringify(a));
+        save(false);
+        closeModal();
+        go("home");
+      }
+      function lab(on, resume = false) {
+        if (on && !resume) {
+          if (
+            (localStorage.lab23 || localStorage.pfm_lab) &&
+            !confirm("Sostituire la copia di prova con i dati attuali?")
+          )
+            return;
+          localStorage.lab23 = JSON.stringify({ ...data, clock: today() });
+          localStorage.removeItem("lab23undo");
+        }
+        sim = on;
+        localStorage.mode23 = sim ? "lab" : "main";
+        lastSaved = "";
+        data = load();
+        init23();
+        save(false);
+        go("home");
+      }
+      function jump(d) {
+        if (!sim || !d || d === today()) return;
+        if (d < today()) {
+          let ok = (x) =>
+            !x.transactions.some((t) => t.date > d) &&
+            !(x.history || []).some((t) => t.date > d);
+          let old = snapList()
+            .reverse()
+            .map(JSON.parse)
+            .find((x) => x.clock <= d && ok(x));
+          if (!ok(data) && !old)
+            return alert(
+              "Manca una copia per questa data. Ripristina un backup o avvia una nuova simulazione.",
+            );
+          if (old && (!ok(data) || old.clock === d)) {
+            if (
+              !confirm(
+                "Tornare al " +
+                  fmt(d) +
+                  " ripristinando la copia del " +
+                  fmt(old.clock) +
+                  "? Le modifiche successive saranno annullate.",
+              )
+            )
+              return;
+            data = old;
+          }
+          data.samples = data.samples.filter((s) => s.d <= d);
+          if (data.checked > d) data.checked = d;
+        }
+        data.clock = d;
+        save();
+        go("home");
+      }
+      function config() {
+        return { ...data.profile, ...data.custom };
+      }
+      function limitFun() {
+        return ct(config().fun ?? by("fun").target);
+      }
+      function warnCash(n) {
+        return (
+          !n ||
+          cashNow() >= n ||
+          confirm(
+            "Il conto scenderà a " +
+              money(cashNow() - n) +
+              ". Il pagamento è già avvenuto?",
+          )
+        );
+      }
+      function by(id) {
+        return data.wallets.find((w) => w.id === id);
+      }
+      function plus(s, n) {
+        let d = date(s);
+        d.setDate(d.getDate() + n);
+        return iso(d);
+      }
+      function span(a, b) {
+        return Math.round((date(b) - date(a)) / 86400000);
+      }
+      function nextPay() {
+        let day = data.profile.payDay,
+          x = shift(today(), 0, day);
+        let expected = data.ref
+          ? shift(data.ref + "-01", 1, day)
+          : x > today()
+            ? x
+            : shift(today(), 1, day);
+        return expected <= today() ? shift(today(), 1, day) : expected;
+      }
+      function late() {
+        return (
+          data.ref && shift(data.ref + "-01", 1, data.profile.payDay) <= today()
+        );
+      }
+      function days() {
+        return Math.max(1, span(today(), nextPay()));
+      }
+      function start() {
+        return data.start || shift(nextPay(), -1, data.profile.payDay);
+      }
+      function period(t) {
+        return (
+          t.date >= start() &&
+          (!data.marker ||
+            t.date > start() ||
+            data.transactions.indexOf(t) >=
+              data.transactions.findIndex((u) => u.id === data.marker))
+        );
+      }
+      function foodTx(w, t) {
+        return (
+          t.type === "expense" &&
+          (t.wallet === w.id ||
+            (w.id === "food" && t.category === "Alimentari"))
+        );
+      }
+      function spent(w) {
+        return sum(
+          data.transactions.filter((t) => period(t) && foodTx(w, t)),
+          (t) => ct(t.amount),
+        );
+      }
+      function budget(w) {
+        return Math.max(
+          0,
+          ct(w.target) - spent(w) - ct(w.balance) - (w.over || 0),
+        );
+      }
+      function funRoom() {
+        return Math.max(
+          0,
+          limitFun() -
+            sum(
+              data.transactions.filter(
+                (t) =>
+                  period(t) &&
+                  t.wallet === "fun" &&
+                  t.type === "transfer" &&
+                  !t.back,
+              ),
+              (t) => ct(t.amount),
+            ),
+        );
+      }
+      function amend(w, n) {
+        for (let c of data.cycles) c.left[w.id] = 0;
+        if (n) data.cycles.at(-1).left[w.id] = n;
+      }
+      function receive(t, f) {
+        let salary = t.category === "Stipendio",
+          extra = salary ? ct(+f.extra || 0) : 0;
+        if (salary) {
+          if (data.start && t.date < data.start)
+            return alert("Data precedente al ciclo aperto");
+          if (
+            !/^\d{4}-\d\d$/.test(f.ref) ||
+            f.ref <= (data.ref || "") ||
+            extra >= ct(t.amount) ||
+            shift(f.ref + "-01", 1, data.profile.payDay) <= t.date
+          )
+            return alert("Verifica mensilità, duplicati e quota aggiuntiva");
+          if (
+            by("fun").balance &&
+            !confirm(
+              "Hai riportato sul conto il residuo Svago di " +
+                euro(by("fun").balance) +
+                "? Conferma per registrare il rientro e aprire il ciclo.",
+            )
+          )
+            return;
+          if (by("fun").balance)
+            transfer(by("fun"), ct(by("fun").balance), true, t.date);
+          for (let w of data.wallets) {
+            if (w.kind === "periodic") {
+              w.over = Math.max(0, spent(w) - ct(w.target));
+              amend(w, 0);
+            }
+            if (w.id === "fun") amend(w, 0);
+          }
+          delete data.migrated;
+          delete data.custom;
+          data.start = t.date;
+          data.marker = t.id;
+          data.ref = t.ref = f.ref;
+          t.amount -= extra / 100;
+          t.amount = ct(t.amount) / 100;
+        }
+        data.transactions.push(t);
+        if (extra)
+          data.transactions.push({
+            ...t,
+            id: uid(),
+            category: f.special,
+            description: f.special,
+            amount: extra / 100,
+          });
+        createPlan(t, extra);
+        done();
+        go("plan");
+      }
+      function createPlan(t, extra = 0) {
+        let amount = ct(t.amount) + extra,
+          p = config(),
+          available = Math.max(0, free() - totalPlan()),
+          pool = Math.min(amount, available),
+          left = {};
+        function put(w, n) {
+          let a = Math.min(pool, Math.max(0, Math.round(n)));
+          left[w.id] = (left[w.id] || 0) + a;
+          pool -= a;
+        }
+        for (let w of [...data.wallets].sort((a, b) => a.priority - b.priority))
+          if (w.kind === "periodic") put(w, budget(w) - pending(w));
+        let margin = available - (Math.min(amount, available) - pool),
+          d = days();
+        let rate = Math.min(
+          ct(p.high),
+          Math.max(ct(p.low), Math.floor(margin / (3 * d))),
+        );
+        if (rate >= ct(p.aim))
+          rate = Math.min(
+            rate,
+            ct(p.aim) +
+              Math.floor(Math.max(0, margin - 4 * d * ct(p.aim)) / (6 * d)),
+          );
+        if (p.mode === "save") rate = ct(p.low);
+        else if (p.mode === "cash") rate = ct(p.high);
+        else if (p.mode === "custom" || t.category !== "Stipendio")
+          rate = Math.max(rate, ct(p.aim));
+        let hold = Math.min(margin, d * rate);
+        pool = Math.min(pool, margin - hold);
+        if (t.category === "Stipendio")
+          put(by("fun"), Math.min(funRoom(), Math.floor(pool / 3)));
+        let e = by("emergency"),
+          progress =
+            (ct(e.balance) + pending(e)) / Math.max(1, ct(e.target || 6000));
+        let stage = progress < 0.5 ? 0 : progress < 0.85 ? 1 : 2;
+        let weights = p.weights[stage],
+          ids = ["emergency", "deposit", "invest", "travel"];
+        let ws = data.wallets.filter(
+          (w) => !["fun", "periodic"].includes(w.kind),
+        );
+        let gap = (w) =>
+          w.id === "invest" && p.investMode === "manual"
+            ? Math.max(0, ct(p.manual || 0) - pending(w) - (left[w.id] || 0))
+            : w.target
+              ? Math.max(
+                  0,
+                  ct(w.target - w.balance) - pending(w) - (left[w.id] || 0),
+                )
+              : Infinity;
+        let weight = (w) =>
+          (w.id === "invest" &&
+          p.investMode === "safe" &&
+          (progress < 0.5 || margin < d * ct(p.aim) * 3)
+            ? 0.5
+            : 1) *
+          (weights[ids.indexOf(w.id)] ?? 5) *
+          (w.deadline && span(today(), w.deadline) <= 90 ? 1.5 : 1);
+        if (p.investMode === "manual")
+          put(
+            by("invest"),
+            Math.min(
+              gap(by("invest")),
+              by("invest").target
+                ? Math.max(
+                    0,
+                    ct(by("invest").target - by("invest").balance) -
+                      pending(by("invest")),
+                  )
+                : Infinity,
+            ),
+          );
+        ws = ws.filter((w) => w.id !== "invest" || p.investMode !== "manual");
+        while (pool) {
+          let eligible = ws.filter((w) => gap(w) > 0 && weight(w) > 0);
+          if (!eligible.length) break;
+          let base = pool,
+            total = sum(eligible, weight);
+          for (let w of eligible) {
+            let a = Math.min(gap(w), Math.round((base * weight(w)) / total));
+            put(w, a);
+            base -= a;
+            total -= weight(w);
+          }
+        }
+        data.reopen = false;
+        data.ceiling = totalPlan() + Math.min(amount, available);
+        data.cycles.push({
+          id: t.id,
+          date: t.date,
+          left,
+          original: sum(Object.values(left), (n) => n),
+          amount,
+          stage,
+          hold,
+          category: t.category + (extra ? " + mensilità aggiuntiva" : ""),
+        });
+      }
+      function sum(a, f) {
+        return a.reduce((s, x) => s + f(x), 0);
+      }
+      function month(d = today()) {
+        return d.slice(0, 7);
+      }
+      function txMonth() {
+        return data.transactions.filter((t) => month(t.date) === month());
+      }
+      function income() {
+        return sum(
+          txMonth().filter((t) => t.type === "income"),
+          (t) => t.amount,
+        );
+      }
+      function expenses() {
+        return sum(
+          txMonth().filter((t) => t.type === "expense" && !t.partner),
+          (t) => t.amount,
+        );
+      }
+      function fmt(d) {
+        return new Date(d + "T12:00:00").toLocaleDateString("it-IT");
+      }
+      function toast(s) {
+        let e = document.getElementById("toast");
+        e.textContent = s;
+        e.style.display = "block";
+        setTimeout(() => (e.style.display = "none"), 2200);
+      }
+      function esc(s) {
+        return String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+      function go(t) {
+        tab = t;
+        render();
+        window.scrollTo(0, 0);
+      }
+      document
+        .querySelectorAll("nav button")
+        .forEach((b) => (b.onclick = () => go(b.dataset.tab)));
+      function txrow(t) {
+        let sign = t.type === "income" ? "+" : t.type === "expense" ? "−" : "⇄",
+          cl =
+            t.type === "income"
+              ? "green"
+              : t.type === "expense"
+                ? "red"
+                : "gold";
+        return `<div class="row transaction" onclick="editTx('${esc(t.id)}')"><div><b>${esc(t.description)}</b><small>${fmt(t.date)} · ${esc(t.category || "Altro")} · ${t.type === "transfer" ? "Trasferimento" : t.type === "income" ? "Entrata" : t.type === "value" ? "Valutazione" : "Spesa"}</small></div><span class="amount ${cl}">${sign} ${euro(t.amount)}</span></div>`;
+      }
+      function activityView() {
+        return `<div class="section"><h2>Movimenti</h2><button class="secondary" onclick="undo()">Annulla ultima azione</button></div><div class="formgrid"><div><label>Tipo</label><select id="fType" onchange="renderActivity()"><option value="all">Tutti</option><option value="income">Entrate</option><option value="expense">Spese</option><option value="value">Valutazioni</option><option value="transfer">Trasferimenti</option></select></div><div><label>Categoria</label><select id="fCat" onchange="renderActivity()"><option value="all">Tutte</option>${[...new Set(data.transactions.map((t) => t.category).filter(Boolean))].map((c) => `<option>${esc(c)}</option>`).join("")}</select></div><div><label>Dal</label><input id="fFrom" type="date" onchange="renderActivity()"></div><div><label>Al</label><input id="fTo" type="date" onchange="renderActivity()"></div></div><div id="activityRows" class="panel"></div><div id="activityTotals" class="notice"></div>`;
+      }
+      function renderActivity() {
+        let type = document.getElementById("fType")?.value || "all",
+          cat = document.getElementById("fCat")?.value || "all",
+          from = document.getElementById("fFrom")?.value || "",
+          to = document.getElementById("fTo")?.value || "";
+        let a = data.transactions
+          .filter(
+            (t) =>
+              (type === "all" || t.type === type) &&
+              (cat === "all" || t.category === cat) &&
+              (!from || t.date >= from) &&
+              (!to || t.date <= to),
+          )
+          .sort((x, y) => y.date.localeCompare(x.date));
+        let inc = sum(
+            a.filter((t) => t.type === "income"),
+            (t) => t.amount,
+          ),
+          out = sum(
+            a.filter((t) => t.type === "expense" && !t.partner),
+            (t) => t.amount,
+          );
+        document.getElementById("activityRows").innerHTML =
+          a
+            .slice()
+            .reverse()
+            .sort((x, y) => y.date.localeCompare(x.date))
+            .map((t) =>
+              txrow(
+                t.partner
+                  ? { ...t, description: "Compagna · " + t.description }
+                  : t,
+              ),
+            )
+            .join("") ||
+          '<div class="empty">Nessun movimento per i filtri selezionati.</div>';
+        document.getElementById("activityTotals").innerHTML =
+          `Entrate: <b class="green">${euro(inc)}</b> · Spese: <b>${euro(out)}</b>`;
+      }
+      function settingsView() {
+        return `${prefUI()}${controls()}<div class="section"><h2>Impostazioni e scadenze</h2></div><div class="panel"><b>Profilo</b><label>Saldo iniziale del conto (€), esclusi i pocket</label><input id="initial" type="number" step=".01" value="${data.profile.initial}"><label>Giorno stipendio</label><input id="payday" type="number" min="1" max="31" value="${data.profile.payDay}"><label>Riserva di sicurezza (€)</label><input id="buffer" type="number" min="0" value="${data.profile.cashBuffer}"><button class="primary" style="margin-top:12px" onclick="saveProfile()">Salva</button></div><div class="panel"><b>Spese ricorrenti future</b><p class="muted">Le spese previste riservano denaro nel piano ma non vengono registrate come pagate né sottratte dai saldi.</p>${[
+          ...data.recurring,
+        ]
+          .sort(
+            (a, b) =>
+              Number(b.active) - Number(a.active) || a.due.localeCompare(b.due),
+          )
+          .map(
+            (r) =>
+              `<div class="row due"><div><b>${esc(r.name)} · ${euro(r.amount)}</b><small>${fmt(r.due)} · ${esc(r.category)} ${r.end ? "· Fine " + fmt(r.end) : ""}</small></div>${r.active ? `<button class="secondary" onclick="editDue('${r.id}')">Modifica</button><button class="secondary" onclick="pay('${r.id}')">Pagata</button><button class="secondary" onclick="if(confirm('Fermare questa scadenza?')){data.recurring.find(x=>x.id==='${r.id}').active=false;done()}">Stop</button>` : "Chiusa"}</div>`,
+          )
+          .join(
+            "",
+          )}<button class="primary" onclick="openRecurring()">＋ Aggiungi spesa ricorrente</button></div><div class="panel"><b>Fondo emergenze</b><p>Stima di prova su tre mesi di budget periodici e spese ricorrenti. Escludi eventuali duplicati prima di applicarla.</p><button class="secondary" onclick="estimate()">Valuta obiettivo</button></div><div class="panel"><b>Backup</b><div class="actions"><button class="primary" onclick="backup()">Esporta JSON</button><button class="secondary" onclick="document.getElementById('restore').click()">Importa JSON</button><input id="restore" type="file" accept="application/json" hidden onchange="restore(event)"></div></div><div class="panel"><b>Azzera modalità corrente</b><button class="secondary danger" onclick="resetData()">Azzera solo questa modalità</button></div><div class="notice">Nessun collegamento bancario. I movimenti e i versamenti devono essere inseriti e confermati manualmente.</div>`;
+      }
+      function openTx(type = "expense", walletId = "") {
+        if (type === "transfer") return move("cash", walletId || "food");
+        let title =
+          type === "income"
+            ? "Nuova entrata"
+            : type === "transfer"
+              ? "Trasferimento interno"
+              : "Nuova spesa";
+        let cats =
+          type === "income"
+            ? [
+                "Stipendio",
+                "Straordinari",
+                "Bonus",
+                "Tredicesima",
+                "Quattordicesima",
+                "Rimborso",
+                "Regalo",
+                "Vendita",
+                "Altra entrata",
+              ]
+            : type === "transfer"
+              ? ["Versamento portafoglio"]
+              : [
+                  "Altro",
+                  "Affitto",
+                  "Casa / Abitazione",
+                  "Bollette",
+                  "Alimentari",
+                  "Rate e finanziamenti",
+                  "Assicurazioni",
+                  "Automobile",
+                  "Trasporti",
+                  "Abbonamenti",
+                  "Salute",
+                  "Tempo libero",
+                ];
+        modal(
+          `<div class="section"><h2>${title}</h2><button class="secondary" onclick="closeModal()">Chiudi</button></div><form onsubmit="addTx(event,'${type}')">${type === "transfer" ? "" : '<label>Descrizione</label><input name="desc" required>'}<div class="formgrid"><div><label>Importo (€)</label><input name="amount" type="number" min=".01" step=".01" required></div><div><label>Data</label><input name="date" type="date" value="${today()}" required></div></div><label>Categoria</label><select name="category">${cats.map((c) => `<option>${c}</option>`).join("")}</select>${type === "transfer" ? `<label>Portafoglio destinazione</label><select name="wallet">${data.wallets.map((w) => `<option value="${w.id}" ${walletId === w.id ? "selected" : ""}>${esc(w.name)}</option>`).join("")}</select>` : ""}${type === "expense" ? `<label>Pagata da</label><select name="wallet"><option value="">Conto principale</option><option value="partner">Compagna · Alimentari</option>${data.wallets.map((w) => `<option value="${w.id}">${esc(w.name)}</option>`).join("")}</select>` : type === "transfer" ? '<label><input style="width:auto" name="back" type="checkbox"> Prelievo verso conto principale</label>' : ""}<button class="primary" style="width:100%;margin-top:14px">Conferma</button></form>`,
+        );
+        enhance(type);
+        if (type === "transfer" && walletId) {
+          let n = pending(data.wallets.find((w) => w.id === walletId));
+          if (n) document.querySelector(".modal [name=amount]").value = n / 100;
+        }
+      }
+      function closeModal() {
+        document.getElementById("modalRoot").innerHTML = "";
+      }
+      function modal(s) {
+        document.getElementById("modalRoot").innerHTML =
+          `<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal">${s}</div></div>`;
+      }
 
+      function openWallet(id = "") {
+        let w = data.wallets.find((x) => x.id === id);
+        modal(
+          `<div class="section"><h2>${w ? "Modifica" : "Nuovo"} portafoglio</h2><button class="secondary" onclick="closeModal()">Chiudi</button></div><form onsubmit="saveWallet(event,'${id}')"><label>Nome</label><input name="name" value="${esc(w?.name || "")}" required><div class="formgrid"><div><label>Icona</label><input name="icon" value="${esc(w?.icon || "🎯")}"></div><div><label>Target / budget (€)</label><input name="target" type="number" min="0" step=".01" value="${w?.target || 0}"></div></div><label>Tipo</label><select name="kind" ${["food", "fun", "emergency", "invest", "deposit", "travel"].includes(id) ? "disabled" : ""}>${id === "fun" ? "<option selected>Svago per ciclo</option>" : ""}${[
+            ["periodic", "Budget periodico (riporto avanzo/deficit)"],
+            ["saving", "Risparmio accumulativo"],
+            ["goal", "Obiettivo dedicato"],
+          ]
+            .map(
+              ([v, l]) =>
+                `<option value="${v}" ${w?.kind === v ? "selected" : ""}>${l}</option>`,
+            )
+            .join(
+              "",
+            )}</select><label>Data obiettivo (facoltativa)</label><input name="deadline" type="date" value="${esc(w?.deadline || "")}"><label>Saldo già presente (€)</label><input name="opening" type="number" min="0" step=".01" value="${w?.balance || 0}" ${w && data.transactions.some((t) => t.wallet === id) ? "disabled" : ""}><label>Ordine di copertura dei budget periodici</label><input name="priority" type="number" min="1" max="99" value="${w?.priority || 3}"><button class="primary" style="width:100%;margin-top:14px">Salva</button></form>`,
+        );
+      }
+      function saveWallet(e, id) {
+        e.preventDefault();
+        let f = new FormData(e.target),
+          old = data.wallets.find((w) => w.id === id),
+          w = {
+            ...old,
+            id: id || uid(),
+            name: f.get("name").trim(),
+            icon: f.get("icon") || "🎯",
+            target: Number(f.get("target")) || 0,
+            deadline: f.get("deadline"),
+            kind:
+              old &&
+              [
+                "food",
+                "fun",
+                "emergency",
+                "deposit",
+                "invest",
+                "travel",
+              ].includes(id)
+                ? old.kind
+                : f.get("kind"),
+            priority: Number(f.get("priority")) || 3,
+            balance: f.has("opening") ? Number(f.get("opening")) : old.balance,
+          };
+        if (id === "invest") {
+          let delta = ct(w.balance - old.balance);
+          if (data.subs[0].value + delta < 0)
+            return alert("Prima sposta il capitale nella quota libera");
+          subFlow("pool", delta);
+        }
+        if (old) data.wallets = data.wallets.map((x) => (x.id === id ? w : x));
+        else data.wallets.push(w);
+        save();
+        closeModal();
+        render();
+      }
+      function openRecurring() {
+        modal(
+          `<div class="section"><h2>Spesa ricorrente</h2><button class="secondary" onclick="closeModal()">Chiudi</button></div><form onsubmit="saveRecurring(event)"><label>Descrizione</label><input name="name" placeholder="Affitto, rata, bolletta..." required><div class="formgrid"><div><label>Importo (€)</label><input name="amount" type="number" min=".01" step=".01" required></div><div><label>Scadenza</label><input name="due" type="date" required></div></div><label>Categoria</label><select name="category"><option>Affitto</option><option>Casa / Abitazione</option><option>Bollette</option><option>Rate e finanziamenti</option><option>Assicurazioni</option><option>Alimentari</option><option>Altro</option></select><label>Frequenza</label><select name="freq"><option value="monthly">Mensile</option><option value="once">Una volta</option><option value="weekly">Settimanale</option><option value="yearly">Annuale</option></select><label>Ultima scadenza inclusa (facoltativa)</label><input type="date" name="end"><button class="primary" style="width:100%;margin-top:14px">Salva scadenza</button></form>`,
+        );
+      }
+      function saveRecurring(e) {
+        e.preventDefault();
+        let f = new FormData(e.target);
+        if (f.get("end") && f.get("end") < f.get("due"))
+          return alert("Fine precedente alla scadenza");
+        data.recurring.push({
+          end: f.get("end"),
+          id: uid(),
+          name: f.get("name"),
+          amount: Number(f.get("amount")),
+          due: f.get("due"),
+          category: f.get("category"),
+          freq: f.get("freq"),
+          active: true,
+        });
+        save();
+        closeModal();
+        render();
+      }
+      function saveProfile() {
+        data.profile.initial =
+          Number(document.getElementById("initial").value) || 0;
+        data.profile.payDay = Math.max(
+          1,
+          Math.min(
+            31,
+            Math.floor(Number(document.getElementById("payday").value)) || 27,
+          ),
+        );
+        data.profile.cashBuffer = Math.max(
+          0,
+          Number(document.getElementById("buffer").value) || 0,
+        );
+        save();
+        render();
+        toast("Impostazioni salvate");
+      }
+      function estimate() {
+        let w = data.wallets.find((x) => x.id === "emergency");
+        let monthly =
+          sum(
+            data.wallets.filter((x) => x.kind === "periodic"),
+            (x) => x.target,
+          ) +
+          sum(
+            data.recurring.filter((r) => r.active && r.freq !== "once"),
+            (r) =>
+              r.amount *
+              (r.freq === "weekly"
+                ? 52 / 12
+                : r.freq === "yearly"
+                  ? 1 / 12
+                  : 1),
+          );
+        let goal = Math.ceil(3 * monthly);
+        if (!goal || !w) return alert("Completa prima i budget");
+        if (
+          confirm(
+            "Spese mensili stimate " +
+              euro(monthly) +
+              " · Saldo fondo " +
+              euro(w.balance) +
+              " · Mancano " +
+              euro(Math.max(0, goal - w.balance)) +
+              ". Impostare obiettivo " +
+              euro(goal) +
+              " dalle prossime entrate?",
+          )
+        ) {
+          w.target = goal;
+          save();
+          render();
+        }
+      }
+      function backup() {
+        let a = document.createElement("a"),
+          u = URL.createObjectURL(
+            new Blob([JSON.stringify(data, null, 2)], {
+              type: "application/json",
+            }),
+          );
+        a.href = u;
+        a.download = "backup-finanza-v23-" + today() + ".json";
+        a.click();
+        URL.revokeObjectURL(u);
+      }
+      function restore(e) {
+        let f = e.target.files[0];
+        if (!f) return;
+        let r = new FileReader();
+        r.onload = () => {
+          try {
+            let x = JSON.parse(r.result);
+            if (
+              ![21, 22, 23].includes(x.version) ||
+              !Array.isArray(x.wallets) ||
+              !Array.isArray(x.transactions)
+            )
+              throw 0;
+            if (
+              !x.profile ||
+              !Array.isArray(x.cycles) ||
+              !Array.isArray(x.recurring) ||
+              ![...x.wallets, ...x.recurring].every((w) =>
+                /^[a-z0-9-]+$/i.test(w.id),
+              ) ||
+              x.recurring.some(
+                (r) =>
+                  !/^\d{4}-\d{2}-\d{2}$/.test(r.due) ||
+                  !["monthly", "weekly", "yearly", "once"].includes(r.freq),
+              ) ||
+              !["payDay", "cashBuffer", "initial"].every((k) =>
+                Number.isFinite(x.profile[k]),
+              )
+            )
+              throw 0;
+            if (
+              !["food", "invest", "deposit", "travel", "emergency"].every(
+                (id) => x.wallets.some((w) => w.id === id),
+              ) ||
+              x.wallets.some(
+                (w) => ![w.target, w.balance].every(Number.isFinite),
+              ) ||
+              x.cycles.some(
+                (c) =>
+                  !c.left ||
+                  Object.values(c.left).some(
+                    (v) => !Number.isSafeInteger(v) || v < 0,
+                  ),
+              ) ||
+              x.recurring.some(
+                (r) => !Number.isFinite(r.amount) || isNaN(date(r.due)),
+              ) ||
+              x.transactions.some(
+                (t) => !Number.isFinite(t.amount) || typeof t.date !== "string",
+              ) ||
+              (x.profile.weights &&
+                !x.profile.weights.every(
+                  (a) => Array.isArray(a) && a.every(Number.isFinite),
+                )) ||
+              (x.clock && isNaN(date(x.clock)))
+            )
+              throw 0;
+            validate(x);
+            if (
+              !confirm(
+                "Sostituire i dati della modalità aperta con questo backup?",
+              )
+            )
+              return;
+            let before = data;
+            try {
+              data = upgrade(x);
+              if (!sim) delete data.clock;
+              init23();
+              render();
+              save();
+            } catch (err) {
+              data = before;
+              render();
+              throw err;
+            }
+            toast("Backup ripristinato");
+          } catch (_) {
+            alert("Backup V2 non valido");
+          }
+        };
+        r.readAsText(f);
+      }
+      function resetData() {
+        if (confirm("Azzerare la modalità aperta? Esporta prima un backup.")) {
+          let d = today();
+          data = upgrade(structuredClone(seed));
+          if (sim) data.clock = d;
+          init23();
+          save();
+          render();
+        }
+      }
+      const ct = (x) => Math.round(x * 100),
+        money = (x) => euro(x / 100),
+        iso = (d) => d.toLocaleDateString("sv-SE"),
+        date = (s) => new Date(s + "T12:00:00");
+      function shift(s, m, day) {
+        let d = date(s);
+        d.setDate(1);
+        d.setMonth(d.getMonth() + m);
+        d.setDate(
+          Math.min(
+            day,
+            new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(),
+          ),
+        );
+        return iso(d);
+      }
+      function advance(r) {
+        if (r.base) {
+          Object.assign(r, r.base);
+          delete r.base;
+        }
+        let d = date(r.due);
+        r.day ??= d.getDate();
+        if (r.freq === "weekly") {
+          d.setDate(d.getDate() + 7);
+          r.due = iso(d);
+        } else if (r.freq === "once") r.active = false;
+        else r.due = shift(r.due, r.freq === "monthly" ? 1 : 12, r.day);
+        if (r.end && r.due > r.end) r.active = false;
+      }
+      function dues() {
+        let a = [],
+          end = nextPay();
+        for (let item of data.recurring) {
+          let r = { ...item };
+          while (r.active && r.due <= end && a.length < 5000) {
+            a.push({ ...r });
+            advance(r);
+          }
+        }
+        return a.sort((a, b) => a.due.localeCompare(b.due));
+      }
+      function cashNow() {
+        return (
+          ct(data.profile.initial) +
+          sum(data.transactions, (t) =>
+            t.partner || t.inside
+              ? 0
+              : t.type === "income"
+                ? ct(t.amount)
+                : t.type === "expense"
+                  ? -ct(t.cash ?? t.amount)
+                  : ct(t.amount) * (t.back ? 1 : -1),
+          )
+        );
+      }
+      function free() {
+        return (
+          cashNow() -
+          ct(data.profile.cashBuffer) -
+          sum(dues(), (r) => ct(r.amount))
+        );
+      }
+      function pending(w) {
+        return sum(data.cycles, (c) => c.left[w.id] || 0);
+      }
+      function totalPlan() {
+        return sum(data.wallets, pending);
+      }
+      function transfer(w, n, back = false, d = today()) {
+        if (!back) {
+          data.ceiling = Math.max(0, (data.ceiling ?? totalPlan()) - n);
+          let rest = n;
+          for (let c of data.cycles) {
+            let used = Math.min(rest, c.left[w.id] || 0);
+            if (used) c.left[w.id] -= used;
+            rest -= used;
+          }
+        }
+        if (w.id === "invest") subFlow("pool", back ? -n : n);
+        w.balance = (ct(w.balance) + (back ? -n : n)) / 100;
+        data.transactions.push({
+          id: uid(),
+          type: "transfer",
+          category: back ? "Prelievo" : "Versamento",
+          description: (back ? "Da " : "Verso ") + w.name,
+          wallet: w.id,
+          amount: n / 100,
+          back,
+          date: d,
+        });
+      }
+      function done() {
+        save();
+        closeModal();
+        render();
+        toast("Registrato sul dispositivo");
+      }
+      function addTx(e, type) {
+        e.preventDefault();
+        let f = Object.fromEntries(new FormData(e.target)),
+          n = ct(+f.amount),
+          w = data.wallets.find((x) => x.id === f.wallet);
+        if (!Number.isSafeInteger(n) || n <= 0 || f.date > today())
+          return alert("Controlla importo e data");
+        if (type === "transfer") {
+          let back = !!f.back;
+          if (!back && w.id === "fun" && n > funRoom())
+            return alert("Plafond Svago superato");
+          if (back && ct(w.balance) < n)
+            return alert("Saldo del portafoglio insufficiente");
+          if (
+            !back &&
+            n > free() - totalPlan() + pending(w) &&
+            !confirm(
+              "Superi la disponibilità dopo scadenze e riserva. Registrare un trasferimento già eseguito?",
+            )
+          )
+            return;
+          transfer(w, n, back, f.date);
+          return done();
+        }
+        let t = {
+          id: uid(),
+          type,
+          description: f.desc.trim(),
+          category: f.category,
+          amount: n / 100,
+          date: f.date,
+        };
+        if (type === "expense") {
+          if (f.wallet === "partner") {
+            t.partner = true;
+            t.category = "Alimentari";
+            t.cash = 0;
+          }
+          if (w?.id === "fun" && ct(w.balance) < n)
+            return alert("Saldo Svago insufficiente");
+          if (w?.id === "food") t.category = "Alimentari";
+          if (/affitto/i.test(f.desc) && !t.partner) t.category = "Affitto";
+          let r = data.recurring.find(
+            (x) =>
+              x.active && x.amount === t.amount && x.category === t.category,
+          );
+          let matched =
+            !t.partner &&
+            !w &&
+            r &&
+            confirm(
+              "Segnare come pagata la scadenza " +
+                r.name +
+                " del " +
+                fmt(r.due) +
+                "?",
+            );
+          if (w?.id === "invest")
+            return alert("Prima registra il prelievo da Investimenti.");
+          if (!t.partner && !warnCash(Math.max(0, n - ct(w?.balance || 0))))
+            return;
+          if (w) {
+            let used = Math.min(n, ct(w.balance));
+            if (
+              used < n &&
+              !confirm(
+                "Prelievo aggiuntivo dal conto principale di " +
+                  money(n - used) +
+                  "?",
+              )
+            )
+              return;
+            w.balance = (ct(w.balance) - used) / 100;
+            t.wallet = w.id;
+            t.cash = (n - used) / 100;
+          }
+          if (matched) {
+            t.fixed = true;
+            t.dueBefore = structuredClone(r);
+            advance(r);
+            t.dueAfter = structuredClone(r);
+          }
+          if (!t.partner && (!w || t.cash > 0)) {
+            let target = w || by("food");
+            if (
+              target.kind === "periodic" &&
+              (w || t.category === "Alimentari") &&
+              pending(target)
+            )
+              amend(
+                target,
+                Math.max(0, pending(target) - ct(t.cash ?? t.amount)),
+              );
+          }
+        }
+        if (type === "income") return receive(t, f);
+        data.transactions.push(t);
+        done();
+      }
+      function applyPlan() {
+        if (
+          data.wallets.some(
+            (w) => w.kind === "periodic" && pending(w) > budget(w),
+          ) &&
+          !confirm(
+            "Una proposta supera il budget ancora scoperto. Confermi di aver già effettuato i versamenti?",
+          )
+        )
+          return;
+        if (pending(by("fun")) > funRoom())
+          return alert("Riduci la quota Svago");
+        if (
+          totalPlan() <= 0 ||
+          totalPlan() > free() ||
+          !confirm(
+            "Registrare tutti i versamenti già eseguiti per " +
+              money(totalPlan()) +
+              "?",
+          )
+        )
+          return;
+        for (let w of data.wallets) if (pending(w)) scheduled(w, pending(w));
+        done();
+      }
+      function quick() {
+        let s = document.getElementById("quick").value,
+          a = s.match(/\d+(?:[.,]\d{1,2})?/);
+        if (!a) return alert("Inserisci anche un importo");
+        let cat = /quattordicesima/i.test(s)
+          ? "Quattordicesima"
+          : /tredicesima/i.test(s)
+            ? "Tredicesima"
+            : /stipendio/i.test(s)
+              ? "Stipendio"
+              : /bonus|extra|entrata/i.test(s)
+                ? "Altra entrata"
+                : /affitto/i.test(s)
+                  ? "Affitto"
+                  : /alimentari|supermercato/i.test(s)
+                    ? "Alimentari"
+                    : /rata/i.test(s)
+                      ? "Rate e finanziamenti"
+                      : "Altro";
+        openTx(
+          [
+            "Stipendio",
+            "Tredicesima",
+            "Quattordicesima",
+            "Altra entrata",
+          ].includes(cat)
+            ? "income"
+            : "expense",
+        );
+        let f = document.querySelector(".modal form").elements;
+        f.desc.value = s;
+        f.amount.value = a[0].replace(",", ".");
+        f.category.value = cat;
+        f.category.onchange?.();
+        if (cat === "Alimentari") f.wallet.value = "food";
+      }
 
-
-
-function settingsView(){return `${controls()}<div class="section"><h2>Impostazioni e scadenze</h2></div><div class="panel"><b>Profilo</b><label>Saldo iniziale del conto (€), esclusi i pocket</label><input id="initial" type="number" step=".01" value="${data.profile.initial}"><label>Giorno stipendio</label><input id="payday" type="number" min="1" max="31" value="${data.profile.payDay}"><label>Cuscinetto liquidità (€)</label><input id="buffer" type="number" min="0" value="${data.profile.cashBuffer}"><button class="primary" style="margin-top:12px" onclick="saveProfile()">Salva</button></div><div class="panel"><b>Spese ricorrenti future</b><p class="muted">Le spese previste riservano denaro nel piano ma non vengono registrate come pagate né sottratte dai saldi.</p>${data.recurring.map(r=>`<div class="row"><div><b>${esc(r.name)} · ${euro(r.amount)}</b><small>${fmt(r.due)} · ${esc(r.category)} ${r.end?'· Fine '+fmt(r.end):''}</small></div>${r.active?`<button class="secondary" onclick="editDue('${r.id}')">Modifica</button><button class="secondary" onclick="pay('${r.id}')">Pagata</button><button class="secondary" onclick="if(confirm('Fermare questa scadenza?')){data.recurring.find(x=>x.id==='${r.id}').active=false;done()}">Stop</button>`:'Chiusa'}</div>`).join('')}<button class="primary" onclick="openRecurring()">＋ Aggiungi spesa ricorrente</button></div><div class="panel"><b>Fondo emergenze</b><p>Stima di prova su tre mesi di budget periodici e spese ricorrenti. Escludi eventuali duplicati prima di applicarla.</p><button class="secondary" onclick="estimate()">Valuta obiettivo</button></div><div class="panel"><b>Backup</b><div class="actions"><button class="primary" onclick="backup()">Esporta JSON</button><button class="secondary" onclick="document.getElementById('restore').click()">Importa JSON</button><input id="restore" type="file" accept="application/json" hidden onchange="restore(event)"></div></div><div class="panel"><b>Azzera modalità corrente</b><button class="secondary danger" onclick="resetData()">Azzera solo questa modalità</button></div><div class="notice">Nessun collegamento bancario. I movimenti e i versamenti devono essere inseriti e confermati manualmente.</div>`}
-function openTx(type='expense',walletId=''){let title=type==='income'?'Nuova entrata':type==='transfer'?'Trasferimento interno':'Nuova spesa';let cats=type==='income'?['Stipendio','Straordinari','Bonus','Tredicesima','Quattordicesima','Rimborso','Regalo','Vendita','Altra entrata']:type==='transfer'?['Versamento portafoglio']:['Altro','Affitto','Casa / Abitazione','Bollette','Alimentari','Rate e finanziamenti','Assicurazioni','Automobile','Trasporti','Abbonamenti','Salute','Tempo libero'];modal(`<div class="section"><h2>${title}</h2><button class="secondary" onclick="closeModal()">Chiudi</button></div><form onsubmit="addTx(event,'${type}')">${type==='transfer'?'':'<label>Descrizione</label><input name="desc" required>'}<div class="formgrid"><div><label>Importo (€)</label><input name="amount" type="number" min=".01" step=".01" required></div><div><label>Data</label><input name="date" type="date" value="${today()}" required></div></div><label>Categoria</label><select name="category">${cats.map(c=>`<option>${c}</option>`).join('')}</select>${type==='transfer'?`<label>Portafoglio destinazione</label><select name="wallet">${data.wallets.map(w=>`<option value="${w.id}" ${walletId===w.id?'selected':''}>${esc(w.name)}</option>`).join('')}</select>`:''}${type==='expense'?`<label>Pagata da</label><select name="wallet"><option value="">Conto principale</option><option value="partner">Compagna · Alimentari</option>${data.wallets.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select>`:type==='transfer'?'<label><input style="width:auto" name="back" type="checkbox"> Prelievo verso conto principale</label>':''}<button class="primary" style="width:100%;margin-top:14px">Conferma</button></form>`);enhance(type);if(type==='transfer'&&walletId){let n=pending(data.wallets.find(w=>w.id===walletId));if(n)document.querySelector('.modal [name=amount]').value=n/100}}
-function closeModal(){document.getElementById('modalRoot').innerHTML=''}
-function modal(s){document.getElementById('modalRoot').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal">${s}</div></div>`}
-
-
-function openWallet(id=''){let w=data.wallets.find(x=>x.id===id);modal(`<div class="section"><h2>${w?'Modifica':'Nuovo'} portafoglio</h2><button class="secondary" onclick="closeModal()">Chiudi</button></div><form onsubmit="saveWallet(event,'${id}')"><label>Nome</label><input name="name" value="${esc(w?.name||'')}" required><div class="formgrid"><div><label>Icona</label><input name="icon" value="${esc(w?.icon||'🎯')}"></div><div><label>Target / budget (€)</label><input name="target" type="number" min="0" step=".01" value="${w?.target||0}"></div></div><label>Tipo</label><select name="kind" ${['food','fun','emergency','invest','deposit','travel'].includes(id)?'disabled':''}>${id==='fun'?'<option selected>Svago per ciclo</option>':''}${[['periodic','Budget periodico (riporto avanzo/deficit)'],['saving','Risparmio accumulativo'],['goal','Obiettivo dedicato']].map(([v,l])=>`<option value="${v}" ${w?.kind===v?'selected':''}>${l}</option>`).join('')}</select><label>Data obiettivo (facoltativa)</label><input name="deadline" type="date" value="${esc(w?.deadline||'')}"><label>Saldo già presente (€)</label><input name="opening" type="number" min="0" step=".01" value="${w?.balance||0}" ${w&&data.transactions.some(t=>t.wallet===id)?'disabled':''}><label>Ordine di copertura dei budget periodici</label><input name="priority" type="number" min="1" max="99" value="${w?.priority||3}"><button class="primary" style="width:100%;margin-top:14px">Salva</button></form>`)}
-function saveWallet(e,id){e.preventDefault();let f=new FormData(e.target),old=data.wallets.find(w=>w.id===id),w={id:id||uid(),name:f.get('name').trim(),icon:f.get('icon')||'🎯',target:Number(f.get('target'))||0,deadline:f.get('deadline'),kind:old&&['food','fun','emergency','deposit','invest','travel'].includes(id)?old.kind:f.get('kind'),priority:Number(f.get('priority'))||3,balance:f.has("opening")?Number(f.get("opening")):old.balance};if(old)data.wallets=data.wallets.map(x=>x.id===id?w:x);else data.wallets.push(w);save();closeModal();render()}
-function openRecurring(){modal(`<div class="section"><h2>Spesa ricorrente</h2><button class="secondary" onclick="closeModal()">Chiudi</button></div><form onsubmit="saveRecurring(event)"><label>Descrizione</label><input name="name" placeholder="Affitto, rata, bolletta..." required><div class="formgrid"><div><label>Importo (€)</label><input name="amount" type="number" min=".01" step=".01" required></div><div><label>Scadenza</label><input name="due" type="date" required></div></div><label>Categoria</label><select name="category"><option>Affitto</option><option>Casa / Abitazione</option><option>Bollette</option><option>Rate e finanziamenti</option><option>Assicurazioni</option><option>Alimentari</option><option>Altro</option></select><label>Frequenza</label><select name="freq"><option value="monthly">Mensile</option><option value="once">Una volta</option><option value="weekly">Settimanale</option><option value="yearly">Annuale</option></select><label>Ultima scadenza inclusa (facoltativa)</label><input type="date" name="end"><button class="primary" style="width:100%;margin-top:14px">Salva scadenza</button></form>`)}
-function saveRecurring(e){e.preventDefault();let f=new FormData(e.target);if(f.get('end')&&f.get('end')<f.get('due'))return alert('Fine precedente alla scadenza');data.recurring.push({end:f.get('end'),id:uid(),name:f.get('name'),amount:Number(f.get('amount')),due:f.get('due'),category:f.get('category'),freq:f.get('freq'),active:true});save();closeModal();render()}
-function saveProfile(){data.profile.initial=Number(document.getElementById("initial").value)||0;data.profile.payDay=Math.max(1,Math.min(31,Math.floor(Number(document.getElementById('payday').value))||27));data.profile.cashBuffer=Math.max(0,Number(document.getElementById('buffer').value)||0);save();render();toast('Impostazioni salvate')}
-function estimate(){
- let w=data.wallets.find(x=>x.id==='emergency')
- let monthly=sum(data.wallets.filter(x=>x.kind==='periodic'),x=>x.target)+sum(data.recurring.filter(r=>r.active&&r.freq!=='once'),r=>r.amount*(r.freq==='weekly'?52/12:r.freq==='yearly'?1/12:1))
- let goal=Math.ceil(3*monthly)
- if(!goal||!w)return alert('Completa prima i budget')
- if(confirm('Spese mensili stimate '+euro(monthly)+' · Saldo fondo '+euro(w.balance)+' · Mancano '+euro(Math.max(0,goal-w.balance))+'. Impostare obiettivo '+euro(goal)+' dalle prossime entrate?')){w.target=goal;save();render()}
-}
-function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='backup-finanza-v2-'+today()+'.json';a.click();URL.revokeObjectURL(u)}
-function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(![21,22].includes(x.version)||!Array.isArray(x.wallets)||!Array.isArray(x.transactions))throw 0;if(!x.profile||!Array.isArray(x.cycles)||!Array.isArray(x.recurring)||![...x.wallets,...x.recurring].every(w=>/^[a-z0-9-]+$/i.test(w.id))||x.recurring.some(r=>!/^\d{4}-\d{2}-\d{2}$/.test(r.due)||!['monthly','weekly','yearly','once'].includes(r.freq))||!['payDay','cashBuffer','initial'].every(k=>Number.isFinite(x.profile[k])))throw 0;if(!['food','invest','deposit','travel','emergency'].every(id=>x.wallets.some(w=>w.id===id))||x.wallets.some(w=>![w.target,w.balance].every(Number.isFinite))||x.cycles.some(c=>!c.left||Object.values(c.left).some(v=>!Number.isSafeInteger(v)||v<0))||x.recurring.some(r=>!Number.isFinite(r.amount)||isNaN(date(r.due)))||x.transactions.some(t=>!Number.isFinite(t.amount)||typeof t.date!=='string')||x.profile.weights&&!x.profile.weights.every(a=>Array.isArray(a)&&a.every(Number.isFinite))||x.clock&&isNaN(date(x.clock)))throw 0;if(!confirm('Sostituire i dati della modalità aperta con questo backup?'))return;data=upgrade(x);if(!sim)delete data.clock;save();render();toast('Backup ripristinato')}catch(_){alert('Backup V2 non valido')}};r.readAsText(f)}
-function resetData(){if(confirm('Azzerare la modalità aperta? Esporta prima un backup.')){data=upgrade(structuredClone(seed));save();render()}}
-const ct=x=>Math.round(x*100),money=x=>euro(x/100),iso=d=>d.toLocaleDateString('sv-SE'),date=s=>new Date(s+'T12:00:00')
-function shift(s,m,day){
- let d=date(s);d.setDate(1);d.setMonth(d.getMonth()+m)
- d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return iso(d)
-}
-function advance(r){
- if(r.base){Object.assign(r,r.base);delete r.base}let d=date(r.due);r.day??=d.getDate()
- if(r.freq==='weekly'){d.setDate(d.getDate()+7);r.due=iso(d)}
- else if(r.freq==='once')r.active=false
- else r.due=shift(r.due,r.freq==='monthly'?1:12,r.day);if(r.end&&r.due>r.end)r.active=false
-}
-function dues(){
- let a=[],end=nextPay()
- for(let item of data.recurring){let r={...item}
- while(r.active&&r.due<=end&&a.length<5000){a.push({...r});advance(r)}}
- return a.sort((a,b)=>a.due.localeCompare(b.due))
-}
-function cashNow(){return ct(data.profile.initial)+sum(data.transactions,t=>t.partner||t.inside?0:t.type==='income'?ct(t.amount):t.type==='expense'?-ct(t.cash??t.amount):ct(t.amount)*(t.back?1:-1))}
-function free(){return cashNow()-ct(data.profile.cashBuffer)-sum(dues(),r=>ct(r.amount))}
-function pending(w){return sum(data.cycles,c=>c.left[w.id]||0)}
-function totalPlan(){return sum(data.wallets,pending)}
-function transfer(w,n,back=false,d=today()){
- if(!back){data.ceiling=undefined;let rest=n;for(let c of data.cycles){let used=Math.min(rest,c.left[w.id]||0);if(used)c.left[w.id]-=used;rest-=used}}
- w.balance=(ct(w.balance)+(back?-n:n))/100
- data.transactions.push({id:uid(),type:'transfer',category:back?'Prelievo':'Versamento',description:(back?'Da ':'Verso ')+w.name,wallet:w.id,amount:n/100,back,date:d})
-}
-function done(){save();closeModal();render();toast('Registrato sul dispositivo')}
-function addTx(e,type){
- e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),n=ct(+f.amount),w=data.wallets.find(x=>x.id===f.wallet)
- if(!Number.isSafeInteger(n)||n<=0||f.date>today())return alert('Controlla importo e data')
- if(type==='transfer'){
- let back=!!f.back;if(!back&&w.id==='fun'&&n>funRoom())return alert('Plafond Svago superato')
- if(back&&ct(w.balance)<n)return alert('Saldo del portafoglio insufficiente')
- if(!back&&n>free()-totalPlan()+pending(w)&&!confirm('Superi la disponibilità dopo scadenze e riserva. Registrare un trasferimento già eseguito?'))return
- transfer(w,n,back,f.date);return done()
- }
- let t={id:uid(),type,description:f.desc.trim(),category:f.category,amount:n/100,date:f.date}
- if(type==='expense'){
- if(f.wallet==='partner'){t.partner=true;t.category='Alimentari';t.cash=0}
- if(w?.id==='fun'&&ct(w.balance)<n)return alert('Saldo Svago insufficiente')
- if(w?.id==='food')t.category='Alimentari'
- if(/affitto/i.test(f.desc)&&!t.partner)t.category='Affitto'
- let r=data.recurring.find(x=>x.active&&x.amount===t.amount&&x.category===t.category)
- let matched=!t.partner&&!w&&r&&confirm('Segnare come pagata la scadenza '+r.name+' del '+fmt(r.due)+'?')
- if(w){let used=Math.min(n,ct(w.balance));if(used<n&&!confirm('Prelievo aggiuntivo dal conto principale di '+money(n-used)+'?'))return
- w.balance=(ct(w.balance)-used)/100;t.wallet=w.id;t.cash=(n-used)/100}if(matched){t.fixed=true;advance(r)}
- if(!t.partner&&(!w||t.cash>0)){
- let target=w||by('food')
- if(target.kind==='periodic'&&(w||t.category==='Alimentari')&&pending(target))amend(target,Math.max(0,pending(target)-ct(t.cash??t.amount)))
- }
- }
- if(type==='income')return receive(t,f)
- data.transactions.push(t);done()
-}
-function applyPlan(){
- if(data.wallets.some(w=>w.kind==='periodic'&&pending(w)>budget(w))&&!confirm('Una proposta supera il budget ancora scoperto. Confermi di aver già effettuato i versamenti?'))return
- if(pending(by('fun'))>funRoom())return alert('Riduci la quota Svago');if(totalPlan()<=0||totalPlan()>free()||!confirm('Registrare tutti i versamenti già eseguiti per '+money(totalPlan())+'?'))return
- for(let w of data.wallets)if(pending(w))transfer(w,pending(w));done()
-}
-function quick(){
- let s=document.getElementById('quick').value,a=s.match(/\d+(?:[.,]\d{1,2})?/)
- if(!a)return alert('Inserisci anche un importo')
- let cat=/quattordicesima/i.test(s)?'Quattordicesima':/tredicesima/i.test(s)?'Tredicesima':/stipendio/i.test(s)?'Stipendio':/bonus|extra|entrata/i.test(s)?'Altra entrata':/affitto/i.test(s)?'Affitto':/alimentari|supermercato/i.test(s)?'Alimentari':/rata/i.test(s)?'Rate e finanziamenti':'Altro'
- openTx(['Stipendio','Tredicesima','Quattordicesima','Altra entrata'].includes(cat)?'income':'expense')
- let f=document.querySelector('.modal form').elements;f.desc.value=s;f.amount.value=a[0].replace(',','.');f.category.value=cat;f.category.onchange?.()
- if(cat==='Alimentari')f.wallet.value='food'
-}
-
-const el=id=>document.getElementById(id)
-function line(a,b){return `<div class="line"><span>${a}</span><b>${money(b)}</b></div>`}
-function breakdown(){return `<details class="panel"><summary>Come si arriva a questa cifra?</summary>
-${line('Conto principale',cashNow())}${line('Cuscinetto',-ct(data.profile.cashBuffer))}
-${dues().map(r=>line(esc(r.name)+' · '+fmt(r.due),-ct(r.amount))).join('')}
-${line('Versamenti da fare',-totalPlan())}<hr>${line('Margine',free()-totalPlan())}
-<button class="secondary" onclick="go('settings')">Gestisci scadenze</button></details>`}
-function homeView(){
- let f=free()-totalPlan(),safe=Math.max(0,f),d=days(),now=today(),mon=plus(now,-(date(now).getDay()+6)%7)
- let daily=a=>sum(data.transactions.filter(t=>period(t)&&t.date>=a&&t.type==='expense'&&!t.partner&&!t.fixed),t=>ct(t.cash??t.amount))
- let spentToday=daily(now),rate=Math.floor((safe+spentToday)/d),left=Math.min(safe,Math.max(0,rate-spentToday)),week=Math.min(safe,Math.max(0,Math.floor((safe+spentToday)*Math.min(d,7)/d)-spentToday))
- let total=sum(data.wallets,w=>ct(w.balance)),food=by('food')
- return `${data.migrated?'<div class="notice">Dati 2.1 · ultimo stipendio attribuito al mese di accredito. Controlla il piano importato in Consigli prima di confermare.</div>':''}<section class="panel hero"><div class="tag">OGGI · ANCORA DISPONIBILI</div><div class="big">${money(left)}</div>
- <small>${money(spentToday)} già spesi oggi · quota ${money(rate)}</small>
- <div class="duo"><div><small>Prossimi ${Math.min(7,d)} giorni</small><b>${money(week)}</b></div><div><small>Fino allo stipendio</small><b>${money(safe)}</b></div></div></section>
- <div class="panel"><b class="${f<0?'red':spentToday>rate?'gold':'green'}">${f<0?'Mancano '+money(-f)+' per coprire gli impegni':spentToday>rate?'Oggi hai superato la quota':rate<ct(data.profile.low)?'Margine giornaliero ridotto':'Sei in linea con il budget'}</b>
- <p>${late()?'Stipendio atteso non registrato. ':''}Previsione al ${fmt(nextPay())} · ${d} giorni. Le tre cifre includono oggi e non si sommano.</p>
- <small>Spese libere nel ciclo da lunedì · ${money(daily(mon))}<br>Media del ciclo · ${money(Math.round(daily(start())/Math.max(1,span(start(),now)+1)))} al giorno</small></div>
- ${breakdown()}
- ${totalPlan()?`<button class="primary" onclick="go('plan')">Rivedi i versamenti · ${money(totalPlan())}</button>`:''}
- <h2>I tuoi soldi</h2><section class="panel">${line('Conto principale',cashNow())}${line('Nei portafogli',total)}${line('Patrimonio totale',cashNow()+total)}<small>Nel mese solare · entrate ${euro(income())} · spese ${euro(expenses())}</small></section>
- <section class="panel"><b>Alimentari · famiglia</b>${line('Spesi nel ciclo',spent(food))}${line('Budget restante',Math.max(0,ct(food.target)-spent(food)-(food.over||0)))}<small>Comprende gli acquisti della tua compagna. Saldo del tuo pocket · ${euro(food.balance)}</small><button class="secondary" onclick="partner()">Ha pagato la mia compagna</button></section>
- <h2>Portafogli</h2>${data.wallets.map(wallet).join('')}`
-}
-function partner(){openTx();let f=document.querySelector('.modal form').elements;f.wallet.value='partner';f.category.value='Alimentari';f.desc.value='Spesa alimentare'}
-function addView(){let net=sum(data.transactions.filter(t=>t.wallet==='fun'&&t.type!=='transfer'),t=>ct(t.amount)*(t.type==='income'?1:-1));return `<h2>Registra un movimento</h2><div class="panel"><div class="actions"><button class="primary" onclick="openTx()">− Spesa</button><button class="secondary" onclick="openTx('income')">＋ Entrata</button><button class="secondary" onclick="openTx('transfer')">⇄ Trasferimento</button></div><label>Scrivi o detta con la tastiera</label><input id="quick" placeholder="Es. stipendio 2300"><button class="primary" onclick="quick()">Controlla movimento</button></div><div class="panel"><button class="secondary" onclick="partner()">Alimentari · paga la compagna</button><button class="secondary" onclick="funResult()">Registra risultato Svago</button>${line("Risultato storico Svago",net)}<p class="muted">Registra solo importi già disponibili. Le perdite non vengono reintegrate.</p></div>`}
-function enhance(type){
- if(type==='expense'){
- let f=document.querySelector('.modal form').elements
- f.category.onchange=()=>{if(f.category.value==='Alimentari'&&!f.wallet.value)f.wallet.value='food'}
- }
- if(type!=='income')return
- let f=document.querySelector('.modal form'),c=f.elements.category
- c.insertAdjacentHTML('afterend',`<div id="salary"><label>Mensilità di riferimento</label><input name="ref" type="month" value="${month()}"><label>Quota extra già inclusa nel totale (€)</label><input name="extra" type="number" step=".01" min="0" value="0"><select name="special"><option>Quattordicesima</option><option>Tredicesima</option></select><small>Solo lo stipendio apre un ciclo. Il residuo Svago torna sul conto previa conferma.</small></div>`)
- c.onchange=()=>el('salary').hidden=c.value!=='Stipendio';c.onchange()
-}
-function askAmount(label,n){let s=prompt(label,n);if(s===null||!/^\d+([.,]\d{1,2})?$/.test(s.trim()))return null;let a=ct(+s.replace(',','.'));return Number.isSafeInteger(a)?a:null}
-function funResult(){
- let w=by('fun'),old=ct(w.balance),n=askAmount('Saldo effettivo di Svago dopo il risultato (€)',w.balance)
- if(n===null||old===n)return
- let gain=n>old
- w.balance=n/100
- data.transactions.push({id:uid(),date:today(),wallet:'fun',type:gain?'income':'expense',amount:Math.abs(old-n)/100,cash:0,inside:true,category:'Svago',description:gain?'Guadagno Svago':'Perdita Svago'})
- done()
-}
-function planView(){
- let c=data.cycles.at(-1),p=totalPlan(),f=free(),reasons={food:'Copre il budget familiare ancora scoperto.',fun:'Una quota per ciclo, senza reintegri.',emergency:'Priorità alla riserva per imprevisti.',invest:'Quota per il lungo periodo.',deposit:'Accantonamento sul deposito.',travel:'Risparmio per i viaggi.'}
- return `<div class="panel hero"><div class="tag">DA TRASFERIRE</div><div class="big">${money(p)}</div><small>${c?.amount?esc(c.category)+' · ultima entrata '+money(c.amount)+' il '+fmt(c.date):'I consigli nascono con nuove entrate.'}</small>${line('Liberi dopo il piano',f-p)}</div>
- ${breakdown()}<div class="panel"><b>Scadenze fino al ${fmt(nextPay())}</b>${dues().map(r=>line(esc(r.name)+' · '+fmt(r.due),ct(r.amount))).join('')||'<p>Nessun pagamento previsto</p>'}</div>
- <h2>Come distribuire i tuoi soldi</h2><small>Include le proposte precedenti ancora aperte. Modificare una quota lascia la differenza sul conto. Registra solo i trasferimenti eseguiti su Revolut.</small>
- ${p>f?`<p class="red">Mancano ${money(p-f)}. Riduci le proposte prima di confermare.</p>`:''}
- ${data.wallets.map(w=>{let n=pending(w),warn=w.kind==='periodic'&&n>budget(w);return `<div class="panel">${line(esc(w.name),n)}<small>${warn?'Budget cambiato. Controlla la proposta. ':''}${!n?'Nessun versamento previsto. ':''}${reasons[w.id]||'Obiettivo personale.'} ${w.deadline?'Entro '+fmt(w.deadline):''}</small>
- ${w.target?`<progress max="${ct(w.target)}" value="${ct(w.balance)+n}"></progress><small>Saldo e proposta · ${money(ct(w.balance)+n)} su ${euro(w.target)}</small>`:''}
- ${p?`<button class="secondary" onclick="adjust('${w.id}')">Modifica</button>`:''}
- ${n?`<button class="secondary" onclick="openTx('transfer','${w.id}')">Registra versamento</button>`:''}</div>`}).join('')}
- ${p&&p<=f?'<button class="primary" onclick="applyPlan()">Registra tutti i versamenti</button>':''}`
-}
-function adjust(id){
- let w=by(id),n=askAmount('Nuova proposta in euro, zero per annullare',pending(w)/100)
- if(n===null)return
- if(n>pending(w)&&n-pending(w)>Math.min(data.ceiling??totalPlan(),free())-totalPlan()||id==='fun'&&n>funRoom())return alert('Prima riduci un’altra quota o controlla il limite del ciclo.')
- data.ceiling??=totalPlan();amend(w,n);done()
-}
-function controls(){
- let p=data.profile
- return `<div class="panel"><b>${sim?'Simulazione · '+fmt(today()):'Prova i prossimi mesi'}</b><p>La simulazione usa una copia separata. Il calendario da solo non genera accrediti.</p>
- ${sim?`<input type="date" min="${today()}" value="${today()}" onchange="jump(this.value)"><button class="secondary" onclick="jump(plus(today(),1))">+ Giorno</button><button class="secondary" onclick="jump(shift(today(),1,date(today()).getDate()))">+ Mese</button><button class="secondary" onclick="lab(false)">Esci dalla simulazione</button>`:`<button class="primary" onclick="lab(true)">Simula da oggi</button>${localStorage.pfm_lab?'<button class="secondary" onclick="lab(true,true)">Riprendi</button>':''}`}</div>
+      const el = (id) => document.getElementById(id);
+      function line(a, b) {
+        return `<div class="line"><span>${a}</span><b>${money(b)}</b></div>`;
+      }
+      function breakdown() {
+        return `<details class="panel"><summary>Come si arriva a questa cifra?</summary>
+${line("Conto principale", cashNow())}${line("Riserva di sicurezza", -ct(data.profile.cashBuffer))}
+${dues()
+  .map((r) => line(esc(r.name) + " · " + fmt(r.due), -ct(r.amount)))
+  .join("")}
+${line("Versamenti da fare", -totalPlan())}<hr>${line("Margine", free() - totalPlan())}
+<button class="secondary" onclick="go('settings')">Gestisci scadenze</button></details>`;
+      }
+      function partner() {
+        openTx();
+        let f = document.querySelector(".modal form").elements;
+        f.wallet.value = "partner";
+        f.category.value = "Alimentari";
+        f.desc.value = "Spesa alimentare";
+      }
+      function addView() {
+        let net = sum(
+          data.transactions.filter(
+            (t) => t.wallet === "fun" && t.type !== "transfer",
+          ),
+          (t) => ct(t.amount) * (t.type === "income" ? 1 : -1),
+        );
+        return `<h2>Registra un movimento</h2><div class="panel"><div class="actions"><button class="primary" onclick="openTx()">− Spesa</button><button class="secondary" onclick="openTx('income')">＋ Entrata</button><button class="secondary" onclick="openTx('transfer')">⇄ Trasferimento</button></div><label>Scrivi o detta con la tastiera</label><input id="quick" placeholder="Es. stipendio 2300"><button class="primary" onclick="quick()">Controlla movimento</button></div><div class="panel"><button class="secondary" onclick="partner()">Alimentari · paga la compagna</button><button class="secondary" onclick="funResult()">Registra risultato Svago</button>${line("Risultato storico Svago", net)}<p class="muted">Registra solo importi già disponibili. Le perdite non vengono reintegrate.</p></div>`;
+      }
+      function enhance(type) {
+        if (type === "expense") {
+          let f = document.querySelector(".modal form").elements;
+          f.category.onchange = () => {
+            if (f.category.value === "Alimentari" && !f.wallet.value)
+              f.wallet.value = "food";
+          };
+        }
+        if (type !== "income") return;
+        let f = document.querySelector(".modal form"),
+          c = f.elements.category;
+        c.insertAdjacentHTML(
+          "afterend",
+          `<div id="salary"><label>Mensilità di riferimento</label><input name="ref" type="month" value="${month()}"><label>Quota extra già inclusa nel totale (€)</label><input name="extra" type="number" step=".01" min="0" value="0"><select name="special"><option>Quattordicesima</option><option>Tredicesima</option></select><small>Solo lo stipendio apre un ciclo. Il residuo Svago torna sul conto previa conferma.</small></div>`,
+        );
+        c.onchange = () => (el("salary").hidden = c.value !== "Stipendio");
+        c.onchange();
+      }
+      function askAmount(label, n) {
+        let s = prompt(label, n);
+        if (s === null || !/^\d+([.,]\d{1,2})?$/.test(s.trim())) return null;
+        let a = ct(+s.replace(",", "."));
+        return Number.isSafeInteger(a) ? a : null;
+      }
+      function funResult() {
+        let w = by("fun"),
+          old = ct(w.balance),
+          n = askAmount(
+            "Saldo effettivo di Svago dopo il risultato (€)",
+            w.balance,
+          );
+        if (n === null || old === n) return;
+        let gain = n > old;
+        w.balance = n / 100;
+        data.transactions.push({
+          id: uid(),
+          date: today(),
+          wallet: "fun",
+          type: gain ? "income" : "expense",
+          amount: Math.abs(old - n) / 100,
+          cash: 0,
+          inside: true,
+          category: "Svago",
+          description: gain ? "Guadagno Svago" : "Perdita Svago",
+        });
+        done();
+      }
+      function controls() {
+        let p = data.profile;
+        return `<div class="panel"><b>${sim ? "Simulazione · " + fmt(today()) : "Prova i prossimi mesi"}</b><p>La simulazione usa una copia separata. Il calendario da solo non genera accrediti.</p>
+ ${sim ? `<input type="date" value="${today()}" onchange="jump(this.value)"><button class="secondary" onclick="jump(plus(today(),-1))">− Giorno</button><button class="secondary" onclick="jump(iso(new Date()))">Oggi</button><button class="secondary" onclick="jump(plus(today(),1))">+ Giorno</button><button class="secondary" onclick="jump(shift(today(),1,date(today()).getDate()))">+ Mese</button><button class="secondary" onclick="lab(false)">Esci dalla simulazione</button>` : `<button class="primary" onclick="lab(true)">Simula da oggi</button>${localStorage.lab23 || localStorage.pfm_lab ? '<button class="secondary" onclick="lab(true,true)">Riprendi</button>' : ""}`}</div>
  <details class="panel"><summary>Spese libere e risparmio</summary><p>Riferimenti al giorno per le nuove entrate. La Home divide tutto il margine reale per i giorni rimasti.</p>
- ${['low','aim','high'].map((k,i)=>`<label>${['Minimo desiderato','Obiettivo','Massimo suggerito'][i]} (€)</label><input id="${k}" type="number" step=".01" value="${p[k]}">`).join('')}
+ ${["low", "aim", "high"].map((k, i) => `<label>${["Minimo desiderato", "Obiettivo", "Massimo suggerito"][i]} (€)</label><input id="${k}" type="number" step=".01" value="${p[k]}">`).join("")}
  <p>Pesi in ordine · emergenze, deposito, investimenti, vacanze. Totale 100 per riga. Gli obiettivi entro 90 giorni hanno peso aumentato del 50%.</p>
- ${p.weights.map((a,i)=>`<label>Fondo emergenze ${['sotto il 50%','dal 50% al 84%','da 85%'][i]}</label><input id="weights${i}" value="${a.join(' ')}">`).join('')}
- <button class="primary" onclick="prefs()">Salva preferenze</button></details>`
-}
-function prefs(){
- let [low,aim,high]=['low','aim','high'].map(k=>+el(k).value),weights=[0,1,2].map(i=>el('weights'+i).value.trim().split(/\s+/).map(Number))
- if(!(0<=low&&low<=aim&&aim<=high)||weights.some(a=>a.length!==4||a.some(n=>n<0)||sum(a,n=>n)!==100))return alert('Controlla soglie e percentuali')
- Object.assign(data.profile,{low,aim,high,weights});done()
-}
-function lab(on,resume=false){
- if(on&&!resume){if(localStorage.pfm_lab&&!confirm('Sostituire la precedente simulazione?'))return;save();localStorage.pfm_lab=JSON.stringify({...data,clock:today()})}
- save();sim=on;localStorage.pfm_mode=sim?'lab':'main';data=load();go('home')
-}
-function jump(d){if(sim&&d>=today()){data.clock=d;save();go('home')}}
-function pay(id){
- let r=data.recurring.find(x=>x.id===id),n=askAmount('Pagamento effettivo dal conto · '+r.name+' (€)',r.amount)
- if(!r.active||!n)return
- data.transactions.push({id:uid(),type:'expense',date:today(),description:r.name,category:r.category,amount:n/100,fixed:true});advance(r);done()
-}
-function editDue(id){
- let r=data.recurring.find(x=>x.id===id)
- modal(`<h2>${esc(r.name)}</h2><form onsubmit="changeDue(event,'${id}')"><label>Importo previsto</label><input name="amount" type="number" step=".01" min=".01" required value="${r.amount}"><label>Prossima scadenza</label><input name="due" required type="date" value="${r.due}"><label>Fine serie inclusa</label><input name="end" type="date" value="${esc(r.end||'')}"><label>Modifica importo e data</label><select name="mode"><option value="one">Solo questa scadenza</option><option value="all">Anche le successive</option></select><button class="primary">Salva</button> <button type="button" class="secondary" onclick="closeModal()">Annulla</button></form>`)
-}
-function changeDue(e,id){
- e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),r=data.recurring.find(x=>x.id===id)
- if(f.end&&f.end<f.due)return alert('Controlla la data finale')
- if(f.mode==='one')r.base??={amount:r.amount,due:r.due,day:r.day}
- else{delete r.base;r.day=date(f.due).getDate()}
- Object.assign(r,{amount:+f.amount,due:f.due,end:f.end});done()
-}
-let lastDay=today()
-setInterval(()=>{if(today()!==lastDay&&!el('modalRoot').children.length){lastDay=today();render()}},30000)
-
-render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></body></html>
+ ${p.weights.map((a, i) => `<label>Fondo emergenze ${["sotto il 50%", "dal 50% al 84%", "da 85%"][i]}</label><input id="weights${i}" value="${a.join(" ")}">`).join("")}
+ <button class="primary" onclick="prefs()">Salva preferenze</button></details>`;
+      }
+      function prefs() {
+        let [low, aim, high] = ["low", "aim", "high"].map((k) => +el(k).value),
+          weights = [0, 1, 2].map((i) =>
+            el("weights" + i)
+              .value.trim()
+              .split(/\s+/)
+              .map(Number),
+          );
+        if (
+          !(0 <= low && low <= aim && aim <= high) ||
+          weights.some(
+            (a) =>
+              a.length !== 4 ||
+              a.some((n) => n < 0) ||
+              sum(a, (n) => n) !== 100,
+          )
+        )
+          return alert("Controlla soglie e percentuali");
+        Object.assign(data.profile, { low, aim, high, weights });
+        done();
+      }
+      function pay(id) {
+        let r = data.recurring.find((x) => x.id === id),
+          n = askAmount(
+            "Pagamento effettivo dal conto · " + r.name + " (€)",
+            r.amount,
+          );
+        if (!r.active || !n || !warnCash(n)) return;
+        data.transactions.push({
+          id: uid(),
+          type: "expense",
+          date: today(),
+          description: r.name,
+          category: r.category,
+          amount: n / 100,
+          fixed: true,
+          dueBefore: structuredClone(r),
+        });
+        advance(r);
+        data.transactions.at(-1).dueAfter = structuredClone(r);
+        done();
+      }
+      function editDue(id) {
+        let r = data.recurring.find((x) => x.id === id);
+        modal(
+          `<h2>${esc(r.name)}</h2><form onsubmit="changeDue(event,'${id}')"><label>Importo previsto</label><input name="amount" type="number" step=".01" min=".01" required value="${r.amount}"><label>Prossima scadenza</label><input name="due" required type="date" value="${r.due}"><label>Fine serie inclusa</label><input name="end" type="date" value="${esc(r.end || "")}"><label>Modifica importo e data</label><select name="mode"><option value="one">Solo questa scadenza</option><option value="all">Anche le successive</option></select><button class="primary">Salva</button> <button type="button" class="secondary" onclick="closeModal()">Annulla</button></form>`,
+        );
+      }
+      function changeDue(e, id) {
+        e.preventDefault();
+        let f = Object.fromEntries(new FormData(e.target)),
+          r = data.recurring.find((x) => x.id === id);
+        if (f.end && f.end < f.due) return alert("Controlla la data finale");
+        if (f.mode === "one")
+          r.base ??= { amount: r.amount, due: r.due, day: r.day };
+        else {
+          delete r.base;
+          r.day = date(f.due).getDate();
+        }
+        Object.assign(r, { amount: +f.amount, due: f.due, end: f.end });
+        done();
+      }
+      const paths = {
+        home: "M3 11 12 3 21 11V21H15V14H9V21H3Z",
+        activity: "M3 7H21L17 3 M21 17H3L7 21",
+        add: "M12 3V21M3 12H21",
+        wallets: "M20 6H5Q2 6 3 3L17 1V6M3 4V19Q3 21 5 21H21V6M21 11H15V16H21",
+        plan: "M4 20V14M12 20V4M20 20V9",
+        eye: "M1 12Q12 -4 23 12Q12 28 1 12 M16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12",
+        gear: "M10 2H14L15 5L18 6L21 6L23 10L20 12L21 16L19 19L16 19L14 22H10L8 19L5 19L3 16L4 12L1 10L3 6L6 6L9 5Z M15.5 12A3.5 3.5 0 1 1 8.5 12A3.5 3.5 0 1 1 15.5 12",
+        star: "M12 1Q13 11 23 12Q13 13 12 23Q11 13 1 12Q11 11 12 1",
+      };
+      function ico(k) {
+        return (
+          '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+          paths[k] +
+          '"/></svg>'
+        );
+      }
+      function render() {
+        let theme = localStorage.style23 || "light";
+        document.body.dataset.theme = theme;
+        document.body.classList.toggle("private", privateMode);
+        document.querySelector("header").innerHTML =
+          `<button onclick="go('settings')" class="date">${date(today()).toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}<small>${sim ? "SIMULAZIONE · " : ""}2.3</small></button><button aria-label="Privacy" onclick="privacy()">${ico("eye")}</button><button aria-label="Impostazioni" onclick="go('settings')">${ico("gear")}</button>`;
+        document.querySelector("nav").innerHTML = Object.entries({
+          home: "Home",
+          activity: "Movimenti",
+          add: "Registra",
+          wallets: "Portafogli",
+          plan: "Piano",
+        })
+          .map(
+            ([k, v]) =>
+              `<button aria-label="${v}" class="${k === tab ? "active" : ""} ${k}" onclick="go('${k}')">${ico(k)}${k === "add" ? "" : v}</button>`,
+          )
+          .join("");
+        el("view").innerHTML = privateMode
+          ? '<section class="panel"><h2>Importi nascosti</h2>Premi l’occhio per tornare all’app.</section>'
+          : {
+              home: homeView,
+              activity: activityView,
+              add: addView,
+              wallets: walletView,
+              plan: planView,
+              settings: settingsView,
+            }[tab]();
+        if (tab === "activity" && !privateMode) renderActivity();
+      }
+      function privacy() {
+        privateMode = !privateMode;
+        closeModal();
+        el("toast").style.display = "none";
+        render();
+      }
+      function totalWallet() {
+        return sum(data.wallets, (w) => ct(w.balance));
+      }
+      function freeSpent(from) {
+        return sum(
+          data.transactions.filter(
+            (t) =>
+              period(t) &&
+              t.date >= from &&
+              t.type === "expense" &&
+              !t.partner &&
+              !t.fixed,
+          ),
+          (t) => ct(t.cash ?? t.amount),
+        );
+      }
+      function homeView() {
+        let f = free() - totalPlan(),
+          safe = Math.max(f, 0),
+          d = days(),
+          now = today(),
+          out = freeSpent(now),
+          rate = Math.floor(Math.max(0, f + out) / d),
+          left = Math.max(0, rate - out),
+          week = Math.max(
+            0,
+            Math.floor(((safe + out) * Math.min(d, 7)) / d) - out,
+          );
+        let hour = new Date().getHours(),
+          food = by("food"),
+          p = totalPlan(),
+          all = totalWallet(),
+          age = Math.max(1, span(start(), now) + 1),
+          used = freeSpent(start()),
+          next = dues()[0],
+          target = ct(config().aim);
+        let note =
+          f < 0
+            ? "Mancano " + money(-f) + " per coprire riserva e impegni."
+            : late()
+              ? "Stipendio atteso, ancora da registrare."
+              : out > rate
+                ? "Oggi hai superato la quota di " + money(out - rate) + "."
+                : used > target * age
+                  ? "Nel ciclo stai superando la media desiderata."
+                  : next
+                    ? "Le scadenze inserite sono coperte."
+                    : "Nessuna scadenza inserita fino allo stipendio.";
+        return `<h1>${hour < 13 ? "Buongiorno" : hour < 18 ? "Buon pomeriggio" : "Buonasera"}, ${esc(data.profile.name || "Angelo")}</h1>
+ <section class="bank ${localStorage.card23 === "plain" ? "plain" : ""}"><button onclick="showBalance()">Conto principale <span>›</span><strong>${money(cashNow())}</strong></button><button class="verify" onclick="verifyCash()">Verifica saldo　→</button></section>
+ <section class="panel budget"><div class="ring" style="--pct:${rate ? (100 * left) / rate : 0}%;--color:${out > rate ? "#bb5041" : left < rate * 0.25 ? "#c18835" : "#15936f"}"><div>Oggi puoi spendere<strong>${money(left)}</strong><small>Spesi ${money(out)}</small></div></div>
+ <div class="pair"><div>${d === 1 ? "Oggi" : "Prossimi " + Math.min(d, 7) + " giorni"}<b>${money(week)}</b></div><div>Fino al ${date(nextPay()).toLocaleDateString("it-IT", { day: "numeric", month: "short" })}<b>${money(safe)}</b></div></div></section>
+ <button class="insight ${f < 0 || out > rate ? "red" : ""}" onclick="showBalance()">${ico("star")}${note}</button>
+ ${p ? `<button class="cta" onclick="go('plan')">${ico("wallets")}<div>Distribuisci ${money(p)}<small>${data.wallets.filter(pending).length} da completare</small></div>›</button>` : ""}
+ ${data.subs.some((a) => a.value) && span(data.checked, now) >= 7 ? '<button class="secondary" onclick="investments()">Aggiorna i tuoi investimenti →</button>' : ""}
+ <h2>Prossime scadenze</h2>${calendar(3)}
+ <details class="panel"><summary>Spese libere nel ciclo</summary>${line("Dal " + fmt(start()), used)}${line("Media al giorno", Math.round(used / age))}${line("Da lunedì", freeSpent(plus(now, -((date(now).getDay() + 6) % 7))))}<small>${d} ${d === 1 ? "giorno" : "giorni"} allo stipendio. Le quote si sovrappongono.</small></details>
+ <section class="panel"><b>Alimentari · famiglia</b>${line("Budget del ciclo", ct(food.target) - (food.over || 0))}${line("Spesi insieme", spent(food))}${line("Restano per la famiglia", Math.max(0, ct(food.target) - spent(food) - (food.over || 0)))}${line("Nel tuo pocket", ct(food.balance))}${line("Da versare", pending(food))}<button class="secondary" onclick="partner()">Ha pagato la mia compagna</button></section>
+ <h2>Risparmi e obiettivi</h2>${cards(data.wallets.filter((w) => !["fun", "periodic"].includes(w.kind)))}
+ <section class="panel">${line("Conto principale", cashNow())}${line("Portafogli", all)}${line("Patrimonio", all + cashNow())}<small>Mese solare · entrate ${euro(income())} · spese ${euro(expenses())}</small>${graph(data.samples, "p")}</section>`;
+      }
+      function calendar(n = 999) {
+        return (
+          '<div class="panel">' +
+          [...data.recurring]
+            .filter((r) => r.active)
+            .sort((a, b) => a.due.localeCompare(b.due))
+            .slice(0, n)
+            .map(
+              (r) =>
+                `<button class="item" onclick="go('settings')"><div>${esc(r.name)}<small>${fmt(r.due)}</small></div>${euro(r.amount)} ›</button>`,
+            )
+            .join("") +
+          '<button class="secondary" onclick="go(\'settings\')">Gestisci scadenze</button></div>'
+        );
+      }
+      function sheet(title, body) {
+        modal(
+          `<div class="section"><h2>${title}</h2><button class="secondary" onclick="closeModal()">Chiudi</button></div>${body}`,
+        );
+      }
+      function showBalance() {
+        sheet(
+          "Il tuo conto",
+          breakdown().replace("<details", "<details open") +
+            "<p>La riserva rimane sul conto. Il margine è ciò che resta per le spese libere.</p><small>" +
+            (data.verify
+              ? "Ultima verifica " +
+                fmt(data.verify.d) +
+                " · differenza di allora " +
+                money(data.verify.diff)
+              : "Saldo ricostruito dai movimenti registrati.") +
+            "</small>",
+        );
+      }
+      function verifyCash() {
+        let s = prompt(
+          "Saldo effettivo del conto Revolut, esclusi i pocket (€)",
+          cashNow() / 100,
+        );
+        if (!s || !/^[-]?\d+([.,]\d{1,2})?$/.test(s)) return;
+        let diff = ct(+s.replace(",", ".")) - cashNow();
+        data.verify = { d: today(), diff };
+        save();
+        sheet(
+          "Confronto manuale",
+          line("Registrato", cashNow()) +
+            line("Revolut", cashNow() + diff) +
+            line("Differenza", diff) +
+            '<p>Il saldo registrato resta invariato.</p><button class="primary" onclick="closeModal();go(\'activity\')">Controlla movimenti</button>',
+        );
+      }
+      function cards(ws) {
+        return (
+          '<div class="grid">' +
+          ws
+            .map(
+              (w) =>
+                `<button class="tile" onclick="detail('${w.id}')"><span>${esc(w.icon)} ${esc(w.name)}</span><strong>${euro(w.balance)}</strong>${w.target ? `<progress max="${w.target}" value="${w.balance}"></progress><small>Obiettivo ${euro(w.target)}</small>` : ""}</button>`,
+            )
+            .join("") +
+          "</div>"
+        );
+      }
+      function walletView() {
+        return `<h1>Portafogli</h1><section class="panel">${line("Saldo complessivo", totalWallet())}<button class="primary" onclick="move()">⇄ Sposta denaro</button> <button class="secondary" onclick="openWallet()">＋ Crea</button></section><h2>Risparmi e obiettivi</h2>${cards(data.wallets.filter((w) => !["fun", "periodic"].includes(w.kind)))}<h2>Spese</h2>${cards(data.wallets.filter((w) => ["fun", "periodic"].includes(w.kind)))}<button class="primary" onclick="investments()">Gestisci investimenti</button>`;
+      }
+      function detail(id) {
+        let w = by(id);
+        sheet(
+          esc(w.name),
+          line("Saldo attuale", ct(w.balance)) +
+            line("Da versare", pending(w)) +
+            `<div class="actions"><button class="primary" onclick="move('${id}','cash')">Sposta</button><button class="secondary" onclick="openWallet('${id}')">Modifica</button>${id === "invest" ? '<button class="primary" onclick="investments()">Sottoconti e valori</button>' : id === "deposit" ? '<button class="primary" onclick="deposit()">Aggiorna valore</button>' : ""}</div><h2>Storico</h2>` +
+            data.transactions
+              .filter((t) => t.wallet === id || t.source === id)
+              .reverse()
+              .map(txrow)
+              .join(""),
+        );
+      }
+      function account(id) {
+        if (id === "cash")
+          return { name: "Conto principale", value: cashNow() };
+        let sub = data.subs.find((a) => a.id === id);
+        return sub || { name: by(id).name, value: ct(by(id).balance) };
+      }
+      function subFlow(id, n) {
+        let a = data.subs.find((x) => x.id === id);
+        a.value += n;
+        a.capital += n;
+      }
+      function move(from = "cash", to = "food", amount = 0) {
+        let options = (id) =>
+          [
+            "cash",
+            ...data.wallets.filter((w) => w.id !== "invest").map((w) => w.id),
+            ...data.subs.map((a) => a.id),
+          ]
+            .map(
+              (k) =>
+                `<option value="${k}" ${k === id ? "selected" : ""}>${data.subs.some((a) => a.id === k) ? "Investimenti · " : ""}${esc(account(k).name)}</option>`,
+            )
+            .join("");
+        sheet(
+          "Sposta denaro",
+          `<form oninput="previewMove()" onsubmit="event.preventDefault();commitMove()"><label>Da</label><select id="src">${options(from === "invest" ? "pool" : from)}</select><label>A</label><select id="dst">${options(to === "invest" ? "pool" : to)}</select><label>Importo in euro</label><input id="mv" type="number" step=".01" min=".01" required value="${amount ? amount / 100 : ""}"><div id="preview"></div><small>Registra solo spostamenti effettuati. Nessun ordine o bonifico automatico.</small><button class="primary">Conferma spostamento</button></form>`,
+        );
+        previewMove();
+      }
+      function previewMove() {
+        let a = account(el("src").value),
+          b = account(el("dst").value),
+          n = ct(+el("mv").value);
+        el("preview").innerHTML =
+          "<h3>Dopo lo spostamento</h3>" +
+          line(esc(a.name), a.value - n) +
+          line(esc(b.name), b.value + n);
+      }
+      function commitMove() {
+        let s = el("src").value,
+          d = el("dst").value,
+          n = ct(+el("mv").value),
+          a = account(s),
+          b = account(d);
+        if (
+          s === d ||
+          !Number.isSafeInteger(n) ||
+          n <= 0 ||
+          (s !== "cash" && n > a.value)
+        )
+          return alert("Controlla importo e provenienza");
+        let src = by(s) ? s : "invest",
+          dst = by(d) ? d : "invest";
+        if (d === "fun" && n > funRoom())
+          return alert("Superi il limite Svago del ciclo");
+        if (
+          s === "cash" &&
+          n > free() - totalPlan() + pending(by(dst)) &&
+          !confirm("Superi la disponibilità protetta. Registrare comunque?")
+        )
+          return;
+        if (s === "cash" || d === "cash") {
+          let back = d === "cash",
+            id = back ? s : d,
+            w = by(back ? src : dst);
+          transfer(w, n, back);
+          let t = data.transactions.at(-1);
+          if (w.id === "invest") {
+            let delta = back ? -n : n;
+            subFlow("pool", -delta);
+            subFlow(id, delta);
+            t.sub = id;
+            t.description = (back ? "Da " : "Verso ") + account(id).name;
+          }
+        } else {
+          let x = by(src),
+            y = by(dst);
+          x.balance = (ct(x.balance) - n) / 100;
+          y.balance = (ct(y.balance) + n) / 100;
+          if (src === "invest") subFlow(s, -n);
+          if (dst === "invest") subFlow(d, n);
+          data.transactions.push({
+            id: uid(),
+            date: today(),
+            type: "transfer",
+            inside: true,
+            source: src,
+            wallet: dst,
+            src: s,
+            dst: d,
+            amount: n / 100,
+            description: a.name + " → " + b.name,
+            category: "Spostamento",
+          });
+        }
+        done();
+      }
+      function graph(rows, k, k2) {
+        if (rows.length < 2)
+          return "<small>Il grafico apparirà dal secondo giorno registrato.</small>";
+        let vals = rows.flatMap((r) => [r[k], k2 ? r[k2] : r[k]]),
+          lo = Math.min(...vals),
+          hi = Math.max(...vals);
+        let curve = (key, color) =>
+          `<polyline fill="none" stroke="${color}" stroke-width="2.5" points="${rows.map((r, i) => [4 + (i * 292) / (rows.length - 1), 87 - (80 * (r[key] - lo)) / (hi - lo || 1)].join(",")).join(" ")}"/>`;
+        return `<svg viewBox="0 0 300 94" width="100%">${k2 ? curve(k2, "#ac873a") : ""}${curve(k, "#15936f")}</svg><small>${fmt(rows[0].d)} → ${fmt(rows.at(-1).d)} · ${k2 ? "Verde valore, oro capitale netto" : "Patrimonio"}</small>`;
+      }
+      function investments() {
+        let capital = sum(data.subs, (a) => a.capital),
+          v = ct(by("invest").balance);
+        sheet(
+          "Investimenti",
+          `<small>Valori in euro · ultima verifica ${fmt(data.checked)}</small>${line("Valore", v)}${line("Capitale netto", capital)}${line("Risultato", v - capital)}
+ ${graph(data.samples, "v", "c")}<p>Ripartisci il saldo iniziale con Sposta. Per acquisti e prelievi registra prima il trasferimento. Poi aggiorna i valori da Revolut.</p>
+ <form onsubmit="event.preventDefault();markValues()">${data.subs.map((a, i) => `<div class="panel"><b>${esc(a.name)}</b>${line("Capitale netto", a.capital)}${line("Risultato", a.value - a.capital)}<label>Valore attuale (€)</label><input type="number" min="0" step=".01" required id="mark${i}" value="${a.value / 100}"><button type="button" class="secondary" onclick="move('${a.id}','${i ? "cash" : data.subs[1].id}')">Sposta</button></div>`).join("")}<button class="primary">Aggiorna valori</button></form><button class="secondary" onclick="newSub()">＋ Sottoconto</button><button class="secondary" onclick="splitUI()">Ripartizione versamenti</button><h2>Valutazioni</h2>${data.history
+   .slice()
+   .reverse()
+   .map((h) => line(fmt(h.date) + " · " + esc(h.name), h.value))
+   .join("")}`,
+        );
+      }
+      function newSub() {
+        let name = prompt("Nome del sottoconto")?.trim();
+        if (!name) return;
+        data.subs.push({ id: uid(), name, value: 0, capital: 0 });
+        save();
+        investments();
+      }
+      function splitUI() {
+        sheet(
+          "Percentuali investimenti",
+          `<form onsubmit="event.preventDefault();setSplit()"><p>Solo per i versamenti del piano. Con tutti zeri l’importo resta da ripartire.</p>${data.subs
+            .slice(1)
+            .map(
+              (a, i) =>
+                `<label>${esc(a.name)} (%)</label><input type="number" id="part${i}" min="0" max="100" required value="${a.weight || 0}">`,
+            )
+            .join("")}<button class="primary">Salva</button></form>`,
+        );
+      }
+      function setSplit() {
+        let a = data.subs.slice(1),
+          v = a.map((_, i) => +el("part" + i).value);
+        if (![0, 100].includes(sum(v, (n) => n)))
+          return alert("Totale richiesto 100 oppure 0");
+        a.forEach((s, i) => (s.weight = v[i]));
+        done();
+      }
+      function valueEntry(w, name, n, prev) {
+        let delta = n - prev;
+        w.balance = (ct(w.balance) + delta) / 100;
+        data.history.push({ name, date: today(), value: n, delta });
+        if (delta)
+          data.transactions.push({
+            id: uid(),
+            type: "value",
+            inside: true,
+            wallet: w.id,
+            description:
+              name + " · " + (delta > 0 ? "+" : "−") + money(Math.abs(delta)),
+            amount: n / 100,
+            category: "Valore aggiornato",
+            date: today(),
+          });
+      }
+      function markValues() {
+        let values = data.subs.map((a, i) => ct(+el("mark" + i).value));
+        if (values.some((n) => !Number.isSafeInteger(n) || n < 0))
+          return alert("Valori non validi");
+        data.subs.forEach((a, i) => {
+          valueEntry(by("invest"), a.name, values[i], a.value);
+          a.value = values[i];
+        });
+        data.checked = today();
+        done();
+      }
+      function deposit() {
+        let w = by("deposit"),
+          n = askAmount(
+            "Valore totale del deposito dopo gli interessi (€)",
+            w.balance,
+          );
+        if (n === null) return;
+        valueEntry(w, w.name, n, ct(w.balance));
+        done();
+      }
+      function scheduled(w, n) {
+        if (w.id !== "invest" || !data.subs.some((a) => a.weight))
+          return transfer(w, n);
+        let rest = n,
+          weight = 100;
+        for (let a of data.subs.filter((a) => a.weight)) {
+          let part = Math.round((rest * a.weight) / weight);
+          weight -= a.weight;
+          rest -= part;
+          if (!part) continue;
+          transfer(w, part);
+          subFlow("pool", -part);
+          subFlow(a.id, part);
+          Object.assign(data.transactions.at(-1), {
+            sub: a.id,
+            description: "Verso " + a.name,
+          });
+        }
+      }
+      function planView() {
+        let p = totalPlan(),
+          f = free(),
+          c = data.cycles.at(-1),
+          ws = data.wallets,
+          completed = ws.filter(
+            (w) =>
+              !pending(w) &&
+              data.transactions.some(
+                (t) =>
+                  period(t) &&
+                  t.wallet === w.id &&
+                  t.type === "transfer" &&
+                  !t.back &&
+                  !t.inside,
+              ),
+          ).length;
+        let n = ws.filter(pending).length,
+          paid = (w) =>
+            data.transactions.some(
+              (t) =>
+                period(t) &&
+                t.wallet === w.id &&
+                t.type === "transfer" &&
+                !t.back &&
+                !t.inside,
+            );
+        return `<h1>Piano</h1><section class="panel"><small>DA DISTRIBUIRE</small><strong class="big">${money(p)}</strong><progress max="${n + completed || 1}" value="${completed}"></progress><small>${completed} completati · ${n} da fare nel ciclo</small>
+ ${line("Sul conto dopo i versamenti", cashNow() - p)}${line("Liberi da spendere", f - p)}${p > f ? '<b class="red">Rivedi il piano prima di confermare.</b>' : ""}</section>
+ <button class="secondary" onclick="customize()">Personalizza questo mese</button>
+ ${p || (data.reopen && c) ? '<button class="secondary" onclick="allocUI()">Modifica importi</button>' : ""}
+ <p>Spunta i versamenti già eseguiti su Revolut.</p>
+ <section class="panel">${ws.map((w) => `<div class="item"><button class="check" onclick="one('${w.id}')" ${pending(w) ? "" : "disabled"}>${pending(w) ? "○" : paid(w) ? "✓" : "–"} ${esc(w.name)}</button><button onclick="move('cash','${w.id}',${pending(w)})">${money(pending(w))} ›</button></div>`).join("")}</section>
+ ${p && f >= p ? '<button class="primary" onclick="applyPlan()">Registra tutti i versamenti</button>' : ""}
+ <details class="panel"><summary>Perché queste quote?</summary><p>Prima i budget periodici e le spese libere. Svago solo allo stipendio. Il resto segue gli obiettivi e il livello del fondo emergenze.</p><small>${c?.amount ? esc(c.category) + " · " + money(c.amount) + " il " + fmt(c.date) : "In attesa di nuove entrate"}</small></details>
+ ${breakdown()}<h2>Scadenze fino al ${fmt(nextPay())}</h2><section class="panel">${
+   dues()
+     .map((r) => line(fmt(r.due) + " · " + esc(r.name), ct(r.amount)))
+     .join("") || "Nessuna scadenza"
+ }</section>`;
+      }
+      function one(id) {
+        let w = by(id),
+          n = pending(w);
+        if (!n || totalPlan() > free() || (id === "fun" && n > funRoom()))
+          return alert("Rivedi il piano");
+        if (confirm("Hai già versato " + money(n) + " in " + w.name + "?")) {
+          scheduled(w, n);
+          done();
+        }
+      }
+      function allocUI() {
+        sheet(
+          "Modifica importi",
+          `<form oninput="previewPlan()" onsubmit="event.preventDefault();updatePlan()"><p>Riduci una quota per lasciare denaro sul conto o aumentare un’altra.</p>${data.wallets.map((w) => `<label>${esc(w.name)}</label><input type="number" min="0" step=".01" required id="q${w.id}" value="${pending(w) / 100}">`).join("")}<div id="planInfo"></div><button class="primary">Applica al piano</button></form>`,
+        );
+        previewPlan();
+      }
+      function previewPlan() {
+        let n = sum(data.wallets, (w) => ct(+el("q" + w.id).value));
+        el("planInfo").innerHTML =
+          line("Da distribuire", n) +
+          line("Liberi", free() - n) +
+          line("Al giorno", Math.floor((free() - n) / days()));
+        return n;
+      }
+      function updatePlan() {
+        let n = previewPlan(),
+          max = data.ceiling ?? totalPlan(),
+          q = ct(+el("qfun").value);
+        if (
+          n > Math.min(max, Math.max(0, free())) ||
+          q > funRoom() ||
+          (q > pending(by("fun")) && funRoom() < limitFun())
+        )
+          return alert("Controlla disponibilità e limite Svago");
+        data.reopen = n === 0;
+        data.ceiling = max;
+        for (let w of data.wallets) amend(w, ct(+el("q" + w.id).value));
+        done();
+      }
+      function options(o, v) {
+        return Object.entries(o)
+          .map(
+            ([k, l]) =>
+              `<option value="${k}" ${k === v ? "selected" : ""}>${l}</option>`,
+          )
+          .join("");
+      }
+      function prefUI() {
+        return `<h1>Impostazioni</h1><details class="panel"><summary>Aspetto e profilo</summary><label>Nome</label><input value="${esc(data.profile.name || "Angelo")}" onchange="data.profile.name=this.value;save()"><label>Tema</label><select onchange="localStorage.style23=this.value;render()">${options({ light: "Avorio", sage: "Salvia", dark: "Blu notte", auto: "Automatico" }, localStorage.style23 || "light")}</select><label>Carta</label><select onchange="localStorage.card23=this.value">${options({ leaf: "Foglie", plain: "Tinta unita" }, localStorage.card23)}</select></details><div class="actions"><button class="secondary" onclick="undo()">Annulla ultima azione</button><button class="secondary" onclick="customize()">Gestione mensile</button></div>`;
+      }
+      function customize() {
+        let p = config();
+        sheet(
+          "Gestione mensile",
+          `<form onsubmit="event.preventDefault();changeConfig()"><label>Profilo</label><select id="stylePlan">${options({ regular: "Equilibrato", save: "Massimo risparmio", cash: "Più liquidità", custom: "Personalizzato" }, p.mode)}</select>
+ <label>Obiettivo giornaliero (€)</label><input id="goalDay" required min="0" step=".01" type="number" value="${p.aim}">
+ <label>Limite Svago per ciclo (€)</label><input id="funMax" type="number" min="0" step=".01" required value="${limitFun() / 100}">
+ <label>Investimenti</label><select id="invPlan">${options({ regular: "Regolare", safe: "Prudente", manual: "Manuale" }, p.investMode)}</select>
+ <label>Quota manuale per nuova proposta (€)</label><input id="manual" type="number" min="0" step=".01" required value="${p.manual || 0}">
+ <label>Durata</label><select id="duration"><option value="cycle">Solo ciclo corrente</option><option value="always">Anche i prossimi cicli</option></select>
+ <small>Prudente dimezza il peso se il fondo è sotto metà o il margine è basso. Il piano si ricalcola solo se l’ultima proposta è intatta. Per i versamenti eseguiti usa Sposta.</small><button class="primary">Applica</button></form>`,
+        );
+      }
+      function changeConfig() {
+        let p = {
+          mode: el("stylePlan").value,
+          aim: +el("goalDay").value,
+          fun: +el("funMax").value,
+          investMode: el("invPlan").value,
+          manual: +el("manual").value,
+        };
+        let c = data.cycles.at(-1),
+          t = data.transactions.find((t) => t.id === c?.id);
+        if (p.fun > limitFun() / 100 && funRoom() < limitFun())
+          return alert(
+            "Svago già finanziato. Attendi il prossimo ciclo per aumentarlo.",
+          );
+        if (el("duration").value === "always") {
+          Object.assign(data.profile, p);
+          delete data.custom;
+        } else data.custom = p;
+        if (
+          c?.amount &&
+          t &&
+          period(t) &&
+          totalPlan() &&
+          c.original === sum(Object.values(c.left), (n) => n) &&
+          !data.transactions
+            .slice(data.transactions.indexOf(t) + 1)
+            .some((t) => t.type === "transfer")
+        ) {
+          data.cycles.pop();
+          createPlan(t, c.amount - ct(t.amount));
+        }
+        done();
+        go("plan");
+      }
+      function editTx(id) {
+        let t = data.transactions.find((t) => t.id === id);
+        if (!t) return;
+        let editable =
+          t.type !== "value" &&
+          !t.inside &&
+          !t.sub &&
+          t.wallet !== "invest" &&
+          !t.ref &&
+          t.category !== "Stipendio";
+        sheet(
+          "Movimento",
+          `<form onsubmit="event.preventDefault();correct('${id}',false)"><label>Descrizione</label><input id="txDesc" required value="${esc(t.description)}"><label>Categoria</label><input id="txCat" value="${esc(t.category)}" ${editable ? "" : "disabled"}><label>Importo</label><input id="txN" type="number" min=".01" required step=".01" value="${t.amount}" ${editable ? "" : "disabled"}><label>Data</label><input id="txD" type="date" required max="${today()}" value="${t.date}" ${editable ? "" : "disabled"}><button class="primary">Salva</button> ${editable ? `<button type="button" class="secondary red" onclick="correct('${id}',true)">Elimina</button>` : "<p>Per correggere questa operazione collegata ripristina lo stato precedente.</p>"}</form><button class="secondary" onclick="undo()">Annulla ultima azione</button>`,
+        );
+      }
+      function correct(id, remove) {
+        let t = data.transactions.find((t) => t.id === id),
+          old = ct(t.amount),
+          n = remove ? 0 : ct(+el("txN").value),
+          delta = n - old,
+          w = by(t.wallet);
+        if (
+          !remove &&
+          !delta &&
+          el("txD").value === t.date &&
+          el("txCat").value === t.category
+        ) {
+          t.description = el("txDesc").value;
+          return done();
+        }
+        if (remove && !confirm("Eliminare il movimento e correggere i saldi?"))
+          return;
+        if (!Number.isSafeInteger(n) || n < 0) return;
+        let r =
+          t.dueBefore && data.recurring.find((x) => x.id === t.dueBefore.id);
+        if (
+          remove &&
+          t.fixed &&
+          (!r || JSON.stringify(r) !== JSON.stringify(t.dueAfter))
+        )
+          return alert(
+            "Scadenza già modificata o importata. Usa un backup o annulla le ultime azioni.",
+          );
+        let change = 0,
+          cash = t.cash;
+        if (t.type === "transfer") {
+          change = t.back ? -delta : delta;
+          if (w.id === "fun" && !t.back && delta > funRoom())
+            return alert("Limite Svago");
+        } else if (t.type === "expense" && w) {
+          let used = old - ct(t.cash || 0),
+            next = Math.min(used + ct(w.balance), n);
+          change = used - next;
+          cash = (n - next) / 100;
+          if (w.id === "fun" && cash > 0) return alert("Svago insufficiente");
+        }
+        if (w && ct(w.balance) + change < 0)
+          return alert("Saldo del portafoglio insufficiente");
+        if (
+          !t.partner &&
+          !warnCash(
+            t.type === "income"
+              ? -delta
+              : t.type === "transfer"
+                ? change
+                : w
+                  ? ct(cash) - ct(t.cash || 0)
+                  : delta,
+          )
+        )
+          return;
+        if (w) w.balance = (ct(w.balance) + change) / 100;
+        if (remove && r) Object.assign(r, t.dueBefore);
+        if (remove)
+          data.transactions = data.transactions.filter((u) => u !== t);
+        else
+          Object.assign(t, {
+            amount: n / 100,
+            description: el("txDesc").value,
+            date: el("txD").value,
+            category: el("txCat").value,
+            cash,
+          });
+        if (t.type === "income") {
+          let c = data.cycles.find((c) => c.id === id);
+          if (c) {
+            c.left = {};
+            c.amount = n;
+            c.original = 0;
+          }
+          data.ceiling = totalPlan();
+        }
+        done();
+      }
+      localStorage.mode23 = sim ? "lab" : "main";
+      init23();
+      save(false);
+      let lastDay = today();
+      function refresh() {
+        if (lastDay !== today() && !el("modalRoot").children.length) {
+          lastDay = today();
+          render();
+        }
+      }
+      setInterval(refresh, 30000);
+      document.addEventListener("visibilitychange", refresh);
+      window.addEventListener("pageshow", refresh);
+      window.addEventListener("focus", refresh);
+      render();
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http"))
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+    </script>
+  </body>
+</html>
