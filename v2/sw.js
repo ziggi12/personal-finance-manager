@@ -1,4 +1,4 @@
-const key='pfm-v21-'+self.registration.scope
+const key='pfm-v22-'+self.registration.scope
 self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest'])).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
 self.addEventListener('fetch',e=>{

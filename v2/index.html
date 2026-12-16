@@ -13,10 +13,11 @@ nav button{background:none;border:0;color:var(--muted);font-size:10px;display:fl
 .section{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 8px}.section h2{font-size:16px;margin:0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff10}.row:last-child{border:0}.row small{display:block;margin-top:3px}.amount{font-weight:700;white-space:nowrap}.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}
 button,input,select,textarea{font:inherit}button{cursor:pointer}.primary{background:var(--green);color:#082019;border:0;border-radius:11px;padding:11px 14px;font-weight:700}.secondary{background:var(--p2);border:1px solid var(--line);color:var(--txt);border-radius:11px;padding:9px 12px;font-size:12px}.danger{color:var(--red)}input,select,textarea{width:100%;background:#0d1726;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px}textarea{min-height:75px}label{display:block;color:var(--muted);font-size:12px;margin:11px 0 5px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions{display:flex;gap:8px;flex-wrap:wrap}.notice{font-size:12px;line-height:1.5;color:var(--muted);background:#ffffff08;border-radius:11px;padding:11px;margin-top:11px}.empty{text-align:center;padding:22px;color:var(--muted);font-size:13px}.bar{height:7px;background:#ffffff12;border-radius:99px;overflow:hidden;margin-top:7px}.bar span{display:block;height:100%;background:var(--green)}.modalback{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:10}.modal{width:min(760px,100%);max-height:92vh;overflow:auto;background:#111d2e;border:1px solid var(--line);border-radius:20px 20px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#e8f7f1;color:#10251e;padding:10px 15px;border-radius:99px;display:none;z-index:20;font-weight:650}
 @media(min-width:600px){.app{padding-left:24px;padding-right:24px}.modalback{align-items:center}.modal{border-radius:20px;max-width:560px}}
-input,select,.formgrid>*{min-width:0}button{margin-top:5px}.row{flex-wrap:wrap}nav button{font-size:clamp(9px,2.7vw,12px);padding-inline:1px} .panel{overflow-wrap:anywhere}</style></head><body><div class="app"><header><div><h1>La tua finanza</h1><p>Versione 2.1 · simulazione e test</p></div><span class="pill">EQUILIBRATA</span></header><main id="view"></main></div>
-<nav><button data-tab="home" class="active"><b>⌂</b>Home</button><button data-tab="activity"><b>↕</b>Movimenti</button><button data-tab="wallets"><b>◫</b>Portafogli</button><button data-tab="plan"><b>✧</b>Allocazione</button><button data-tab="settings"><b>⚙</b>Impostazioni</button></nav><div class="toast" id="toast"></div><div id="modalRoot"></div>
+input,select,.formgrid>*{min-width:0}button{margin-top:5px}.row{flex-wrap:wrap}nav button{font-size:clamp(9px,2.7vw,12px);padding-inline:1px} .panel{overflow-wrap:anywhere}body{background:#09121f;font-variant-numeric:tabular-nums;padding-bottom:115px}header{padding-top:18px}h1{font-size:20px}.hero{background:linear-gradient(125deg,#104744,#132b42 85%);padding:22px;border-radius:22px}.big{font-size:clamp(32px,10vw,54px);letter-spacing:-1px;margin:6px 0}.panel{margin:12px 0;padding:17px;border-radius:19px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 0}.duo b{display:block;font-size:19px;margin-top:4px}.duo div{border-top:1px solid #ffffff30;padding-top:12px}summary{cursor:pointer;font-weight:650}small{display:block;line-height:1.55}button{cursor:pointer}nav button{flex:1;max-width:110px;min-width:0}nav [data-tab=add] b{color:#082e27;background:var(--green);border-radius:50%;width:28px;line-height:28px}nav{align-items:center}h2{font-size:19px}.primary{margin-top:12px}.row{gap:7px}.modal{max-height:88dvh;overflow:auto}input,select{font-size:16px;max-width:100%}.hero small{color:#c4dfdf}.tag{color:#8debc6;font-size:11px;letter-spacing:1.5px;font-weight:700}.line{display:flex;justify-content:space-between;gap:8px;margin:13px 0}.line b{white-space:nowrap}progress{width:100%;accent-color:var(--green);height:9px}.notice{margin:12px 0}button.secondary{padding:10px}header button{font-size:12px} 
+</style></head><body><div class="app"><header><div><h1>La tua finanza</h1><p>Versione 2.2</p></div><button class="secondary" onclick="go('settings')">⚙ Impostazioni</button></header><main id="view"></main></div>
+<nav><button data-tab="home" class="active"><b>⌂</b>Home</button><button data-tab="activity"><b>↕</b>Movimenti</button><button data-tab="add"><b>＋</b>Registra</button><button data-tab="wallets"><b>◫</b>Portafogli</button><button data-tab="plan"><b>✧</b>Consigli</button></nav><div class="toast" id="toast"></div><div id="modalRoot"></div>
 <script>
-const euro=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(Number(n)||0),today=()=>iso(new Date()),uid=()=>crypto.randomUUID();
+const euro=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(Number(n)||0),today=()=>data.clock||iso(new Date()),uid=()=>crypto.randomUUID();
 const seed={version:21,profile:{initial:0,payDay:27,cashBuffer:200},wallets:[
 {id:'food',name:'Alimentari',icon:'🛒',kind:'periodic',target:300,balance:0,period:'monthly',priority:2},
 {id:'emergency',name:'Fondo emergenze',icon:'🛟',kind:'saving',target:6000,balance:0,priority:1},
@@ -24,40 +25,111 @@ const seed={version:21,profile:{initial:0,payDay:27,cashBuffer:200},wallets:[
 {id:'deposit',name:'Conto deposito',icon:'🏦',kind:'saving',balance:0,target:0,priority:4},
 {id:'travel',name:'Vacanze e viaggi',icon:'✈️',kind:'goal',target:1500,balance:0,priority:5}
 ],transactions:[],recurring:[],cycles:[]};
-let data=load(),tab='home';
-function load(){try{let x=JSON.parse(localStorage.getItem('pfm_v21'));return x&&x.version===21?x:structuredClone(seed)}catch(e){return structuredClone(seed)}}
-function save(){localStorage.setItem('pfm_v21',JSON.stringify(data))}
+let sim=localStorage.pfm_mode==='lab',data=load(),tab='home';
+function upgrade(x){
+ if(x.version===21){
+ let last=x.transactions.filter(t=>t.type==='income'&&t.category==='Stipendio').sort((a,b)=>b.date.localeCompare(a.date))[0]
+ if(last){x.start=last.date;x.ref=last.date.slice(0,7);x.marker=last.id;x.migrated=true}
+ }
+ x.version=22
+ x.profile={low:8,aim:10,high:13,weights:[[60,20,15,5],[40,25,25,10],[15,30,45,10]],...x.profile}
+ if(!x.wallets.some(w=>w.id==='fun'))x.wallets.push({id:'fun',name:'Svago',icon:'🎟️',target:200,kind:'fun',balance:0,priority:99})
+ return x
+}
+function load(){return upgrade(JSON.parse(localStorage.getItem(sim?'pfm_lab':'pfm_v22')||localStorage.pfm_v21||'null')||structuredClone(seed))}
+function save(){if((localStorage.pfm_mode==='lab')!==sim)throw Error('Modalità cambiata in altra scheda. Ricarica');localStorage.setItem(sim?'pfm_lab':'pfm_v22',JSON.stringify(data))}
+function by(id){return data.wallets.find(w=>w.id===id)}
+function plus(s,n){let d=date(s);d.setDate(d.getDate()+n);return iso(d)}
+function span(a,b){return Math.round((date(b)-date(a))/86400000)}
+function nextPay(){
+ let day=data.profile.payDay,x=shift(today(),0,day)
+ let expected=data.ref?shift(data.ref+'-01',1,day):x>today()?x:shift(today(),1,day)
+ return expected<=today()?shift(today(),1,day):expected
+}
+function late(){return data.ref&&shift(data.ref+'-01',1,data.profile.payDay)<=today()}
+function days(){return Math.max(1,span(today(),nextPay()))}
+function start(){return data.start||shift(nextPay(),-1,data.profile.payDay)}
+function period(t){return t.date>=start()&&(!data.marker||t.date>start()||data.transactions.indexOf(t)>=data.transactions.findIndex(u=>u.id===data.marker))}
+function foodTx(w,t){return t.type==='expense'&&(t.wallet===w.id||w.id==='food'&&t.category==='Alimentari')}
+function spent(w){return sum(data.transactions.filter(t=>period(t)&&foodTx(w,t)),t=>ct(t.amount))}
+function budget(w){return Math.max(0,ct(w.target)-spent(w)-ct(w.balance)-(w.over||0))}
+function funRoom(){return Math.max(0,ct(by('fun').target)-sum(data.transactions.filter(t=>period(t)&&t.wallet==='fun'&&t.type==='transfer'&&!t.back),t=>ct(t.amount)))}
+function amend(w,n){
+ for(let c of data.cycles)c.left[w.id]=0
+ if(n)data.cycles.at(-1).left[w.id]=n
+}
+function receive(t,f){
+ let salary=t.category==='Stipendio',extra=salary?ct(+f.extra||0):0
+ if(salary){
+ if(data.start&&t.date<data.start)return alert('Data precedente al ciclo aperto')
+ if(!/^\d{4}-\d\d$/.test(f.ref)||f.ref<=(data.ref||'')||extra>=ct(t.amount)||shift(f.ref+'-01',1,data.profile.payDay)<=t.date)return alert('Verifica mensilità, duplicati e quota aggiuntiva')
+ if(by('fun').balance&&!confirm('Hai riportato sul conto il residuo Svago di '+euro(by('fun').balance)+'? Conferma per registrare il rientro e aprire il ciclo.'))return
+ if(by('fun').balance)transfer(by('fun'),ct(by('fun').balance),true,t.date)
+ for(let w of data.wallets){
+ if(w.kind==='periodic'){w.over=Math.max(0,spent(w)-ct(w.target));amend(w,0)}
+ if(w.id==='fun')amend(w,0)
+ }
+ delete data.migrated;data.start=t.date;data.marker=t.id;data.ref=t.ref=f.ref;t.amount-=extra/100;t.amount=ct(t.amount)/100
+ }
+ data.transactions.push(t)
+ if(extra)data.transactions.push({...t,id:uid(),category:f.special,description:f.special,amount:extra/100})
+ createPlan(t,extra);done();go('plan')
+}
+function createPlan(t,extra=0){
+ let amount=ct(t.amount)+extra,p=data.profile,available=Math.max(0,free()-totalPlan()),pool=Math.min(amount,available),left={}
+ function put(w,n){let a=Math.min(pool,Math.max(0,Math.round(n)));left[w.id]=(left[w.id]||0)+a;pool-=a}
+ for(let w of [...data.wallets].sort((a,b)=>a.priority-b.priority))if(w.kind==='periodic')put(w,budget(w)-pending(w))
+ let margin=available-(Math.min(amount,available)-pool),d=days()
+ let rate=Math.min(ct(p.high),Math.max(ct(p.low),Math.floor(margin/(3*d))))
+ if(rate>=ct(p.aim))rate=Math.min(rate,ct(p.aim)+Math.floor(Math.max(0,margin-4*d*ct(p.aim))/(6*d)))
+ let hold=Math.min(margin,d*rate)
+ pool=Math.min(pool,margin-hold)
+ if(t.category==='Stipendio')put(by('fun'),Math.min(funRoom(),Math.floor(pool/3)))
+ let e=by('emergency'),progress=(ct(e.balance)+pending(e))/Math.max(1,ct(e.target||6000))
+ let stage=progress<.5?0:progress<.85?1:2
+ let weights=p.weights[stage],ids=['emergency','deposit','invest','travel']
+ let ws=data.wallets.filter(w=>!['fun','periodic'].includes(w.kind))
+ let gap=w=>w.target?Math.max(0,ct(w.target-w.balance)-pending(w)-(left[w.id]||0)):Infinity
+ let weight=w=>(weights[ids.indexOf(w.id)]??5)*(w.deadline&&span(today(),w.deadline)<=90?1.5:1)
+ while(pool){
+ let eligible=ws.filter(w=>gap(w)>0&&weight(w)>0)
+ if(!eligible.length)break
+ let base=pool,total=sum(eligible,weight)
+ for(let w of eligible){let a=Math.min(gap(w),Math.round(base*weight(w)/total));put(w,a);base-=a;total-=weight(w)}
+ }
+ data.ceiling=undefined
+ data.cycles.push({id:t.id,date:t.date,left,amount,stage,hold,category:t.category+(extra?' + mensilità aggiuntiva':'')})
+}
 function sum(a,f){return a.reduce((s,x)=>s+f(x),0)}
 function month(d=today()){return d.slice(0,7)}
 function txMonth(){return data.transactions.filter(t=>month(t.date)===month())}
 function income(){return sum(txMonth().filter(t=>t.type==='income'),t=>t.amount)}
-function expenses(){return sum(txMonth().filter(t=>t.type==='expense'),t=>t.amount)}
+function expenses(){return sum(txMonth().filter(t=>t.type==='expense'&&!t.partner),t=>t.amount)}
 function fmt(d){return new Date(d+'T12:00:00').toLocaleDateString('it-IT')}
 function toast(s){let e=document.getElementById('toast');e.textContent=s;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));let v=document.getElementById('view');v.innerHTML=({home:homeView,activity:activityView,wallets:walletView,plan:planView,settings:settingsView})[tab]();if(tab==="activity")renderActivity()}
-function go(t){tab=t;render()}
+function render(){document.querySelector('header p').textContent='2.2 · '+(sim?'SIMULAZIONE · '+fmt(today()):'Conto personale');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));let v=document.getElementById('view');v.innerHTML=({add:addView,home:homeView,activity:activityView,wallets:walletView,plan:planView,settings:settingsView})[tab]();if(tab==="activity")renderActivity()}
+function go(t){tab=t;render();window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
-function wallet(w){let p=w.target>0?Math.min(100,w.balance/w.target*100):0;return `<div class="panel"><div class="row"><div><b>${esc(w.icon)} ${esc(w.name)}</b><small>${({periodic:'Budget periodico',saving:'Risparmio accumulativo',goal:'Obiettivo dedicato'})[w.kind]} · ${w.target?('Target '+euro(w.target)): 'senza target'}</small></div><b>${euro(w.balance)}</b></div>${w.target?`<div class="bar"><span style="width:${p}%"></span></div>`:''}</div>`}
+function wallet(w){let p=w.target>0?Math.min(100,w.balance/w.target*100):0;return `<div class="panel"><div class="row"><div><b>${esc(w.icon)} ${esc(w.name)}</b><small>${({periodic:'Budget periodico',fun:'Limite per ciclo',saving:'Risparmio accumulativo',goal:'Obiettivo dedicato'})[w.kind]} · ${w.target?('Target '+euro(w.target)): 'senza target'}</small></div><b>${euro(w.balance)}</b></div>${w.target?`<div class="bar"><span style="width:${p}%"></span></div>`:''}</div>`}
 function txrow(t){let sign=t.type==='income'?'+':t.type==='expense'?'−':'⇄',cl=t.type==='income'?'green':t.type==='expense'?'red':'gold';return `<div class="row"><div><b>${esc(t.description)}</b><small>${fmt(t.date)} · ${esc(t.category||'Altro')} · ${t.type==='transfer'?'Trasferimento':t.type==='income'?'Entrata':'Spesa'}</small></div><span class="amount ${cl}">${sign} ${euro(t.amount)}</span></div>`}
-function homeView(){let total=sum(data.wallets,w=>w.balance),cash=cashNow()/100;return `<div class="panel hero"><div class="eyebrow">Conto principale · saldo totale</div><div class="big">${euro(cash)}</div><div class="grid"><div class="metric">Entrate mese<strong class="green">${euro(income())}</strong></div><div class="metric">Spese mese<strong>${euro(expenses())}</strong></div></div></div><div class="grid"><div class="panel metric">Nei portafogli<strong>${euro(total)}</strong></div><div class="panel metric">Dopo le riserve<strong>${money(free())}</strong></div></div><div class="section"><h2>Registra un movimento</h2></div><div class="actions"><button class="primary" onclick="openTx('income')">＋ Entrata</button><button class="secondary" onclick="openTx('expense')">－ Spesa</button><button class="secondary" onclick="openTx('transfer')">⇄ Trasferimento</button></div><div class="panel"><label>Scrivi o detta con la tastiera</label><input id="quick" placeholder="Es. affitto 650 oppure extra 120"><button class="primary" onclick="quick()">Controlla movimento</button></div><div class="section"><h2>Portafogli</h2><button class="secondary" onclick="go('wallets')">Vedi tutti</button></div>${data.wallets.slice(0,3).map(wallet).join('')}<div class="notice">V2 è una versione di test. Dati locali sul dispositivo, nessun collegamento a Revolut. Non usare le proposte per decisioni finanziarie reali.</div>`}
 function activityView(){return `<div class="section"><h2>Cronologia movimenti</h2></div><div class="formgrid"><div><label>Tipo</label><select id="fType" onchange="renderActivity()"><option value="all">Tutti</option><option value="income">Entrate</option><option value="expense">Spese</option><option value="transfer">Trasferimenti</option></select></div><div><label>Categoria</label><select id="fCat" onchange="renderActivity()"><option value="all">Tutte</option>${[...new Set(data.transactions.map(t=>t.category).filter(Boolean))].map(c=>`<option>${esc(c)}</option>`).join('')}</select></div><div><label>Dal</label><input id="fFrom" type="date" onchange="renderActivity()"></div><div><label>Al</label><input id="fTo" type="date" onchange="renderActivity()"></div></div><div id="activityRows" class="panel"></div><div id="activityTotals" class="notice"></div>`}
-function renderActivity(){let type=document.getElementById('fType')?.value||'all',cat=document.getElementById('fCat')?.value||'all',from=document.getElementById('fFrom')?.value||'',to=document.getElementById('fTo')?.value||'';let a=data.transactions.filter(t=>(type==='all'||t.type===type)&&(cat==='all'||t.category===cat)&&(!from||t.date>=from)&&(!to||t.date<=to)).sort((x,y)=>y.date.localeCompare(x.date));let inc=sum(a.filter(t=>t.type==='income'),t=>t.amount),out=sum(a.filter(t=>t.type==='expense'),t=>t.amount);document.getElementById('activityRows').innerHTML=a.map(txrow).join('')||'<div class="empty">Nessun movimento per i filtri selezionati.</div>';document.getElementById('activityTotals').innerHTML=`Entrate: <b class="green">${euro(inc)}</b> · Spese: <b>${euro(out)}</b>`}
+function renderActivity(){let type=document.getElementById('fType')?.value||'all',cat=document.getElementById('fCat')?.value||'all',from=document.getElementById('fFrom')?.value||'',to=document.getElementById('fTo')?.value||'';let a=data.transactions.filter(t=>(type==='all'||t.type===type)&&(cat==='all'||t.category===cat)&&(!from||t.date>=from)&&(!to||t.date<=to)).sort((x,y)=>y.date.localeCompare(x.date));let inc=sum(a.filter(t=>t.type==='income'),t=>t.amount),out=sum(a.filter(t=>t.type==='expense'&&!t.partner),t=>t.amount);document.getElementById('activityRows').innerHTML=a.map(t=>txrow(t.partner?{...t,description:"Compagna · "+t.description}:t)).join('')||'<div class="empty">Nessun movimento per i filtri selezionati.</div>';document.getElementById('activityTotals').innerHTML=`Entrate: <b class="green">${euro(inc)}</b> · Spese: <b>${euro(out)}</b>`}
 function walletView(){return `<div class="section"><h2>I tuoi portafogli</h2><button class="primary" onclick="openWallet()">＋ Crea</button></div>${data.wallets.map(w=>wallet(w)+`<div class="actions"><button class="secondary" onclick="openWallet('${w.id}')">Modifica</button><button class="secondary" onclick="openTx('transfer','${w.id}')">Registra versamento</button></div>`).join('')}`}
 
 
 
 
-function settingsView(){return `<div class="section"><h2>Impostazioni e scadenze</h2></div><div class="panel"><b>Profilo</b><label>Saldo iniziale del conto (€), esclusi i pocket</label><input id="initial" type="number" step=".01" value="${data.profile.initial}"><label>Giorno stipendio</label><input id="payday" type="number" min="1" max="31" value="${data.profile.payDay}"><label>Cuscinetto liquidità (€)</label><input id="buffer" type="number" min="0" value="${data.profile.cashBuffer}"><button class="primary" style="margin-top:12px" onclick="saveProfile()">Salva</button></div><div class="panel"><b>Spese ricorrenti future</b><p class="muted">Le spese previste riservano denaro nel piano ma non vengono registrate come pagate né sottratte dai saldi.</p>${data.recurring.map(r=>`<div class="row"><div><b>${esc(r.name)} · ${euro(r.amount)}</b><small>${fmt(r.due)} · ${esc(r.category)}</small></div>${r.active?`<button class="secondary" onclick="pay('${r.id}')">Pagata</button><button class="secondary" onclick="if(confirm('Fermare questa scadenza?')){data.recurring.find(x=>x.id==='${r.id}').active=false;done()}">Stop</button>`:'Chiusa'}</div>`).join('')}<button class="primary" onclick="openRecurring()">＋ Aggiungi spesa ricorrente</button></div><div class="panel"><b>Fondo emergenze</b><p>Stima di prova su tre mesi di budget periodici e spese ricorrenti. Escludi eventuali duplicati prima di applicarla.</p><button class="secondary" onclick="estimate()">Valuta obiettivo</button></div><div class="panel"><b>Backup</b><div class="actions"><button class="primary" onclick="backup()">Esporta JSON</button><button class="secondary" onclick="document.getElementById('restore').click()">Importa JSON</button><input id="restore" type="file" accept="application/json" hidden onchange="restore(event)"></div></div><div class="panel"><b>Reset simulazione</b><button class="secondary danger" onclick="resetData()">Cancella tutti i dati V2 locali</button></div><div class="notice">Nessun collegamento bancario. I movimenti e i versamenti devono essere inseriti e confermati manualmente.</div>`}
-function openTx(type='expense',walletId=''){let title=type==='income'?'Nuova entrata':type==='transfer'?'Trasferimento interno':'Nuova spesa';let cats=type==='income'?['Stipendio','Straordinari','Bonus','Tredicesima','Rimborso','Regalo','Vendita','Altra entrata']:type==='transfer'?['Versamento portafoglio']:['Altro','Affitto','Casa / Abitazione','Bollette','Alimentari','Rate e finanziamenti','Assicurazioni','Automobile','Trasporti','Abbonamenti','Salute','Tempo libero'];modal(`<div class="section"><h2>${title}</h2><button class="secondary" onclick="closeModal()">Chiudi</button></div><form onsubmit="addTx(event,'${type}')">${type==='transfer'?'':'<label>Descrizione</label><input name="desc" required>'}<div class="formgrid"><div><label>Importo (€)</label><input name="amount" type="number" min=".01" step=".01" required></div><div><label>Data</label><input name="date" type="date" value="${today()}" required></div></div><label>Categoria</label><select name="category">${cats.map(c=>`<option>${c}</option>`).join('')}</select>${type==='transfer'?`<label>Portafoglio destinazione</label><select name="wallet">${data.wallets.map(w=>`<option value="${w.id}" ${walletId===w.id?'selected':''}>${esc(w.name)}</option>`).join('')}</select>`:''}${type==='expense'?`<label>Pagata da</label><select name="wallet"><option value="">Conto principale</option>${data.wallets.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select>`:type==='transfer'?'<label><input style="width:auto" name="back" type="checkbox"> Prelievo verso conto principale</label>':''}<button class="primary" style="width:100%;margin-top:14px">Conferma</button></form>`);if(type==='transfer'&&walletId){let n=pending(data.wallets.find(w=>w.id===walletId));if(n)document.querySelector('.modal [name=amount]').value=n/100}}
+function settingsView(){return `${controls()}<div class="section"><h2>Impostazioni e scadenze</h2></div><div class="panel"><b>Profilo</b><label>Saldo iniziale del conto (€), esclusi i pocket</label><input id="initial" type="number" step=".01" value="${data.profile.initial}"><label>Giorno stipendio</label><input id="payday" type="number" min="1" max="31" value="${data.profile.payDay}"><label>Cuscinetto liquidità (€)</label><input id="buffer" type="number" min="0" value="${data.profile.cashBuffer}"><button class="primary" style="margin-top:12px" onclick="saveProfile()">Salva</button></div><div class="panel"><b>Spese ricorrenti future</b><p class="muted">Le spese previste riservano denaro nel piano ma non vengono registrate come pagate né sottratte dai saldi.</p>${data.recurring.map(r=>`<div class="row"><div><b>${esc(r.name)} · ${euro(r.amount)}</b><small>${fmt(r.due)} · ${esc(r.category)} ${r.end?'· Fine '+fmt(r.end):''}</small></div>${r.active?`<button class="secondary" onclick="editDue('${r.id}')">Modifica</button><button class="secondary" onclick="pay('${r.id}')">Pagata</button><button class="secondary" onclick="if(confirm('Fermare questa scadenza?')){data.recurring.find(x=>x.id==='${r.id}').active=false;done()}">Stop</button>`:'Chiusa'}</div>`).join('')}<button class="primary" onclick="openRecurring()">＋ Aggiungi spesa ricorrente</button></div><div class="panel"><b>Fondo emergenze</b><p>Stima di prova su tre mesi di budget periodici e spese ricorrenti. Escludi eventuali duplicati prima di applicarla.</p><button class="secondary" onclick="estimate()">Valuta obiettivo</button></div><div class="panel"><b>Backup</b><div class="actions"><button class="primary" onclick="backup()">Esporta JSON</button><button class="secondary" onclick="document.getElementById('restore').click()">Importa JSON</button><input id="restore" type="file" accept="application/json" hidden onchange="restore(event)"></div></div><div class="panel"><b>Azzera modalità corrente</b><button class="secondary danger" onclick="resetData()">Azzera solo questa modalità</button></div><div class="notice">Nessun collegamento bancario. I movimenti e i versamenti devono essere inseriti e confermati manualmente.</div>`}
+function openTx(type='expense',walletId=''){let title=type==='income'?'Nuova entrata':type==='transfer'?'Trasferimento interno':'Nuova spesa';let cats=type==='income'?['Stipendio','Straordinari','Bonus','Tredicesima','Quattordicesima','Rimborso','Regalo','Vendita','Altra entrata']:type==='transfer'?['Versamento portafoglio']:['Altro','Affitto','Casa / Abitazione','Bollette','Alimentari','Rate e finanziamenti','Assicurazioni','Automobile','Trasporti','Abbonamenti','Salute','Tempo libero'];modal(`<div class="section"><h2>${title}</h2><button class="secondary" onclick="closeModal()">Chiudi</button></div><form onsubmit="addTx(event,'${type}')">${type==='transfer'?'':'<label>Descrizione</label><input name="desc" required>'}<div class="formgrid"><div><label>Importo (€)</label><input name="amount" type="number" min=".01" step=".01" required></div><div><label>Data</label><input name="date" type="date" value="${today()}" required></div></div><label>Categoria</label><select name="category">${cats.map(c=>`<option>${c}</option>`).join('')}</select>${type==='transfer'?`<label>Portafoglio destinazione</label><select name="wallet">${data.wallets.map(w=>`<option value="${w.id}" ${walletId===w.id?'selected':''}>${esc(w.name)}</option>`).join('')}</select>`:''}${type==='expense'?`<label>Pagata da</label><select name="wallet"><option value="">Conto principale</option><option value="partner">Compagna · Alimentari</option>${data.wallets.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select>`:type==='transfer'?'<label><input style="width:auto" name="back" type="checkbox"> Prelievo verso conto principale</label>':''}<button class="primary" style="width:100%;margin-top:14px">Conferma</button></form>`);enhance(type);if(type==='transfer'&&walletId){let n=pending(data.wallets.find(w=>w.id===walletId));if(n)document.querySelector('.modal [name=amount]').value=n/100}}
 function closeModal(){document.getElementById('modalRoot').innerHTML=''}
 function modal(s){document.getElementById('modalRoot').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal">${s}</div></div>`}
 
 
-function openWallet(id=''){let w=data.wallets.find(x=>x.id===id);modal(`<div class="section"><h2>${w?'Modifica':'Nuovo'} portafoglio</h2><button class="secondary" onclick="closeModal()">Chiudi</button></div><form onsubmit="saveWallet(event,'${id}')"><label>Nome</label><input name="name" value="${esc(w?.name||'')}" required><div class="formgrid"><div><label>Icona</label><input name="icon" value="${esc(w?.icon||'🎯')}"></div><div><label>Target / budget (€)</label><input name="target" type="number" min="0" step=".01" value="${w?.target||0}"></div></div><label>Tipo</label><select name="kind">${[['periodic','Budget periodico (riporto avanzo/deficit)'],['saving','Risparmio accumulativo'],['goal','Obiettivo dedicato']].map(([v,l])=>`<option value="${v}" ${w?.kind===v?'selected':''}>${l}</option>`).join('')}</select><label>Saldo già presente (€)</label><input name="opening" type="number" min="0" step=".01" value="${w?.balance||0}" ${w&&data.transactions.some(t=>t.wallet===id)?'disabled':''}><label>Ordine di copertura dei budget periodici</label><input name="priority" type="number" min="1" max="99" value="${w?.priority||3}"><button class="primary" style="width:100%;margin-top:14px">Salva</button></form>`)}
-function saveWallet(e,id){e.preventDefault();let f=new FormData(e.target),old=data.wallets.find(w=>w.id===id),w={id:id||uid(),name:f.get('name').trim(),icon:f.get('icon')||'🎯',target:Number(f.get('target'))||0,kind:f.get('kind'),priority:Number(f.get('priority'))||3,balance:f.has("opening")?Number(f.get("opening")):old.balance};if(old)data.wallets=data.wallets.map(x=>x.id===id?w:x);else data.wallets.push(w);save();closeModal();render()}
-function openRecurring(){modal(`<div class="section"><h2>Spesa ricorrente</h2><button class="secondary" onclick="closeModal()">Chiudi</button></div><form onsubmit="saveRecurring(event)"><label>Descrizione</label><input name="name" placeholder="Affitto, rata, bolletta..." required><div class="formgrid"><div><label>Importo (€)</label><input name="amount" type="number" min=".01" step=".01" required></div><div><label>Scadenza</label><input name="due" type="date" required></div></div><label>Categoria</label><select name="category"><option>Affitto</option><option>Casa / Abitazione</option><option>Bollette</option><option>Rate e finanziamenti</option><option>Assicurazioni</option><option>Alimentari</option><option>Altro</option></select><label>Frequenza</label><select name="freq"><option value="monthly">Mensile</option><option value="once">Una volta</option><option value="weekly">Settimanale</option><option value="yearly">Annuale</option></select><button class="primary" style="width:100%;margin-top:14px">Salva scadenza</button></form>`)}
-function saveRecurring(e){e.preventDefault();let f=new FormData(e.target);data.recurring.push({id:uid(),name:f.get('name'),amount:Number(f.get('amount')),due:f.get('due'),category:f.get('category'),freq:f.get('freq'),active:true});save();closeModal();render()}
+function openWallet(id=''){let w=data.wallets.find(x=>x.id===id);modal(`<div class="section"><h2>${w?'Modifica':'Nuovo'} portafoglio</h2><button class="secondary" onclick="closeModal()">Chiudi</button></div><form onsubmit="saveWallet(event,'${id}')"><label>Nome</label><input name="name" value="${esc(w?.name||'')}" required><div class="formgrid"><div><label>Icona</label><input name="icon" value="${esc(w?.icon||'🎯')}"></div><div><label>Target / budget (€)</label><input name="target" type="number" min="0" step=".01" value="${w?.target||0}"></div></div><label>Tipo</label><select name="kind" ${['food','fun','emergency','invest','deposit','travel'].includes(id)?'disabled':''}>${id==='fun'?'<option selected>Svago per ciclo</option>':''}${[['periodic','Budget periodico (riporto avanzo/deficit)'],['saving','Risparmio accumulativo'],['goal','Obiettivo dedicato']].map(([v,l])=>`<option value="${v}" ${w?.kind===v?'selected':''}>${l}</option>`).join('')}</select><label>Data obiettivo (facoltativa)</label><input name="deadline" type="date" value="${esc(w?.deadline||'')}"><label>Saldo già presente (€)</label><input name="opening" type="number" min="0" step=".01" value="${w?.balance||0}" ${w&&data.transactions.some(t=>t.wallet===id)?'disabled':''}><label>Ordine di copertura dei budget periodici</label><input name="priority" type="number" min="1" max="99" value="${w?.priority||3}"><button class="primary" style="width:100%;margin-top:14px">Salva</button></form>`)}
+function saveWallet(e,id){e.preventDefault();let f=new FormData(e.target),old=data.wallets.find(w=>w.id===id),w={id:id||uid(),name:f.get('name').trim(),icon:f.get('icon')||'🎯',target:Number(f.get('target'))||0,deadline:f.get('deadline'),kind:old&&['food','fun','emergency','deposit','invest','travel'].includes(id)?old.kind:f.get('kind'),priority:Number(f.get('priority'))||3,balance:f.has("opening")?Number(f.get("opening")):old.balance};if(old)data.wallets=data.wallets.map(x=>x.id===id?w:x);else data.wallets.push(w);save();closeModal();render()}
+function openRecurring(){modal(`<div class="section"><h2>Spesa ricorrente</h2><button class="secondary" onclick="closeModal()">Chiudi</button></div><form onsubmit="saveRecurring(event)"><label>Descrizione</label><input name="name" placeholder="Affitto, rata, bolletta..." required><div class="formgrid"><div><label>Importo (€)</label><input name="amount" type="number" min=".01" step=".01" required></div><div><label>Scadenza</label><input name="due" type="date" required></div></div><label>Categoria</label><select name="category"><option>Affitto</option><option>Casa / Abitazione</option><option>Bollette</option><option>Rate e finanziamenti</option><option>Assicurazioni</option><option>Alimentari</option><option>Altro</option></select><label>Frequenza</label><select name="freq"><option value="monthly">Mensile</option><option value="once">Una volta</option><option value="weekly">Settimanale</option><option value="yearly">Annuale</option></select><label>Ultima scadenza inclusa (facoltativa)</label><input type="date" name="end"><button class="primary" style="width:100%;margin-top:14px">Salva scadenza</button></form>`)}
+function saveRecurring(e){e.preventDefault();let f=new FormData(e.target);if(f.get('end')&&f.get('end')<f.get('due'))return alert('Fine precedente alla scadenza');data.recurring.push({end:f.get('end'),id:uid(),name:f.get('name'),amount:Number(f.get('amount')),due:f.get('due'),category:f.get('category'),freq:f.get('freq'),active:true});save();closeModal();render()}
 function saveProfile(){data.profile.initial=Number(document.getElementById("initial").value)||0;data.profile.payDay=Math.max(1,Math.min(31,Math.floor(Number(document.getElementById('payday').value))||27));data.profile.cashBuffer=Math.max(0,Number(document.getElementById('buffer').value)||0);save();render();toast('Impostazioni salvate')}
 function estimate(){
  let w=data.wallets.find(x=>x.id==='emergency')
@@ -67,51 +139,31 @@ function estimate(){
  if(confirm('Spese mensili stimate '+euro(monthly)+' · Saldo fondo '+euro(w.balance)+' · Mancano '+euro(Math.max(0,goal-w.balance))+'. Impostare obiettivo '+euro(goal)+' dalle prossime entrate?')){w.target=goal;save();render()}
 }
 function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='backup-finanza-v2-'+today()+'.json';a.click();URL.revokeObjectURL(u)}
-function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(x.version!==21||!Array.isArray(x.wallets)||!Array.isArray(x.transactions))throw 0;if(!x.profile||!Array.isArray(x.cycles)||!Array.isArray(x.recurring)||![...x.wallets,...x.recurring].every(w=>/^[a-z0-9-]+$/i.test(w.id))||x.recurring.some(r=>!/^\d{4}-\d{2}-\d{2}$/.test(r.due)||!['monthly','weekly','yearly','once'].includes(r.freq))||!['payDay','cashBuffer','initial'].every(k=>Number.isFinite(x.profile[k])))throw 0;if(!confirm('Sostituire la simulazione attuale?'))return;data=x;save();render();toast('Backup ripristinato')}catch(_){alert('Backup V2 non valido')}};r.readAsText(f)}
-function resetData(){if(confirm('Cancellare tutti i dati V2 salvati in questo browser?')){localStorage.removeItem('pfm_v21');data=structuredClone(seed);save();render()}}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(![21,22].includes(x.version)||!Array.isArray(x.wallets)||!Array.isArray(x.transactions))throw 0;if(!x.profile||!Array.isArray(x.cycles)||!Array.isArray(x.recurring)||![...x.wallets,...x.recurring].every(w=>/^[a-z0-9-]+$/i.test(w.id))||x.recurring.some(r=>!/^\d{4}-\d{2}-\d{2}$/.test(r.due)||!['monthly','weekly','yearly','once'].includes(r.freq))||!['payDay','cashBuffer','initial'].every(k=>Number.isFinite(x.profile[k])))throw 0;if(!['food','invest','deposit','travel','emergency'].every(id=>x.wallets.some(w=>w.id===id))||x.wallets.some(w=>![w.target,w.balance].every(Number.isFinite))||x.cycles.some(c=>!c.left||Object.values(c.left).some(v=>!Number.isSafeInteger(v)||v<0))||x.recurring.some(r=>!Number.isFinite(r.amount)||isNaN(date(r.due)))||x.transactions.some(t=>!Number.isFinite(t.amount)||typeof t.date!=='string')||x.profile.weights&&!x.profile.weights.every(a=>Array.isArray(a)&&a.every(Number.isFinite))||x.clock&&isNaN(date(x.clock)))throw 0;if(!confirm('Sostituire i dati della modalità aperta con questo backup?'))return;data=upgrade(x);if(!sim)delete data.clock;save();render();toast('Backup ripristinato')}catch(_){alert('Backup V2 non valido')}};r.readAsText(f)}
+function resetData(){if(confirm('Azzerare la modalità aperta? Esporta prima un backup.')){data=upgrade(structuredClone(seed));save();render()}}
 const ct=x=>Math.round(x*100),money=x=>euro(x/100),iso=d=>d.toLocaleDateString('sv-SE'),date=s=>new Date(s+'T12:00:00')
 function shift(s,m,day){
  let d=date(s);d.setDate(1);d.setMonth(d.getMonth()+m)
  d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return iso(d)
 }
-function nextPay(){let day=data.profile.payDay,x=shift(today(),0,day);return x>today()?x:shift(today(),1,day)}
 function advance(r){
- let d=date(r.due);r.day??=d.getDate()
+ if(r.base){Object.assign(r,r.base);delete r.base}let d=date(r.due);r.day??=d.getDate()
  if(r.freq==='weekly'){d.setDate(d.getDate()+7);r.due=iso(d)}
  else if(r.freq==='once')r.active=false
- else r.due=shift(r.due,r.freq==='monthly'?1:12,r.day)
+ else r.due=shift(r.due,r.freq==='monthly'?1:12,r.day);if(r.end&&r.due>r.end)r.active=false
 }
 function dues(){
  let a=[],end=nextPay()
  for(let item of data.recurring){let r={...item}
- while(r.active&&r.due<=end){a.push({...r});advance(r)}}
+ while(r.active&&r.due<=end&&a.length<5000){a.push({...r});advance(r)}}
  return a.sort((a,b)=>a.due.localeCompare(b.due))
 }
-function cashNow(){return ct(data.profile.initial)+sum(data.transactions,t=>t.type==='income'?ct(t.amount):t.type==='expense'?-ct(t.cash??t.amount):ct(t.amount)*(t.back?1:-1))}
+function cashNow(){return ct(data.profile.initial)+sum(data.transactions,t=>t.partner||t.inside?0:t.type==='income'?ct(t.amount):t.type==='expense'?-ct(t.cash??t.amount):ct(t.amount)*(t.back?1:-1))}
 function free(){return cashNow()-ct(data.profile.cashBuffer)-sum(dues(),r=>ct(r.amount))}
 function pending(w){return sum(data.cycles,c=>c.left[w.id]||0)}
 function totalPlan(){return sum(data.wallets,pending)}
-function budget(w){
- let prev=month(shift(today(),-1,1))
- let spent=m=>sum(data.transactions.filter(t=>t.type==='expense'&&t.wallet===w.id&&month(t.date)===m),t=>ct(t.amount))
- let over=Math.max(0,spent(prev)-ct(w.target))
- return Math.max(0,ct(w.target)-over-spent(month())-ct(w.balance))
-}
-function createPlan(t){
- let pool=Math.max(0,Math.min(ct(t.amount),free()-totalPlan())),left={}
- let ws=[...data.wallets].sort((a,b)=>a.priority-b.priority)
- function put(w,n){let a=Math.min(pool,Math.max(0,n));left[w.id]=a;pool-=a}
- for(let w of ws)if(w.kind==='periodic')put(w,budget(w)-pending(w))
- let base=pool,remaining=ws.filter(w=>w.kind!=='periodic')
- let gap=w=>w.target?Math.max(0,ct(w.target)-ct(w.balance)-pending(w)):Infinity
- let weight=w=>w.id==='emergency'?(gap(w)>ct(w.target)*.5?45:25):w.id==='invest'?30:w.id==='deposit'?25:15
- remaining=remaining.filter(w=>gap(w)>0)
- let weights=sum(remaining,weight)
- for(let w of remaining){let share=Math.round(base*weight(w)/weights);put(w,Math.min(share,gap(w)));weights-=weight(w);base-=share}
- data.cycles.push({id:t.id,date:t.date,left})
-}
 function transfer(w,n,back=false,d=today()){
- if(!back){let rest=n;for(let c of data.cycles){let used=Math.min(rest,c.left[w.id]||0);if(used)c.left[w.id]-=used;rest-=used}}
+ if(!back){data.ceiling=undefined;let rest=n;for(let c of data.cycles){let used=Math.min(rest,c.left[w.id]||0);if(used)c.left[w.id]-=used;rest-=used}}
  w.balance=(ct(w.balance)+(back?-n:n))/100
  data.transactions.push({id:uid(),type:'transfer',category:back?'Prelievo':'Versamento',description:(back?'Da ':'Verso ')+w.name,wallet:w.id,amount:n/100,back,date:d})
 }
@@ -120,47 +172,144 @@ function addTx(e,type){
  e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),n=ct(+f.amount),w=data.wallets.find(x=>x.id===f.wallet)
  if(!Number.isSafeInteger(n)||n<=0||f.date>today())return alert('Controlla importo e data')
  if(type==='transfer'){
- let back=!!f.back
+ let back=!!f.back;if(!back&&w.id==='fun'&&n>funRoom())return alert('Plafond Svago superato')
  if(back&&ct(w.balance)<n)return alert('Saldo del portafoglio insufficiente')
- if(!back&&n>free()&&!confirm('Superi la disponibilità dopo scadenze e riserva. Registrare un trasferimento già eseguito?'))return
+ if(!back&&n>free()-totalPlan()+pending(w)&&!confirm('Superi la disponibilità dopo scadenze e riserva. Registrare un trasferimento già eseguito?'))return
  transfer(w,n,back,f.date);return done()
  }
  let t={id:uid(),type,description:f.desc.trim(),category:f.category,amount:n/100,date:f.date}
  if(type==='expense'){
- if(/affitto/i.test(f.desc))t.category='Affitto'
+ if(f.wallet==='partner'){t.partner=true;t.category='Alimentari';t.cash=0}
+ if(w?.id==='fun'&&ct(w.balance)<n)return alert('Saldo Svago insufficiente')
+ if(w?.id==='food')t.category='Alimentari'
+ if(/affitto/i.test(f.desc)&&!t.partner)t.category='Affitto'
  let r=data.recurring.find(x=>x.active&&x.amount===t.amount&&x.category===t.category)
- let matched=r&&confirm('Segnare come pagata la scadenza '+r.name+' del '+fmt(r.due)+'?')
+ let matched=!t.partner&&!w&&r&&confirm('Segnare come pagata la scadenza '+r.name+' del '+fmt(r.due)+'?')
  if(w){let used=Math.min(n,ct(w.balance));if(used<n&&!confirm('Prelievo aggiuntivo dal conto principale di '+money(n-used)+'?'))return
- w.balance=(ct(w.balance)-used)/100;t.wallet=w.id;t.cash=(n-used)/100}if(matched)advance(r)
+ w.balance=(ct(w.balance)-used)/100;t.wallet=w.id;t.cash=(n-used)/100}if(matched){t.fixed=true;advance(r)}
+ if(!t.partner&&(!w||t.cash>0)){
+ let target=w||by('food')
+ if(target.kind==='periodic'&&(w||t.category==='Alimentari')&&pending(target))amend(target,Math.max(0,pending(target)-ct(t.cash??t.amount)))
  }
- data.transactions.push(t);if(type==='income')createPlan(t);done()
-}
-function pay(id){
- let r=data.recurring.find(x=>x.id===id)
- if(!r.active||!confirm('Confermi il pagamento dal conto di '+euro(r.amount)+' per '+r.name+' del '+fmt(r.due)+'?'))return
- data.transactions.push({id:uid(),type:'expense',date:today(),description:r.name,category:r.category,amount:r.amount});advance(r);done()
+ }
+ if(type==='income')return receive(t,f)
+ data.transactions.push(t);done()
 }
 function applyPlan(){
- if(totalPlan()<=0||totalPlan()>free()||!confirm('Registrare tutti i versamenti già eseguiti per '+money(totalPlan())+'?'))return
+ if(data.wallets.some(w=>w.kind==='periodic'&&pending(w)>budget(w))&&!confirm('Una proposta supera il budget ancora scoperto. Confermi di aver già effettuato i versamenti?'))return
+ if(pending(by('fun'))>funRoom())return alert('Riduci la quota Svago');if(totalPlan()<=0||totalPlan()>free()||!confirm('Registrare tutti i versamenti già eseguiti per '+money(totalPlan())+'?'))return
  for(let w of data.wallets)if(pending(w))transfer(w,pending(w));done()
-}
-function planView(){
- let p=totalPlan(),f=free()
- return `<div class="panel hero">Disponibile dopo le riserve<div class="big">${money(Math.max(0,f))}</div>Conto ${money(cashNow())} · Liquidità protetta ${euro(data.profile.cashBuffer)}</div>
- <div class="panel"><b>Scadenze fino al ${fmt(nextPay())}</b>${dues().map(r=>{let days=Math.round((date(r.due)-date(today()))/86400000);return `<div class="row"><div>${esc(r.name)}<small>${fmt(r.due)} · ${days<0?'Scaduta':days?'Tra '+days+' giorni':'Oggi'}</small></div>${euro(r.amount)}</div>`}).join('')||'<p>Nessun pagamento previsto</p>'}<button class="secondary" onclick="go('settings')">Gestisci scadenze</button></div>
- <h2>Piano residuo · ${money(p)}</h2><p>Le proposte nascono solo con nuove entrate. Registra qui i versamenti effettuati su Revolut.</p>
- ${p>f?`<div class="notice">Mancano ${money(p-f)} per coprire piano e riserve. Conferma completa sospesa.</div>`:''}
- ${data.wallets.filter(pending).map(w=>`<div class="panel"><div class="row"><b>${esc(w.name)}</b>${money(pending(w))}</div><button class="secondary" onclick="openTx('transfer','${w.id}')">Registra anche parziale</button></div>`).join('')}
- ${p&&p<=f?'<button class="primary" onclick="applyPlan()">Registra tutti i versamenti</button>':''}`
 }
 function quick(){
  let s=document.getElementById('quick').value,a=s.match(/\d+(?:[.,]\d{1,2})?/)
  if(!a)return alert('Inserisci anche un importo')
- let cat=/stipendio/i.test(s)?'Stipendio':/bonus|extra|entrata/i.test(s)?'Altra entrata':/affitto/i.test(s)?'Affitto':/alimentari|supermercato/i.test(s)?'Alimentari':/rata/i.test(s)?'Rate e finanziamenti':'Altro'
- openTx(['Stipendio','Altra entrata'].includes(cat)?'income':'expense')
- let f=document.querySelector('.modal form').elements;f.desc.value=s;f.amount.value=a[0].replace(',','.');f.category.value=cat
+ let cat=/quattordicesima/i.test(s)?'Quattordicesima':/tredicesima/i.test(s)?'Tredicesima':/stipendio/i.test(s)?'Stipendio':/bonus|extra|entrata/i.test(s)?'Altra entrata':/affitto/i.test(s)?'Affitto':/alimentari|supermercato/i.test(s)?'Alimentari':/rata/i.test(s)?'Rate e finanziamenti':'Altro'
+ openTx(['Stipendio','Tredicesima','Quattordicesima','Altra entrata'].includes(cat)?'income':'expense')
+ let f=document.querySelector('.modal form').elements;f.desc.value=s;f.amount.value=a[0].replace(',','.');f.category.value=cat;f.category.onchange?.()
  if(cat==='Alimentari')f.wallet.value='food'
 }
+
+const el=id=>document.getElementById(id)
+function line(a,b){return `<div class="line"><span>${a}</span><b>${money(b)}</b></div>`}
+function breakdown(){return `<details class="panel"><summary>Come si arriva a questa cifra?</summary>
+${line('Conto principale',cashNow())}${line('Cuscinetto',-ct(data.profile.cashBuffer))}
+${dues().map(r=>line(esc(r.name)+' · '+fmt(r.due),-ct(r.amount))).join('')}
+${line('Versamenti da fare',-totalPlan())}<hr>${line('Margine',free()-totalPlan())}
+<button class="secondary" onclick="go('settings')">Gestisci scadenze</button></details>`}
+function homeView(){
+ let f=free()-totalPlan(),safe=Math.max(0,f),d=days(),now=today(),mon=plus(now,-(date(now).getDay()+6)%7)
+ let daily=a=>sum(data.transactions.filter(t=>period(t)&&t.date>=a&&t.type==='expense'&&!t.partner&&!t.fixed),t=>ct(t.cash??t.amount))
+ let spentToday=daily(now),rate=Math.floor((safe+spentToday)/d),left=Math.min(safe,Math.max(0,rate-spentToday)),week=Math.min(safe,Math.max(0,Math.floor((safe+spentToday)*Math.min(d,7)/d)-spentToday))
+ let total=sum(data.wallets,w=>ct(w.balance)),food=by('food')
+ return `${data.migrated?'<div class="notice">Dati 2.1 · ultimo stipendio attribuito al mese di accredito. Controlla il piano importato in Consigli prima di confermare.</div>':''}<section class="panel hero"><div class="tag">OGGI · ANCORA DISPONIBILI</div><div class="big">${money(left)}</div>
+ <small>${money(spentToday)} già spesi oggi · quota ${money(rate)}</small>
+ <div class="duo"><div><small>Prossimi ${Math.min(7,d)} giorni</small><b>${money(week)}</b></div><div><small>Fino allo stipendio</small><b>${money(safe)}</b></div></div></section>
+ <div class="panel"><b class="${f<0?'red':spentToday>rate?'gold':'green'}">${f<0?'Mancano '+money(-f)+' per coprire gli impegni':spentToday>rate?'Oggi hai superato la quota':rate<ct(data.profile.low)?'Margine giornaliero ridotto':'Sei in linea con il budget'}</b>
+ <p>${late()?'Stipendio atteso non registrato. ':''}Previsione al ${fmt(nextPay())} · ${d} giorni. Le tre cifre includono oggi e non si sommano.</p>
+ <small>Spese libere nel ciclo da lunedì · ${money(daily(mon))}<br>Media del ciclo · ${money(Math.round(daily(start())/Math.max(1,span(start(),now)+1)))} al giorno</small></div>
+ ${breakdown()}
+ ${totalPlan()?`<button class="primary" onclick="go('plan')">Rivedi i versamenti · ${money(totalPlan())}</button>`:''}
+ <h2>I tuoi soldi</h2><section class="panel">${line('Conto principale',cashNow())}${line('Nei portafogli',total)}${line('Patrimonio totale',cashNow()+total)}<small>Nel mese solare · entrate ${euro(income())} · spese ${euro(expenses())}</small></section>
+ <section class="panel"><b>Alimentari · famiglia</b>${line('Spesi nel ciclo',spent(food))}${line('Budget restante',Math.max(0,ct(food.target)-spent(food)-(food.over||0)))}<small>Comprende gli acquisti della tua compagna. Saldo del tuo pocket · ${euro(food.balance)}</small><button class="secondary" onclick="partner()">Ha pagato la mia compagna</button></section>
+ <h2>Portafogli</h2>${data.wallets.map(wallet).join('')}`
+}
+function partner(){openTx();let f=document.querySelector('.modal form').elements;f.wallet.value='partner';f.category.value='Alimentari';f.desc.value='Spesa alimentare'}
+function addView(){let net=sum(data.transactions.filter(t=>t.wallet==='fun'&&t.type!=='transfer'),t=>ct(t.amount)*(t.type==='income'?1:-1));return `<h2>Registra un movimento</h2><div class="panel"><div class="actions"><button class="primary" onclick="openTx()">− Spesa</button><button class="secondary" onclick="openTx('income')">＋ Entrata</button><button class="secondary" onclick="openTx('transfer')">⇄ Trasferimento</button></div><label>Scrivi o detta con la tastiera</label><input id="quick" placeholder="Es. stipendio 2300"><button class="primary" onclick="quick()">Controlla movimento</button></div><div class="panel"><button class="secondary" onclick="partner()">Alimentari · paga la compagna</button><button class="secondary" onclick="funResult()">Registra risultato Svago</button>${line("Risultato storico Svago",net)}<p class="muted">Registra solo importi già disponibili. Le perdite non vengono reintegrate.</p></div>`}
+function enhance(type){
+ if(type==='expense'){
+ let f=document.querySelector('.modal form').elements
+ f.category.onchange=()=>{if(f.category.value==='Alimentari'&&!f.wallet.value)f.wallet.value='food'}
+ }
+ if(type!=='income')return
+ let f=document.querySelector('.modal form'),c=f.elements.category
+ c.insertAdjacentHTML('afterend',`<div id="salary"><label>Mensilità di riferimento</label><input name="ref" type="month" value="${month()}"><label>Quota extra già inclusa nel totale (€)</label><input name="extra" type="number" step=".01" min="0" value="0"><select name="special"><option>Quattordicesima</option><option>Tredicesima</option></select><small>Solo lo stipendio apre un ciclo. Il residuo Svago torna sul conto previa conferma.</small></div>`)
+ c.onchange=()=>el('salary').hidden=c.value!=='Stipendio';c.onchange()
+}
+function askAmount(label,n){let s=prompt(label,n);if(s===null||!/^\d+([.,]\d{1,2})?$/.test(s.trim()))return null;let a=ct(+s.replace(',','.'));return Number.isSafeInteger(a)?a:null}
+function funResult(){
+ let w=by('fun'),old=ct(w.balance),n=askAmount('Saldo effettivo di Svago dopo il risultato (€)',w.balance)
+ if(n===null||old===n)return
+ let gain=n>old
+ w.balance=n/100
+ data.transactions.push({id:uid(),date:today(),wallet:'fun',type:gain?'income':'expense',amount:Math.abs(old-n)/100,cash:0,inside:true,category:'Svago',description:gain?'Guadagno Svago':'Perdita Svago'})
+ done()
+}
+function planView(){
+ let c=data.cycles.at(-1),p=totalPlan(),f=free(),reasons={food:'Copre il budget familiare ancora scoperto.',fun:'Una quota per ciclo, senza reintegri.',emergency:'Priorità alla riserva per imprevisti.',invest:'Quota per il lungo periodo.',deposit:'Accantonamento sul deposito.',travel:'Risparmio per i viaggi.'}
+ return `<div class="panel hero"><div class="tag">DA TRASFERIRE</div><div class="big">${money(p)}</div><small>${c?.amount?esc(c.category)+' · ultima entrata '+money(c.amount)+' il '+fmt(c.date):'I consigli nascono con nuove entrate.'}</small>${line('Liberi dopo il piano',f-p)}</div>
+ ${breakdown()}<div class="panel"><b>Scadenze fino al ${fmt(nextPay())}</b>${dues().map(r=>line(esc(r.name)+' · '+fmt(r.due),ct(r.amount))).join('')||'<p>Nessun pagamento previsto</p>'}</div>
+ <h2>Come distribuire i tuoi soldi</h2><small>Include le proposte precedenti ancora aperte. Modificare una quota lascia la differenza sul conto. Registra solo i trasferimenti eseguiti su Revolut.</small>
+ ${p>f?`<p class="red">Mancano ${money(p-f)}. Riduci le proposte prima di confermare.</p>`:''}
+ ${data.wallets.map(w=>{let n=pending(w),warn=w.kind==='periodic'&&n>budget(w);return `<div class="panel">${line(esc(w.name),n)}<small>${warn?'Budget cambiato. Controlla la proposta. ':''}${!n?'Nessun versamento previsto. ':''}${reasons[w.id]||'Obiettivo personale.'} ${w.deadline?'Entro '+fmt(w.deadline):''}</small>
+ ${w.target?`<progress max="${ct(w.target)}" value="${ct(w.balance)+n}"></progress><small>Saldo e proposta · ${money(ct(w.balance)+n)} su ${euro(w.target)}</small>`:''}
+ ${p?`<button class="secondary" onclick="adjust('${w.id}')">Modifica</button>`:''}
+ ${n?`<button class="secondary" onclick="openTx('transfer','${w.id}')">Registra versamento</button>`:''}</div>`}).join('')}
+ ${p&&p<=f?'<button class="primary" onclick="applyPlan()">Registra tutti i versamenti</button>':''}`
+}
+function adjust(id){
+ let w=by(id),n=askAmount('Nuova proposta in euro, zero per annullare',pending(w)/100)
+ if(n===null)return
+ if(n>pending(w)&&n-pending(w)>Math.min(data.ceiling??totalPlan(),free())-totalPlan()||id==='fun'&&n>funRoom())return alert('Prima riduci un’altra quota o controlla il limite del ciclo.')
+ data.ceiling??=totalPlan();amend(w,n);done()
+}
+function controls(){
+ let p=data.profile
+ return `<div class="panel"><b>${sim?'Simulazione · '+fmt(today()):'Prova i prossimi mesi'}</b><p>La simulazione usa una copia separata. Il calendario da solo non genera accrediti.</p>
+ ${sim?`<input type="date" min="${today()}" value="${today()}" onchange="jump(this.value)"><button class="secondary" onclick="jump(plus(today(),1))">+ Giorno</button><button class="secondary" onclick="jump(shift(today(),1,date(today()).getDate()))">+ Mese</button><button class="secondary" onclick="lab(false)">Esci dalla simulazione</button>`:`<button class="primary" onclick="lab(true)">Simula da oggi</button>${localStorage.pfm_lab?'<button class="secondary" onclick="lab(true,true)">Riprendi</button>':''}`}</div>
+ <details class="panel"><summary>Spese libere e risparmio</summary><p>Riferimenti al giorno per le nuove entrate. La Home divide tutto il margine reale per i giorni rimasti.</p>
+ ${['low','aim','high'].map((k,i)=>`<label>${['Minimo desiderato','Obiettivo','Massimo suggerito'][i]} (€)</label><input id="${k}" type="number" step=".01" value="${p[k]}">`).join('')}
+ <p>Pesi in ordine · emergenze, deposito, investimenti, vacanze. Totale 100 per riga. Gli obiettivi entro 90 giorni hanno peso aumentato del 50%.</p>
+ ${p.weights.map((a,i)=>`<label>Fondo emergenze ${['sotto il 50%','dal 50% al 84%','da 85%'][i]}</label><input id="weights${i}" value="${a.join(' ')}">`).join('')}
+ <button class="primary" onclick="prefs()">Salva preferenze</button></details>`
+}
+function prefs(){
+ let [low,aim,high]=['low','aim','high'].map(k=>+el(k).value),weights=[0,1,2].map(i=>el('weights'+i).value.trim().split(/\s+/).map(Number))
+ if(!(0<=low&&low<=aim&&aim<=high)||weights.some(a=>a.length!==4||a.some(n=>n<0)||sum(a,n=>n)!==100))return alert('Controlla soglie e percentuali')
+ Object.assign(data.profile,{low,aim,high,weights});done()
+}
+function lab(on,resume=false){
+ if(on&&!resume){if(localStorage.pfm_lab&&!confirm('Sostituire la precedente simulazione?'))return;save();localStorage.pfm_lab=JSON.stringify({...data,clock:today()})}
+ save();sim=on;localStorage.pfm_mode=sim?'lab':'main';data=load();go('home')
+}
+function jump(d){if(sim&&d>=today()){data.clock=d;save();go('home')}}
+function pay(id){
+ let r=data.recurring.find(x=>x.id===id),n=askAmount('Pagamento effettivo dal conto · '+r.name+' (€)',r.amount)
+ if(!r.active||!n)return
+ data.transactions.push({id:uid(),type:'expense',date:today(),description:r.name,category:r.category,amount:n/100,fixed:true});advance(r);done()
+}
+function editDue(id){
+ let r=data.recurring.find(x=>x.id===id)
+ modal(`<h2>${esc(r.name)}</h2><form onsubmit="changeDue(event,'${id}')"><label>Importo previsto</label><input name="amount" type="number" step=".01" min=".01" required value="${r.amount}"><label>Prossima scadenza</label><input name="due" required type="date" value="${r.due}"><label>Fine serie inclusa</label><input name="end" type="date" value="${esc(r.end||'')}"><label>Modifica importo e data</label><select name="mode"><option value="one">Solo questa scadenza</option><option value="all">Anche le successive</option></select><button class="primary">Salva</button> <button type="button" class="secondary" onclick="closeModal()">Annulla</button></form>`)
+}
+function changeDue(e,id){
+ e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),r=data.recurring.find(x=>x.id===id)
+ if(f.end&&f.end<f.due)return alert('Controlla la data finale')
+ if(f.mode==='one')r.base??={amount:r.amount,due:r.due,day:r.day}
+ else{delete r.base;r.day=date(f.due).getDate()}
+ Object.assign(r,{amount:+f.amount,due:f.due,end:f.end});done()
+}
+let lastDay=today()
+setInterval(()=>{if(today()!==lastDay&&!el('modalRoot').children.length){lastDay=today();render()}},30000)
 
 render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
