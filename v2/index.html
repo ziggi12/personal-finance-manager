@@ -8,7 +8,7 @@
     />
     <meta name="theme-color" content="#faf7f0" />
     <link rel="manifest" href="manifest.webmanifest" />
-    <title>La tua finanza · V3.1</title>
+    <title>La tua finanza · V3.1.1</title>
     <link rel="icon" href="icon-192.png" />
     <link rel="apple-touch-icon" href="icon-192.png" />
     <style>
@@ -674,6 +674,67 @@ button.ring{display:block;width:clamp(182px,55vw,235px);padding:6px;border-radiu
 .choices31,.expenses31{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.expenses31 .fast{background:var(--paper);padding:12px 6px;font-size:14px;border:1px solid var(--line);text-align:left}.expenses31 .fast span{float:left;font-size:27px;margin:6px 6px 0 1px}.fast small{font-weight:400}.choices31 button{padding:8px;font-size:13px}button.secondary[aria-pressed=true]{color:var(--on);background:var(--accent)}
 .range31{display:flex;gap:3px;flex-wrap:wrap;margin:8px 0}.range31 button{padding:7px;font-size:12px}.badge31{display:grid;place-items:center;border-radius:50%;background:var(--soft);padding:7px}#chart31 input{padding:0;accent-color:var(--accent)}
 @media(max-width:375px){header .date{font-size:12px}.expenses31 .fast{font-size:12px}.expenses31 .fast span{font-size:21px}.irow{padding:12px 9px;font-size:14px}}
+body[data-theme=light]{--paper:#fbf8f2;--ink:#072610;--accent:#094420;--soft:#e2efd7;--card:#fffefa;--muted:#516052}
+body{--elevation:0 4px 11px #472e0b0e,0 1px 3px #472e0b10}
+h1{font-weight:770;font-size:clamp(29px,7.8vw,40px);letter-spacing:-1.1px;line-height:1.16;margin:9px 0 19px}
+h2{font-size:22px;letter-spacing:-.6px}
+header .date{font-weight:650;font-size:clamp(13px,3.8vw,17px)}
+header .date small{font-weight:500;letter-spacing:.7px}
+header button svg{width:26px;height:26px}
+.bank:not(.plain),.investHero{background:#023a18 url('./oro-311.png') right center/auto 100% no-repeat;background-size:82% 100%;box-shadow:0 6px 12px #100f0820;border-radius:20px;position:relative;isolation:isolate;overflow:hidden}
+.bank:not(.plain):before,.investHero:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#033815 17%,#03381500 39%,transparent 100%)}
+.investHero:after{display:none}
+.bank,.investHero{font-size:19px;font-weight:650;padding:19px 21px;line-height:1.22}
+.bank button:first-child{font-size:18px;font-weight:680;line-height:1.12}
+.bank button:first-child br{display:none}
+.bank button:first-child{max-width:63%}
+.bank button:first-child span{display:none}
+.bank strong{font-size:clamp(36px,10vw,50px);letter-spacing:-1.5px;line-height:1.15;white-space:nowrap;margin:5px 0}
+.bank .ex31{font-size:12px;max-width:68%;text-shadow:0 1px 3px #003211}
+.bank .balance31{width:auto;margin:9px 0 0;padding-top:7px;display:block;font-weight:550;font-size:13px;text-shadow:0 1px 4px #062d13}
+.bank,.investHero{color:white;text-shadow:0 1px 4px #052d16}
+.investHero b{text-shadow:none}.bank button:first-child{max-width:100%;font-size:16px}.bank button:first-child br{display:block}
+nav{bottom:0;left:0;right:0;border-radius:0;padding:7px 5px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 #84684020,0 -6px 18px #3a230808}
+nav button svg{width:26px;height:26px}nav button{font-size:clamp(10px,2.85vw,13px);padding:4px 0}
+nav .add svg{width:48px;height:48px;background:linear-gradient(140deg,#053113,#0e642c);color:white;box-shadow:0 3px 6px #16482333}
+.panel,.irow,.tile{border-radius:16px;box-shadow:var(--elevation)}
+.primary{background:linear-gradient(#11582b,#063819);color:white;border-radius:11px;font-size:16px;font-weight:680}
+button.ring{width:clamp(194px,57vw,266px);padding:4px;--color:#09823c!important;margin:0 auto 10px}
+.ring>div{font-size:19px;line-height:1.16;font-weight:730;letter-spacing:-.4px}
+.ring strong{font-size:clamp(37px,10.4vw,48px);font-weight:800;letter-spacing:-1.5px;margin-top:8px}
+.budget{padding:14px 20px}.budget .secondary.wide{background:linear-gradient(#daebc7,#c1d9ab);border-radius:13px;font-size:17px;font-weight:700;min-height:44px;padding:8px}
+#view>.irow{padding:12px 16px;font-weight:590;font-size:16px}.irow strong{white-space:nowrap}
+.insight{margin:8px 0;border-radius:12px;padding:12px;font-size:15px;justify-content:flex-start}
+.badge31{display:inline-grid;width:42px;height:42px;flex-shrink:0;place-items:center;vertical-align:middle;border-radius:50%;background:var(--soft);color:var(--ink);padding:0}
+.line .badge31,.dues31 .badge31{margin-right:7px;width:32px;height:32px}.line .badge31 svg,.dues31 .badge31 svg{width:21px;height:21px}
+body[data-page=wallets] #view>.irow{min-height:68px;gap:8px;padding:11px 10px;font-size:clamp(14px,3.85vw,17px)}
+body[data-page=wallets] #view>.actions button,body[data-page=add] #view .actions button,button[data-filter]{flex:auto;margin:0;padding:9px 5px;min-height:40px;font-size:15px}
+body[data-page=add] #view>.panel,#activityRows{background:none;box-shadow:none;padding:0}
+body[data-page=add] #view .actions,body[data-page=activity] #view .actions{flex-wrap:nowrap;gap:7px;margin:12px 0}
+body[data-page=add] #view .actions .secondary,button.secondary[data-filter],body[data-page=wallets] #view>.actions .secondary{background:transparent;border:1px solid #6f9169;border-radius:11px}
+body[data-page=add] #view input,#find31{border-radius:10px;font-size:17px;padding:12px;min-height:46px}
+body[data-page=add] #view form button.primary{width:100%;min-height:46px;margin:12px 0 0}
+body[data-page=add] #view .section b{font-size:22px;letter-spacing:-.7px}
+body[data-page=add] #view .section button{font-size:14px;background:none;text-decoration:underline;color:var(--accent)}
+.expenses31{gap:10px}
+.expenses31 button.fast{background:var(--card);border:0;display:flex;align-items:center;text-align:left;gap:3px;padding:8px 5px;min-height:86px;box-shadow:var(--elevation);font-size:clamp(13px,3.7vw,17px);border-radius:14px;line-height:1.25}
+.expenses31 button.fast b{font-weight:500;color:var(--muted);font-size:14px;margin-top:4px}
+.expenses31 .fast em{display:block;flex:none;width:clamp(43px,15vw,80px);aspect-ratio:1;font-size:29px;font-style:normal;text-align:center}
+.paint{background:url('./spese-311.png') no-repeat;background-size:300% 200%;border-radius:12px}
+body[data-theme=light] .paint,body[data-theme=sage] .paint{mix-blend-mode:multiply}
+#activityRows .transaction{padding:12px 10px;background:var(--card);gap:10px;box-shadow:var(--elevation);border:0;margin:10px 0;border-radius:15px}
+.transaction>div{flex:1;min-width:0}.transaction small{font-size:12px}.transaction .amount{font-weight:680;white-space:nowrap}
+#activityRows h3{font-size:20px;margin:18px 0 10px}
+body[data-page=plan] #view .item{padding:5px 0;gap:3px}.item .check i{width:26px;height:26px;border-radius:7px;border-width:2px}
+body[data-page=plan] #view>.bank{font-size:16px;min-height:141px;padding-top:22px}
+@media(max-width:350px){.expenses31 button.fast{font-size:12px}.badge31{width:32px;height:32px}.expenses31 .fast em{width:40px}.app{padding-left:12px;padding-right:12px}.transaction .amount{font-size:13px}}
+.bank .balance31{background:linear-gradient(90deg,#033815c9,#033815b3);border-radius:0 0 8px 0;padding-right:4px}
+.bank:not(.plain):before,.investHero:before{background:linear-gradient(90deg,#033815 17%,#03381540 39%,transparent 100%)}
+.bank strong{font-size:clamp(30px,9.5vw,47px);overflow-wrap:anywhere;white-space:normal}
+body[data-page=plan] #view>.bank:before{background:linear-gradient(90deg,#033815 18%,#033815bb 56%,transparent 80%)}
+body[data-page=plan] #view .item button+button{flex-shrink:0}
+body[data-theme=dark] .paint{background-color:white}
+@media(max-width:365px){.bank:not(.plain),.investHero{background-size:70% 100%}.bank,.investHero{padding:16px}.bank .balance31{font-size:12px}.bank .ex31{font-size:11px}.bank:not(.plain):before,.investHero:before{background:linear-gradient(90deg,#033815 28%,#03381500 60%)}}
 </style>
   </head>
   <body>
@@ -1392,10 +1453,10 @@ if(prev31)for(let t of data.transactions.slice(prev31.transactions.length))if(!t
               : t.type === "expense"
                 ? "red"
                 : "gold";
-        return `<div class="row transaction" onclick="editTx('${esc(t.id)}')"><div><b>${esc(t.description)}</b><small>${fmt(t.date)} · ${esc(t.category || "Altro")} · ${t.type === "transfer" ? "Trasferimento" : t.type === "income" ? "Entrata" : t.type === "value" ? "Valutazione" : "Spesa"}</small></div><span class="amount ${cl}">${sign} ${euro(t.amount)}</span></div>`;
+        return `<div class="row transaction" onclick="editTx('${esc(t.id)}')"> ${sign311(t.type==='income'?'deposit':t.type==='transfer'?'transfer':/caff|bar/i.test(t.description)?'coffee':t.fixed?'calendar':t.category==='Alimentari'?'food':t.wallet)}<div><b>${esc(t.description)}</b><small>${fmt(t.date)} · ${esc(t.category || "Altro")} · ${t.type === "transfer" ? "Trasferimento" : t.type === "income" ? "Entrata" : t.type === "value" ? "Valutazione" : "Spesa"}</small></div><span class="amount ${cl}">${sign} ${euro(t.amount)}</span></div>`;
       }
       function activityView() {
-        return `<div class="section"><h2>Movimenti</h2><button class="secondary" onclick="summary()">Riepiloghi</button></div><input id="find31" type="search" placeholder="Cerca movimento" oninput="renderActivity()"><div class="actions">${[['all','Tutti'],['expense','Spese'],['income','Entrate']].map(([k,l])=>`<button data-filter="${k}" onclick="el('fType').value='${k}';renderActivity()">${l}</button>`).join('')}</div><details><summary>Altri filtri</summary><div class="formgrid"><div><label>Tipo</label><select id="fType" onchange="renderActivity()"><option value="all">Tutti</option><option value="income">Entrate</option><option value="expense">Spese</option><option value="value">Valutazioni</option><option value="transfer">Trasferimenti</option></select></div><div><label>Categoria</label><select id="fCat" onchange="renderActivity()"><option value="all">Tutte</option>${[...new Set(data.transactions.map((t) => t.category).filter(Boolean))].map((c) => `<option>${esc(c)}</option>`).join("")}</select></div><div><label>Dal</label><input id="fFrom" type="date" onchange="renderActivity()"></div><div><label>Al</label><input id="fTo" type="date" onchange="renderActivity()"></div></div></details><div id="activityRows" class="panel"></div><div id="activityTotals" class="panel"></div>`;
+        return `<div class="section"><h1>Movimenti</h1><button class="secondary" onclick="summary()">Riepiloghi</button></div><input id="find31" type="search" placeholder="Cerca movimento" oninput="renderActivity()"><div class="actions">${[['all','Tutti'],['expense','Spese'],['income','Entrate']].map(([k,l])=>`<button data-filter="${k}" onclick="el('fType').value='${k}';renderActivity()">${l}</button>`).join('')}</div><details><summary>Altri filtri</summary><div class="formgrid"><div><label>Tipo</label><select id="fType" onchange="renderActivity()"><option value="all">Tutti</option><option value="income">Entrate</option><option value="expense">Spese</option><option value="value">Valutazioni</option><option value="transfer">Trasferimenti</option></select></div><div><label>Categoria</label><select id="fCat" onchange="renderActivity()"><option value="all">Tutte</option>${[...new Set(data.transactions.map((t) => t.category).filter(Boolean))].map((c) => `<option>${esc(c)}</option>`).join("")}</select></div><div><label>Dal</label><input id="fFrom" type="date" onchange="renderActivity()"></div><div><label>Al</label><input id="fTo" type="date" onchange="renderActivity()"></div></div></details><div id="activityRows" class="panel"></div><div id="activityTotals" class="panel"></div>`;
       }
       function renderActivity() {
         let type = document.getElementById("fType")?.value || "all",
@@ -1643,7 +1704,7 @@ if(!el('modalRoot').children.length&&!history.state?.sheet31)history.pushState({
             }),
           );
         a.href = u;
-        a.download = "backup-finanza-v31-" + today() + ".json";
+        a.download = "backup-finanza-v311-" + today() + ".json";
         a.click();
         URL.revokeObjectURL(u);
         localStorage[key() + "export"] = today();
@@ -2199,7 +2260,7 @@ raw=raw.replace(/\b(ieri|oggi)\b/ig,'').replace(/^ho (speso|pagato)\s+/i,'').tri
       }
       
 function addView() {
-        return `<h1>Registra</h1><section class="panel"><div class="actions"><button class="primary" onclick="openTx()">− Spesa</button><button class="secondary" onclick="openTx('income')">＋ Entrata</button><button class="secondary" onclick="move()">Sposta</button></div><form onsubmit="event.preventDefault();window.quick()"><label>Scrivi o detta con la tastiera<input id="quick" required placeholder="Spesa alimentare 35"></label><button class="primary">Registra movimento</button></form></section>${tiles()}<small>Prova “Lidl 45,90” o “Sposta 30 da svago a deposito”.</small>`;}
+        return `<h1>Registra</h1><section class="panel"><div class="actions"><button class="primary" onclick="openTx()">Spesa</button><button class="secondary" onclick="openTx('income')">Entrata</button><button class="secondary" onclick="move()">Sposta</button></div><form onsubmit="event.preventDefault();window.quick()"><label> <input aria-label="Scrivi o detta con la tastiera" id="quick" required placeholder="Es. Lidl 35 euro"></label><button class="primary">Registra movimento</button></form></section>${tiles()}<small>Prova “Lidl 45,90” o “Sposta 30 da svago a deposito”.</small>`;}
 function enhance(type) {
         if (type === "expense") {
           let f = document.querySelector(".modal form").elements;
@@ -2689,10 +2750,10 @@ let previous=j?sum(tx.slice(starts[j-1],i).filter(t=>!t.partner),t=>ct(t.amount)
       paths.bell="M4 17h16l-2-3V9a6 6 0 0 0-12 0v5zM10 20q2 3 4 0M12 2V1";
 function render() {
         let theme = localStorage.style23 || "light";
-        document.body.dataset.theme = theme;
+        document.body.dataset.theme = theme;document.body.dataset.page=tab;
         document.body.classList.toggle("private", privateMode);
         document.querySelector("header").innerHTML =
-          `<button onclick="go('settings')" class="date">${date(today()).toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}<small>${sim ? "SIMULAZIONE · " : ""}3.1</small></button>${privateMode?'':`<button class="noticeBell ${tasks31().length?'lit':''}" aria-label="Promemoria" onclick="inbox31()">${ico('bell')}</button>`}<button aria-label="Privacy" onclick="privacy()">${ico("eye")}</button><button aria-label="Impostazioni" onclick="go('settings')">${ico("gear")}</button>`;
+          `<button onclick="go('settings')" class="date">${date(today()).toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}<small>${sim ? "SIMULAZIONE · " : ""}3.1.1</small></button>${privateMode?'':`<button class="noticeBell ${tasks31().length?'lit':''}" aria-label="Promemoria" onclick="inbox31()">${ico('bell')}</button>`}<button aria-label="Privacy" onclick="privacy()">${ico("eye")}</button><button aria-label="Impostazioni" onclick="go('settings')">${ico("gear")}</button>`;
         document.querySelector("nav").innerHTML = Object.entries({
           home: "Home",
           activity: "Movimenti",
@@ -3078,7 +3139,7 @@ async function one(id) {
           .join("");
       }
       function prefUI() {
-        return `<h1>Impostazioni</h1><details class="panel"><summary>Aspetto e profilo</summary><label>Nome</label><input value="${esc(data.profile.name || "Angelo")}" onchange="data.profile.name=this.value;save()"><label>Tema</label><select onchange="localStorage.style23=this.value;render()">${options({ light: "Avorio", sage: "Salvia", dark: "Blu notte", auto: "Automatico" }, localStorage.style23 || "light")}</select><label>Carta</label><select onchange="localStorage.card23=this.value">${options({ leaf: "Foglie", plain: "Tinta unita" }, localStorage.card23)}</select></details><div class="actions"><button class="secondary" onclick="audit()">Cronologia modifiche</button><button class="secondary" onclick="customize()">Gestione mensile</button></div>`;
+        return `<h1>Impostazioni</h1><details class="panel"><summary>Aspetto e profilo</summary><label>Nome</label><input value="${esc(data.profile.name || "Angelo")}" onchange="data.profile.name=this.value;save()"><label>Tema</label><select onchange="localStorage.style23=this.value;render()">${options({ light: "Avorio", sage: "Salvia", dark: "Blu notte", auto: "Automatico" }, localStorage.style23 || "light")}</select><label>Carta</label><select onchange="localStorage.card23=this.value">${options({ leaf: "Foglie dorate", plain: "Tinta unita" }, localStorage.card23)}</select></details><div class="actions"><button class="secondary" onclick="audit()">Cronologia modifiche</button><button class="secondary" onclick="customize()">Gestione mensile</button></div>`;
       }
       const profiles = {
         save: ["Massimo risparmio", 10, "Più spazio per gli obiettivi"],
@@ -3423,12 +3484,30 @@ function hold3(b,fn){
  b.oncontextmenu=e=>e.preventDefault();b.addEventListener("click",e=>{if(held){e.stopImmediatePropagation();held=false}},true)
 }
 function shortcuts(){return data.shortcuts??[['🚬','Sigarette',600,'Altro',''],['☕','Caffè',130,'Bar e ristoranti',''],['🥐','Colazione',300,'Bar e ristoranti',''],['⛽','Carburante',2000,'Trasporti',''],['🍕','Pizza',1000,'Bar e ristoranti',''],['🛒','Alimentari',0,'Alimentari','food']]}
+function art311(icon){
+ let i=['🚬','☕','🥐','⛽','🍕','🛒'].indexOf(icon);
+ return i<0?`<em>${esc(icon)}</em>`:`<em class="paint" style="background-position:${i%3*50}% ${i>2?100:0}%"></em>`
+}
+function sign311(k){
+let paths={
+food:'M2 9h20l-3 11H5zM7 10l3-7m7 7-3-7M9 13l1 4m5-4-1 4',
+fun:'M7 6h10q4 0 5 12q-1 4-6-2H8q-5 6-6 2Q3 6 7 6zm0 3v5m-2.5-2.5h5m5 1h.5m2-2h.5',
+emergency:'M3 11Q3 6 9 5Q15 4 17 6L20 4l-1 5 3 2v4l-4 1-1 4h-3l-1-3H9l-1 3H5l-.5-5Q3 14 3 11ZM9 8h4m3 2h.5M3 10Q0 10 1 7',
+invest:'M3 20v-6h4v6zM10 20V9h4v11zM17 20V4h4v16z',
+travel:'M2 14l8-5V3q2-4 4 0v6l8 5v2l-8-2-1 5 3 2H8l3-2-1-5-8 2z',
+coffee:'M3 9h14v4q0 6-7 6t-7-6zM17 10h2a3 3 0 0 1-2 6M2 22h17M7 6q-2-2 0-4m4 4q-2-2 0-4',
+deposit:'M3 6a9 3 0 1 0 18 0 9 3 0 1 0-18 0v12c0 4 18 4 18 0V6M3 12c0 4 18 4 18 0',
+shield:'M12 2l9 4v6q-1 7-9 10-8-3-9-10V6z',
+calendar:'M3 6H21V21H3ZM3 11H21M7 3V8M17 3V8'
+};
+return '<span class="badge31">'+(Object.hasOwn(paths,k)?`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`:ico(k==='transfer'?'activity':'wallets'))+'</span>'
+}
 function tiles(){
  let a=shortcuts(),counts=new Map(),suggestion=-1;
  data.transactions.forEach((t,i)=>{if(t.type!=='expense'||t.fixed||t.partner||!t.description||a.some(x=>normal(x[1])===normal(t.description)))return;
  let k=normal(t.description);counts.set(k,(counts.get(k)||0)+1);if(counts.get(k)>=5)suggestion=i});
  requestAnimationFrame(()=>document.querySelectorAll('.fast').forEach((b,i)=>hold3(b,()=>editFast(i))));
- return `<section class="panel"><div class="section"><b>⚡ Spese rapide</b><button class="secondary" onclick="editFast()">＋ Aggiungi</button></div><div class="tiles expenses31">${a.map(([icon,name,n,cat,w],i)=>`<button class="fast" onclick="fast(${i})"><span>${esc(icon)}</span>${esc(name)}<b>${n?money(n):'Inserisci €'}</b><small>${esc(by(w)?.name||'Conto')}</small></button>`).join('')}</div><small>Un tocco registra il prezzo indicato. Tieni premuto per modificarlo.</small><details><summary>Personalizza prezzi e ordine</summary>${a.map((x,i)=>`<button class="secondary" onclick="editFast(${i})">${esc(x[1])}</button>`).join('')}</details>${suggestion<0?'':`<button class="secondary" onclick="editFast(-1,${suggestion})">Spesa frequente · aggiungi ${esc(data.transactions[suggestion].description)}</button>`}</section>`
+ return `<section class="panel"><div class="section"><b>Spese rapide</b><button class="secondary" onclick="editFast()">＋ Aggiungi</button></div><div class="tiles expenses31">${a.map(([icon,name,n,cat,w],i)=>`<button class="fast" onclick="fast(${i})">${art311(icon)}<div>${esc(name)}<b>${n?money(n):'Inserisci €'}</b>${w?'<small>'+esc(by(w)?.name||'Conto')+'</small>':''}</div></button>`).join('')}</div><small>Un tocco registra il prezzo indicato. Tieni premuto per modificarlo.</small><details><summary>Personalizza prezzi e ordine</summary>${a.map((x,i)=>`<button class="secondary" onclick="editFast(${i})">${esc(x[1])}</button>`).join('')}</details>${suggestion<0?'':`<button class="secondary" onclick="editFast(-1,${suggestion})">Spesa frequente · aggiungi ${esc(data.transactions[suggestion].description)}</button>`}</section>`
 }
 function spendOptions(w=''){return '<option value="">Conto principale</option>'+data.wallets.filter(a=>a.id!=='invest').map(a=>`<option value="${a.id}" ${w===a.id?'selected':''}>${esc(a.name)}</option>`).join('')}
 function editFast(i=-1,j=-1){
@@ -3567,11 +3646,11 @@ function homeView(){
  return `<h1>Ciao, ${esc(data.profile.name||'Angelo')}</h1>
  ${init?'<button class="primary wide" onclick="setup()">Configura Revolut</button>':''}
  <section class="bank ${localStorage.card23==='plain'?'plain':''}">
- <button onclick="showBalance()">Disponibili fino al ${date(nextPay()).toLocaleDateString('it-IT',{day:'numeric',month:'long'})}<span>›</span><strong>${money(safe)}</strong></button>
- <div class="ex31">${f<0?'Attenzione · impegni da coprire':'✓ Riserva e impegni già considerati'}</div>
+ <button onclick="showBalance()">Disponibili fino al<br>${date(nextPay()).toLocaleDateString('it-IT',{day:'numeric',month:'long'})}<span>›</span><strong>${money(safe)}</strong></button>
+ <div class="ex31">${f<0?'Attenzione · impegni da coprire':'✓ Riserva e impegni esclusi'}</div>
  <button class="balance31" onclick="verifyCash()">Saldo Revolut · ${money(cashNow())}　›</button></section>
  ${late()?salary31():''}
- <section class="panel budget"><button class="ring" onclick="whatIf()" style="--pct:${rate?100*left/rate:0}%;--color:${left<rate*.25?'#ba7737':'#118258'}"><div>Oggi puoi spendere<strong>${money(left)}</strong>${out?'<small>Spesi '+money(out)+'</small>':''}</div></button>
+ <section class="panel budget"><button class="ring" onclick="whatIf()" style="--pct:${rate?100*left/rate:0}%;--color:${left<rate*.25?'#ba7737':'#118258'}"><div>Oggi puoi<br> spendere<strong>${money(left)}</strong>${out?'<small>Spesi '+money(out)+'</small>':''}</div></button>
  <button class="secondary wide" onclick="whatIf()">Posso permettermelo?</button></section>
  <button class="irow" onclick="showBalance()">Come si calcola?<strong>›</strong></button>
  <button class="insight ${f<0||out>rate?'red':''}" onclick="${f<0||out>rate?'showBalance()':due&&due.due<today()?"agenda('"+month(due.due)+"')":totalPlan()?"go('plan')":"agenda()"}">${ico('star')}${esc(note)}</button>
@@ -3585,18 +3664,18 @@ function breakdown(){
  if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r)
  }
  let f=free()-totalPlan();
- return `<details class="panel"><summary>Come si calcola?</summary>${line('Saldo Revolut',cashNow())}
- ${[...groups].map(([l,rs])=>`<details class="dues31"><summary>${l} · ${money(-sum(rs,r=>ct(r.amount)))}</summary>${rs.map(r=>line(esc(r.name)+' · '+fmt(r.due),-ct(r.amount))).join('')}</details>`).join('')}
- ${line('Riserva',-ct(data.profile.cashBuffer))}${totalPlan()?line('Da spostare',-totalPlan()):''}<hr>${line(f<0?'Da coprire':'Disponibili',Math.abs(f))}
+ return `<details class="panel"><summary>Come si calcola?</summary>${line(sign311('deposit')+'Saldo Revolut',cashNow())}
+ ${[...groups].map(([l,rs])=>`<details class="dues31"><summary>${sign311('calendar')}${l} · ${money(-sum(rs,r=>ct(r.amount)))}</summary>${rs.map(r=>line(esc(r.name)+' · '+fmt(r.due),-ct(r.amount))).join('')}</details>`).join('')}
+ ${line(sign311('shield')+'Riserva',-ct(data.profile.cashBuffer))}${totalPlan()?line('Da spostare',-totalPlan()):''}<hr>${line(f<0?'Da coprire':'Disponibili',Math.abs(f))}
  <button class="secondary" onclick="agenda('${month(dues()[0]?.due||today())}')">Gestisci scadenze</button></details>`
 }
 function showBalance(){
  let {safe,d,week,out,rate,left}=summary31();
- sheet('Il budget di oggi',breakdown().replace('<details','<details open')+`<section class="panel">${line('Quota di oggi',rate)}${line('Già spesi oggi',out)}${line('Puoi spendere ancora',left)}<small>La quota divide il margine prima delle spese libere di oggi per ${d} ${d===1?'giorno':'giorni'}. Arrotondiamo per difetto.</small>${line('Entro '+Math.min(d,7)+' giorni',week)}<small>Include oggi e fa parte dei ${money(safe)} disponibili fino allo stipendio.</small></section><p>Il saldo Revolut esclude i portafogli e riflette i pagamenti registrati. Le rate ancora da pagare riducono già la disponibilità.</p><small>${stamp()}</small><button class="secondary" onclick="verifyCash()">Verifica saldo</button>`)
+ sheet('Il budget di oggi',`<section class="bank">Oggi puoi spendere<strong>${money(left)}</strong></section>`+breakdown().replace('<details','<details open')+`<section class="panel">${line('Quota di oggi',rate)}${line('Già spesi oggi',out)}${line('Puoi spendere ancora',left)}<small>La quota divide il margine prima delle spese libere di oggi per ${d} ${d===1?'giorno':'giorni'}. Arrotondiamo per difetto.</small>${line('Entro '+Math.min(d,7)+' giorni',week)}<small>Include oggi e fa parte dei ${money(safe)} disponibili fino allo stipendio.</small></section><p>Il saldo Revolut esclude i portafogli e riflette i pagamenti registrati. Le rate ancora da pagare riducono già la disponibilità.</p><small>${stamp()}</small><button class="secondary" onclick="verifyCash()">Verifica saldo</button>`)
 }
 function walletView(){
  let spending=w=>['fun','periodic'].includes(w.kind);
- function list(test){return data.wallets.filter(test).map(w=>`<button class="irow" onclick="detail('${w.id}')"><span class="badge31">${ico(w.id==='invest'?'plan':w.id==='emergency'?'star':'wallets')}</span>${esc(w.name)}<strong>${euro(w.balance)}</strong>›</button>`).join('')}
+ function list(test){return data.wallets.filter(test).map(w=>`<button class="irow" onclick="detail('${w.id}')">${sign311(w.id)}${esc(w.name)}<strong>${euro(w.balance)}</strong>›</button>`).join('')}
  return `<h1>Portafogli</h1><div class="actions"><button class="primary" onclick="move()">Sposta denaro</button><button class="secondary" onclick="openWallet()">＋ Crea</button></div><h2>Spese</h2>${list(spending)}<h2>Risparmi</h2>${list(w=>!spending(w))}<details class="panel"><summary>Totale e obiettivi</summary>${line('Totale',totalWallet())}${cards(data.wallets)}</details>`
 }
 function diff3(){

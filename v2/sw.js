@@ -1,4 +1,4 @@
-const key = "pfm-v31-" + self.registration.scope;
+const key = "pfm-v311-" + self.registration.scope;
 self.addEventListener("install", (e) =>
   e.waitUntil(
     caches
@@ -9,6 +9,7 @@ self.addEventListener("install", (e) =>
           "./index.html",
           "./manifest.webmanifest",
           "./foglie.svg",
+          "./spese-311.png","./oro-311.png",
           "./icon-192.png",
           "./icon-512.png",
         ]),

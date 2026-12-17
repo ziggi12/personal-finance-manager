@@ -1,9 +1,9 @@
-LA TUA FINANZA 3.1 | Revolut
+LA TUA FINANZA 3.1.1 | Revolut
 
-AGGIORNAMENTO DA 3.0, 2.4 E VERSIONI 2.2–2.3.1
+AGGIORNAMENTO DA 3.1, 3.0, 2.4 E VERSIONI 2.2–2.3.1
 1. Esporta un backup JSON prima dell'aggiornamento. Esporta separatamente i dati reali e quelli della simulazione se desideri conservarli entrambi. Sono file privati in chiaro. Non pubblicarli su GitHub.
-2. Estrai i sette file nella cartella v2 già usata su GitHub Pages sostituendo quelli precedenti. Nessuna sottocartella aggiuntiva. Non caricare lo ZIP.
-3. Chiudi le vecchie schede. Riapri online, con lo stesso browser e lo stesso profilo, https://ziggi12.github.io/personal-finance-manager/v2/ . Controlla la dicitura 3.1. Se necessario ricarica senza cancellare i dati. Una volta caricata completamente, la pagina funziona anche offline.
+2. Estrai i nove file, inclusi oro-311.png e spese-311.png, nella cartella v2 già usata su GitHub Pages sostituendo quelli precedenti. Nessuna sottocartella aggiuntiva. Non caricare lo ZIP.
+3. Chiudi le vecchie schede. Riapri online, con lo stesso browser e lo stesso profilo, https://ziggi12.github.io/personal-finance-manager/v2/ . Controlla la dicitura 3.1.1. Se necessario ricarica senza cancellare i dati. Una volta caricata completamente, la pagina funziona anche offline.
 4. Verifica la modalità, il saldo, le rate e il piano. I piani esistenti non vengono ridistribuiti all'avvio. Prima di registrare versamenti scegli Piano > Personalizza questo mese. Verifica l'anteprima anche se il profilo era già selezionato. Su proposte importate dalla 2.2 le vecchie modifiche manuali potrebbero venire sostituite.
 5. Il formato dati 24 usa lo stesso archivio locale della 2.3 e importa JSON di versione 21, 22, 23 e 24. Non alternare vecchie e nuove versioni sullo stesso archivio. Per tornare indietro usa il backup della versione precedente in un profilo separato. Non è previsto un downgrade automatico.
 
@@ -42,3 +42,6 @@ VERSIONI
 HOME 3.1
 La cifra di apertura è la disponibilità fino alla data prevista dello stipendio. Dal saldo del conto registrato sono già sottratti gli arretrati, le scadenze fino alla data indicata inclusa, la riserva e le proposte ancora da spostare. Non include lo stipendio futuro. In caso di scoperto viene mostrato zero e un avviso con la differenza. Per i calcoli tocca la scheda o Come si calcola?. Per verificare il saldo tocca la riga Saldo Revolut. La campanella raccoglie i promemoria interni, senza notifiche a telefono chiuso.
 Il grafico del sottoconto mostra l'ultima valutazione per giornata registrata. Per i vecchi dati senza capitale storico la linea oro è ricostruita dalle variazioni disponibili, quindi è indicativa se manca lo storico completo. Gli orari sono visibili soltanto per le nuove operazioni con data e ora salvate. In simulazione l'ora è quella del dispositivo.
+
+3.1.1 · Grafica
+In Impostazioni > Aspetto e profilo seleziona il tema chiaro e Carta > Foglie per vedere la carta verde e oro. Le sei icone predefinite hanno illustrazioni dedicate. Le altre scorciatoie conservano il simbolo scelto. Nessuna modifica alle regole del piano.
