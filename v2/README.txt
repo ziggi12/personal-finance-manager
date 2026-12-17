@@ -1,14 +1,14 @@
-LA TUA FINANZA 2.4 | Revolut
+LA TUA FINANZA 3.0 | Revolut
 
-AGGIORNAMENTO DA 2.2, 2.3 O 2.3.1
+AGGIORNAMENTO DA 2.4 E VERSIONI 2.2–2.3.1
 1. Esporta un backup JSON prima dell'aggiornamento. Esporta separatamente i dati reali e quelli della simulazione se desideri conservarli entrambi. Sono file privati in chiaro. Non pubblicarli su GitHub.
 2. Estrai i sette file nella cartella v2 già usata su GitHub Pages sostituendo quelli precedenti. Nessuna sottocartella aggiuntiva. Non caricare lo ZIP.
-3. Chiudi le vecchie schede. Riapri online, con lo stesso browser e lo stesso profilo, https://ziggi12.github.io/personal-finance-manager/v2/ . Controlla la dicitura 2.4. Se necessario ricarica senza cancellare i dati. Una volta caricata completamente, la pagina funziona anche offline.
+3. Chiudi le vecchie schede. Riapri online, con lo stesso browser e lo stesso profilo, https://ziggi12.github.io/personal-finance-manager/v2/ . Controlla la dicitura 3.0. Se necessario ricarica senza cancellare i dati. Una volta caricata completamente, la pagina funziona anche offline.
 4. Verifica la modalità, il saldo, le rate e il piano. I piani esistenti non vengono ridistribuiti all'avvio. Prima di registrare versamenti scegli Piano > Personalizza questo mese. Verifica l'anteprima anche se il profilo era già selezionato. Su proposte importate dalla 2.2 le vecchie modifiche manuali potrebbero venire sostituite.
 5. Il formato dati 24 usa lo stesso archivio locale della 2.3 e importa JSON di versione 21, 22, 23 e 24. Non alternare vecchie e nuove versioni sullo stesso archivio. Per tornare indietro usa il backup della versione precedente in un profilo separato. Non è previsto un downgrade automatico.
 
 PRIMA CONFIGURAZIONE
-Sulla Home vuota apri Configura Revolut. Puoi partire con saldi a zero. Il saldo del conto esclude i pocket. Indica il giorno previsto dello stipendio, la riserva, i saldi dei pocket ed eventuali obiettivi. Aggiungi le scadenze prima dello stipendio. L'app non comunica con Revolut e non esegue bonifici. Verifica saldo confronta solo i valori inseriti.
+Sulla Home vuota apri Configura Revolut. Puoi partire con saldi a zero. Il saldo del conto esclude i pocket. Indica il giorno previsto dello stipendio, la riserva, i saldi dei pocket ed eventuali obiettivi. Aggiungi le scadenze prima dello stipendio. L'app non comunica con Revolut e non esegue bonifici. Verifica saldo usa i valori inseriti manualmente.
 In Impostazioni > Funzioni avanzate trovi la simulazione e la memoria dei suggerimenti. Simula da oggi sostituisce la copia di prova previa conferma. Riprendi apre la copia esistente. Esci dalla simulazione riporta al conto reale. La data reale segue quella locale del dispositivo, la simulazione usa una data manuale. Un salto indietro può richiedere il ripristino di uno stato precedente.
 I dati rimangono nel browser. Il promemoria appare nella Home dopo sette giorni, all'apertura dell'app. L'esportazione avvia un download, controlla il file e custodiscilo separatamente. La cronologia locale di annullamento è limitata e non fa parte del JSON. Ripristinare un backup sostituisce i dati della modalità aperta. Importa solo backup tuoi.
 
@@ -30,3 +30,11 @@ VERSIONI
 2.4 · Scadenze mensili, registrazione rapida, accrediti e ripartizioni, spese familiari, Svago, cronologia, guida iniziale e riepiloghi.
 2.3.1 · Profili con anteprima, finestre interne e conferme di versamento.
 2.3 · Nuova Home, sottoconti, simulazione separata e spostamenti.
+
+3.0 · GUIDA RAPIDA
+• Premi +. Le cifre nelle scorciatoie sono esempi. Prima di usarle scegli Personalizza prezzi e ordine o tieni premuta una tessera. Un tocco su un prezzo fisso registra la spesa. Annulla dalla notifica in caso di errore. Lascia vuoto il prezzo per inserirlo ogni volta. Dopo cinque spese con la stessa descrizione puoi aggiungerla alle scorciatoie.
+• Tocca il cerchio della Home per valutare una spesa. La media comprende oggi. Le scadenze e le proposte aperte sono protette nella stima. Registra spesa apre il modulo, solo Conferma modifica il saldo.
+• Verifica saldo > Controlla anche i portafogli. Confronta i saldi con Revolut. Prima registra eventuali trasferimenti e rate e ripeti il controllo. Conferma soltanto le differenze effettive. Una spesa cumulativa è registrata oggi e può azzerare la quota odierna. Per indicare la data effettiva usa Inserisci dettagli. Una nuova entrata da verifica resta sul conto scelto. Per stipendio, vincita, interessi o ripartizione usa le funzioni dedicate. Più tardi conserva un promemoria, non modifica i saldi. I promemoria sono interni all'app.
+• Investimenti > Distribuisci sposta da Da ripartire a un sottoconto per volta. Apri un sottoconto per vedere lo storico e il grafico dal secondo giorno di valutazione. Aggiorna valori confronta i saldi prima e dopo. I versamenti e i prelievi non sono rendimento. Le date mancanti nelle versioni precedenti non vengono ricostruite.
+• Piano > Personalizzato permette di superare il limite di un terzo del residuo per Svago, rispettando le disponibilità e il limite scelto per il ciclo.
+• Impostazioni > Copie dei dati. Le versioni recenti dipendono dallo spazio locale e non sostituiscono il backup JSON. Salva il file fuori dal browser. I dati reali e quelli di prova hanno backup distinti.
