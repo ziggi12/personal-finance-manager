@@ -1,4 +1,4 @@
-const key = "pfm-v30-" + self.registration.scope;
+const key = "pfm-v31-" + self.registration.scope;
 self.addEventListener("install", (e) =>
   e.waitUntil(
     caches

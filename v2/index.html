@@ -8,7 +8,7 @@
     />
     <meta name="theme-color" content="#faf7f0" />
     <link rel="manifest" href="manifest.webmanifest" />
-    <title>La tua finanza · V3.0</title>
+    <title>La tua finanza · V3.1</title>
     <link rel="icon" href="icon-192.png" />
     <link rel="apple-touch-icon" href="icon-192.png" />
     <style>
@@ -667,6 +667,13 @@ body nav{transition:visibility 0s .25s}body:has(input:focus) nav{visibility:hidd
 .investHero{background:linear-gradient(100deg,#073622,#346634);color:white;padding:19px;border-radius:22px;position:relative;overflow:hidden;isolation:isolate}.investHero:after{content:"";position:absolute;inset:0;background:url(foglie.svg) right center/auto 100% no-repeat;opacity:.42;z-index:-1}.investHero strong{font-size:34px;display:block}.investHero b{display:inline-block;background:var(--card);padding:5px 10px;border-radius:10px;margin-top:10px}.timeline{border-left:2px solid var(--line);padding-left:12px;margin:16px 0}.wide{width:100%}.ring{cursor:pointer}
 .tiles svg{display:block;margin:4px auto 8px}.irow svg{flex-shrink:0;color:var(--accent)}.modal .irow{gap:12px}.ring>div{text-align:center}.ring b{margin-top:5px}
 body:has(.modal) .toast{display:none!important}#view form button.primary{scroll-margin-bottom:125px}
+.noticeBell{position:relative}.noticeBell.lit:after{content:'';position:absolute;top:3px;right:4px;width:9px;height:9px;background:#d99834;border:2px solid var(--paper);border-radius:50%}
+header{gap:4px}header button:not(.date){padding:7px}.date{padding-left:0}.bank{background-color:#0d4229;background-image:linear-gradient(90deg,#103e27 1%,#154529cc 42%,#15452915),url(foglie.svg);border-radius:21px;padding:17px 19px}
+.bank button:first-child{font-size:16px}.bank strong{font-size:clamp(34px,10vw,48px);line-height:1.28;margin:5px 0}.balance31{margin-top:12px;padding:10px 0 0;border-top:1px solid #ffffff65;color:white;font-size:14px;text-align:left;width:100%}.ex31{font-size:13px;font-weight:550}
+button.ring{display:block;width:clamp(182px,55vw,235px);padding:6px;border-radius:50%}.ring>div{font-size:15px}.ring strong{font-size:clamp(30px,8.5vw,39px)}.budget{padding:14px}.budget .wide{font-size:16px;margin:0;background:#dbeed7;color:#103c24}.dues31{padding:9px 0;border-bottom:1px solid var(--line)}.dues31 summary:first-letter{text-transform:uppercase}
+.choices31,.expenses31{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.expenses31 .fast{background:var(--paper);padding:12px 6px;font-size:14px;border:1px solid var(--line);text-align:left}.expenses31 .fast span{float:left;font-size:27px;margin:6px 6px 0 1px}.fast small{font-weight:400}.choices31 button{padding:8px;font-size:13px}button.secondary[aria-pressed=true]{color:var(--on);background:var(--accent)}
+.range31{display:flex;gap:3px;flex-wrap:wrap;margin:8px 0}.range31 button{padding:7px;font-size:12px}.badge31{display:grid;place-items:center;border-radius:50%;background:var(--soft);padding:7px}#chart31 input{padding:0;accent-color:var(--accent)}
+@media(max-width:375px){header .date{font-size:12px}.expenses31 .fast{font-size:12px}.expenses31 .fast span{font-size:21px}.irow{padding:12px 9px;font-size:14px}}
 </style>
   </head>
   <body>
@@ -798,9 +805,9 @@ body:has(.modal) .toast{display:none!important}#view form button.primary{scroll-
         by("food").over = 0;
         data.profile.low = 10;
         data.profile.high = 20;
-        if (data.profile.mode !== "custom") data.profile.aim = 15;
+        if(data.subs?.[0]?.name==="Da ripartire")data.subs[0].name="Liquidità da investire";if (data.profile.mode !== "custom") data.profile.aim = 15;
         if (sim) data.clock ??= iso(new Date());
-        data.subs ??= ["Da ripartire", "ETF", "Crypto", "Azioni"].map(
+        data.subs ??= ["Liquidità da investire", "ETF", "Crypto", "Azioni"].map(
           (name, i) => ({
             name,
             id: i ? uid() : "pool",
@@ -956,6 +963,9 @@ for (const list of [
         return JSON.parse(localStorage.getItem(key() + "undo") || "[]");
       }
       function save(remember = true) {
+let prev31=remember&&lastSaved?JSON.parse(lastSaved):null;
+let at31=new Date().toISOString();
+if(prev31)for(let t of data.transactions.slice(prev31.transactions.length))if(!t.at31)t.at31=at31;
         if (
           (localStorage.mode23 === "lab") !== sim ||
           (lastSaved && localStorage.getItem(key()) !== lastSaved)
@@ -1385,17 +1395,17 @@ for (const list of [
         return `<div class="row transaction" onclick="editTx('${esc(t.id)}')"><div><b>${esc(t.description)}</b><small>${fmt(t.date)} · ${esc(t.category || "Altro")} · ${t.type === "transfer" ? "Trasferimento" : t.type === "income" ? "Entrata" : t.type === "value" ? "Valutazione" : "Spesa"}</small></div><span class="amount ${cl}">${sign} ${euro(t.amount)}</span></div>`;
       }
       function activityView() {
-        return `<div class="section"><h2>Movimenti</h2><button class="secondary" onclick="summary()">Riepiloghi</button></div><div class="formgrid"><div><label>Tipo</label><select id="fType" onchange="renderActivity()"><option value="all">Tutti</option><option value="income">Entrate</option><option value="expense">Spese</option><option value="value">Valutazioni</option><option value="transfer">Trasferimenti</option></select></div><div><label>Categoria</label><select id="fCat" onchange="renderActivity()"><option value="all">Tutte</option>${[...new Set(data.transactions.map((t) => t.category).filter(Boolean))].map((c) => `<option>${esc(c)}</option>`).join("")}</select></div><div><label>Dal</label><input id="fFrom" type="date" onchange="renderActivity()"></div><div><label>Al</label><input id="fTo" type="date" onchange="renderActivity()"></div></div><div id="activityRows" class="panel"></div><div id="activityTotals" class="panel"></div>`;
+        return `<div class="section"><h2>Movimenti</h2><button class="secondary" onclick="summary()">Riepiloghi</button></div><input id="find31" type="search" placeholder="Cerca movimento" oninput="renderActivity()"><div class="actions">${[['all','Tutti'],['expense','Spese'],['income','Entrate']].map(([k,l])=>`<button data-filter="${k}" onclick="el('fType').value='${k}';renderActivity()">${l}</button>`).join('')}</div><details><summary>Altri filtri</summary><div class="formgrid"><div><label>Tipo</label><select id="fType" onchange="renderActivity()"><option value="all">Tutti</option><option value="income">Entrate</option><option value="expense">Spese</option><option value="value">Valutazioni</option><option value="transfer">Trasferimenti</option></select></div><div><label>Categoria</label><select id="fCat" onchange="renderActivity()"><option value="all">Tutte</option>${[...new Set(data.transactions.map((t) => t.category).filter(Boolean))].map((c) => `<option>${esc(c)}</option>`).join("")}</select></div><div><label>Dal</label><input id="fFrom" type="date" onchange="renderActivity()"></div><div><label>Al</label><input id="fTo" type="date" onchange="renderActivity()"></div></div></details><div id="activityRows" class="panel"></div><div id="activityTotals" class="panel"></div>`;
       }
       function renderActivity() {
         let type = document.getElementById("fType")?.value || "all",
           cat = document.getElementById("fCat")?.value || "all",
           from = document.getElementById("fFrom")?.value || "",
           to = document.getElementById("fTo")?.value || "";
-        let a = data.transactions
-          .filter(
-            (t) =>
-              (type === "all" || t.type === type) &&
+        document.querySelectorAll('[data-filter]').forEach(b=>b.className=b.dataset.filter===type?'primary':'secondary')
+let a = data.transactions
+.filter((t)=>normal([t.description,t.category,t.amount,by(t.wallet)?.name].join(' ')).includes(normal(el('find31').value.replace(',','.')))&&
+(type === "all" || t.type === type) &&
               (cat === "all" || t.category === cat) &&
               (!from || t.date >= from) &&
               (!to || t.date <= to),
@@ -1414,8 +1424,7 @@ for (const list of [
             .slice()
             .reverse()
             .sort((x, y) => y.date.localeCompare(x.date))
-            .map((t) =>
-              txrow(
+            .map((t,i,arr) => (arr[i-1]?.date===t.date?'':'<h3>'+(t.date===today()?'Oggi':t.date===plus(today(),-1)?'Ieri':fmt(t.date))+'</h3>')+txrow(
                 t.partner
                   ? { ...t, description: "Compagna · " + t.description }
                   : t,
@@ -1479,10 +1488,12 @@ for (const list of [
           if (n) document.querySelector(".modal [name=amount]").value = n / 100;
         }
       }
-      function closeModal() {
+      window.addEventListener('popstate',()=>{el('modalRoot').innerHTML=''});
+function closeModal() {
         document.getElementById("modalRoot").innerHTML = "";
       }
       function modal(s) {
+if(!el('modalRoot').children.length&&!history.state?.sheet31)history.pushState({sheet31:true},'');
         document.getElementById("modalRoot").innerHTML =
           `<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal">${s}</div></div>`;
       }
@@ -1632,7 +1643,7 @@ for (const list of [
             }),
           );
         a.href = u;
-        a.download = "backup-finanza-v30-" + today() + ".json";
+        a.download = "backup-finanza-v31-" + today() + ".json";
         a.click();
         URL.revokeObjectURL(u);
         localStorage[key() + "export"] = today();
@@ -2186,26 +2197,19 @@ raw=raw.replace(/\b(ieri|oggi)\b/ig,'').replace(/^ho (speso|pagato)\s+/i,'').tri
       function line(a, b) {
         return `<div class="line"><span>${a}</span><b>${money(b)}</b></div>`;
       }
-      function breakdown() {
-        return `<details class="panel"><summary>Come si arriva a questa cifra?</summary>
-${line("Conto principale", cashNow())}${line("Riserva di sicurezza", -ct(data.profile.cashBuffer))}
-${dues()
-  .map((r) => line(esc(r.name) + " · " + fmt(r.due), -ct(r.amount)))
-  .join("")}
-${line("Versamenti da fare", -totalPlan())}<hr>${line("Margine", free() - totalPlan())}
-<button class="secondary" onclick="agenda()">Gestisci scadenze</button></details>`;
-      }
-      function addView() {
-        return `<h1>Registra un movimento</h1>${tiles()}<section class="panel"><div class="actions"><button class="primary" onclick="openTx()">− Spesa</button><button class="secondary" onclick="openTx('income')">＋ Entrata</button><button class="secondary" onclick="move()">⇄ Trasferimento</button></div><form onsubmit="event.preventDefault();window.quick()"><label>Scrivi o detta con la tastiera<input id="quick" required placeholder="Spesa alimentare 35"></label><button class="primary">Registra movimento</button></form><p>Puoi aggiungere l’importo anche dopo.</p><small>Prova “Lidl 45,90”, “Spesa compagna 50” o “Sposta 30 da svago a deposito”.</small></section>`;
-      }
-      function enhance(type) {
+      
+function addView() {
+        return `<h1>Registra</h1><section class="panel"><div class="actions"><button class="primary" onclick="openTx()">− Spesa</button><button class="secondary" onclick="openTx('income')">＋ Entrata</button><button class="secondary" onclick="move()">Sposta</button></div><form onsubmit="event.preventDefault();window.quick()"><label>Scrivi o detta con la tastiera<input id="quick" required placeholder="Spesa alimentare 35"></label><button class="primary">Registra movimento</button></form></section>${tiles()}<small>Prova “Lidl 45,90” o “Sposta 30 da svago a deposito”.</small>`;}
+function enhance(type) {
         if (type === "expense") {
           let f = document.querySelector(".modal form").elements;
-          f.category.onchange = () => {
+f.wallet.insertAdjacentHTML("beforebegin",'<div class="choices31">'+[["","Conto"],["food","Alimentari"],["fun","Svago"],["partner","Compagna"]].map(([k,l])=>`<button class="secondary" type="button" data-wallet="${k}" onclick="this.form.elements.wallet.value=this.dataset.wallet;sync31()">${l}</button>`).join('')+'</div>');
+f.wallet.onchange=sync31;requestAnimationFrame(sync31);
+f.category.onchange = () => {
             if (f.category.value === "Alimentari" && !f.wallet.value)
               f.wallet.value = "food";
             else if (f.category.value === "Svago" && !f.wallet.value)
-              f.wallet.value = "fun";
+              f.wallet.value = "fun";sync31();
           };
         }
         if (type !== "income") return;
@@ -2391,13 +2395,13 @@ ${line("Versamenti da fare", -totalPlan())}<hr>${line("Margine", free() - totalP
         }
       }
       function summary() {
-        let tx = data.transactions,
+        let tx = data.transactions.slice().sort((a,b)=>a.date.localeCompare(b.date)),
           starts = tx
             .map((t, i) =>
               t.type === "income" && t.category === "Stipendio" ? i : -1,
             )
             .filter((i) => i >= 0);
-        if (!starts.length) starts = [0];
+        if (!starts.length||starts[0]>0) starts.unshift(0);
         sheet(
           "Riepilogo per ciclo",
           starts
@@ -2424,7 +2428,7 @@ let previous=j?sum(tx.slice(starts[j-1],i).filter(t=>!t.partner),t=>ct(t.amount)
             })
             .reverse()
             .join("") +
-            "<small>Movimenti in ordine di registrazione tra stipendi. Esclusi trasferimenti, valutazioni e spese della compagna.</small>",
+            "<small>Movimenti per data tra due stipendi. Esclusi trasferimenti, valutazioni e spese della compagna.</small>",
         );
       }
       function setup() {
@@ -2682,12 +2686,13 @@ let previous=j?sum(tx.slice(starts[j-1],i).filter(t=>!t.partner),t=>ct(t.amount)
           '"/></svg>'
         );
       }
-      function render() {
+      paths.bell="M4 17h16l-2-3V9a6 6 0 0 0-12 0v5zM10 20q2 3 4 0M12 2V1";
+function render() {
         let theme = localStorage.style23 || "light";
         document.body.dataset.theme = theme;
         document.body.classList.toggle("private", privateMode);
         document.querySelector("header").innerHTML =
-          `<button onclick="go('settings')" class="date">${date(today()).toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}<small>${sim ? "SIMULAZIONE · " : ""}3.0</small></button><button aria-label="Privacy" onclick="privacy()">${ico("eye")}</button><button aria-label="Impostazioni" onclick="go('settings')">${ico("gear")}</button>`;
+          `<button onclick="go('settings')" class="date">${date(today()).toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}<small>${sim ? "SIMULAZIONE · " : ""}3.1</small></button>${privateMode?'':`<button class="noticeBell ${tasks31().length?'lit':''}" aria-label="Promemoria" onclick="inbox31()">${ico('bell')}</button>`}<button aria-label="Privacy" onclick="privacy()">${ico("eye")}</button><button aria-label="Impostazioni" onclick="go('settings')">${ico("gear")}</button>`;
         document.querySelector("nav").innerHTML = Object.entries({
           home: "Home",
           activity: "Movimenti",
@@ -2735,52 +2740,8 @@ let previous=j?sum(tx.slice(starts[j-1],i).filter(t=>!t.partner),t=>ct(t.amount)
           (t) => ct(t.cash ?? t.amount),
         );
       }
-      function homeView() {
-        let f = free() - totalPlan(),
-          safe = Math.max(f, 0),
-          d = days(),
-          now = today(),
-          out = freeSpent(now),
-          rate = Math.floor(Math.max(0, f + out) / d),
-          left = Math.max(0, rate - out),
-          week = Math.max(
-            0,
-            Math.floor(((safe + out) * Math.min(d, 7)) / d) - out,
-          );
-        let hour = new Date().getHours(),
-          food = by("food"),
-          p = totalPlan(),
-          all = totalWallet(),
-          age = Math.max(1, span(start(), now) + 1),
-          used = freeSpent(start()),
-          next = dues()[0],
-          target = ct(config().aim);
-        let note =
-          f < 0
-            ? "Mancano " + money(-f) + " per coprire riserva e impegni."
-            : late()
-              ? "Stipendio atteso, ancora da registrare."
-              : out > rate
-                ? "Oggi hai superato la quota di " + money(out - rate) + "."
-                : used > target * age
-                  ? "Nel ciclo stai superando la media desiderata."
-                  : next
-                    ? "Le scadenze inserite sono coperte."
-                    : "Nessuna scadenza inserita fino allo stipendio.";
-        return `<h1>${hour < 13 ? "Buongiorno" : hour < 18 ? "Buon pomeriggio" : "Buonasera"}, ${esc(data.profile.name || "Angelo")}</h1>${reminders()}${weekly()}
- <section class="bank ${localStorage.card23 === "plain" ? "plain" : ""}"><button onclick="showBalance()">Conto principale <span>›</span><strong>${money(cashNow())}</strong></button><button class="verify" onclick="verifyCash()">Verifica saldo　→</button><div style="font-size:13px;margin-top:8px">${stamp()}</div></section>
- <section class="panel budget"><div onclick="whatIf()" role="button" tabindex="0" onkeydown="if(event.key==='Enter')whatIf()" class="ring" style="--pct:${rate ? (100 * left) / rate : 0}%;--color:${out > rate ? "#bb5041" : left < rate * 0.25 ? "#c18835" : "#15936f"}"><div>Oggi puoi spendere<strong>${money(left)}</strong><small>Spesi ${money(out)}</small><b style="font-size:12px">Posso permettermelo? ›</b></div></div>
- <div class="pair"><div>${d === 1 ? "Oggi" : "Prossimi " + Math.min(d, 7) + " giorni"}<b>${money(week)}</b></div><div>Fino al ${date(nextPay()).toLocaleDateString("it-IT", { day: "numeric", month: "short" })}<b>${money(safe)}</b></div></div></section>
- <button class="insight ${f < 0 || out > rate ? "red" : ""}" onclick="showBalance()">${ico("star")}${esc(advice(note))}</button>
- ${p ? `<button class="cta" onclick="go('plan')">${ico("wallets")}<div>Distribuisci ${money(p)}<small>${data.wallets.filter(pending).length} da completare</small></div>›</button>` : ""}
- ${data.subs.some((a) => a.value) && span(data.checked, now) >= 7 ? '<button class="secondary" onclick="investments()">Aggiorna i tuoi investimenti →</button>' : ""}
- <h2>Prossime scadenze</h2>${calendar(3)}
- <details class="panel"><summary>Spese libere nel ciclo</summary>${line("Dal " + fmt(start()), used)}${line("Media al giorno", Math.round(used / age))}${line("Da lunedì", freeSpent(plus(now, -((date(now).getDay() + 6) % 7))))}<small>${d} ${d === 1 ? "giorno" : "giorni"} allo stipendio. Le quote si sovrappongono.</small></details>
-${family()}<button class="secondary" onclick="summary()">Riepilogo del ciclo</button>
- <h2>Risparmi e obiettivi</h2>${cards(data.wallets.filter((w) => !["fun", "periodic"].includes(w.kind)))}
- <section class="panel">${line("Conto principale", cashNow())}${line("Portafogli", all)}${line("Patrimonio", all + cashNow())}<small>Mese solare · entrate ${euro(income())} · spese ${euro(expenses())}</small>${graph(data.samples, "p")}</section>`;
-      }
-      function calendar(n = 999) {
+      
+function calendar(n = 999) {
         return (
           '<div class="panel">' +
           [...data.recurring]
@@ -2800,21 +2761,8 @@ ${family()}<button class="secondary" onclick="summary()">Riepilogo del ciclo</bu
           `<div class="section"><h2>${title}</h2><button class="secondary" onclick="closeModal()">Chiudi</button></div>${body}`,
         );
       }
-      function showBalance() {
-        sheet(
-          "Il tuo conto",
-          breakdown().replace("<details", "<details open") +
-            "<p>La riserva rimane sul conto. Il margine è ciò che resta per le spese libere.</p><small>" +
-            (data.verify
-              ? "Ultima verifica " +
-                fmt(data.verify.d) +
-                " · differenza di allora " +
-                money(data.verify.diff)
-              : "Saldo ricostruito dai movimenti registrati.") +
-            "</small>",
-        );
-      }
-      function cards(ws) {
+      
+function cards(ws) {
         return (
           '<div class="grid">' +
           ws
@@ -2826,10 +2774,8 @@ ${family()}<button class="secondary" onclick="summary()">Riepilogo del ciclo</bu
           "</div>"
         );
       }
-      function walletView() {
-        return `<h1>Portafogli</h1><section class="panel">${line("Saldo complessivo", totalWallet())}<button class="primary" onclick="move()">⇄ Sposta denaro</button> <button class="secondary" onclick="openWallet()">＋ Crea</button></section><h2>Risparmi e obiettivi</h2>${cards(data.wallets.filter((w) => !["fun", "periodic"].includes(w.kind)))}<h2>Spese</h2>${cards(data.wallets.filter((w) => ["fun", "periodic"].includes(w.kind)))}`;
-      }
-      function detail(id) {
+      
+function detail(id) {
         if (id === "invest") return investments();
         let w = by(id);
         sheet(
@@ -3058,21 +3004,18 @@ let src = by(s) ? s : "invest",
                 !t.back &&
                 !t.inside,
             );
-        return `<h1>Piano</h1><section class="panel"><small>DA DISTRIBUIRE</small><strong class="big">${money(p)}</strong><progress max="${n + completed || 1}" value="${completed}"></progress><small>${completed} completati · ${n} da fare nel ciclo</small>
- ${line("Sul conto dopo i versamenti", cashNow() - p)}${line("Liberi da spendere", f - p)}${p > f ? '<b class="red">Rivedi il piano prima di confermare.</b>' : ""}</section>
- <button class="secondary" onclick="customize()">Personalizza questo mese</button>
- ${p || (data.reopen && c) ? '<button class="secondary" onclick="allocUI()">Modifica importi</button>' : ""}
- <p>Spunta i versamenti già eseguiti su Revolut.</p>
- <section class="panel">${ws.map((w) => `<div class="item"><button class="check" onclick="one('${w.id}')" ${pending(w) ? "" : "disabled"}><i class="${pending(w) ? "" : paid(w) ? "paid" : "empty"}">${pending(w) ? "" : paid(w) ? "✓" : "–"}</i><span>${esc(w.name)}${!pending(w) && paid(w) ? "<small>Completato</small>" : ""}</span></button><button onclick="move('cash','${w.id}',${pending(w)})">${money(pending(w))} ›</button></div>`).join("")}</section>
+        return `<h1>Piano</h1><section class="bank">Da spostare<strong>${money(p)}</strong>${n?n+(n===1?' versamento':' versamenti')+' su Revolut':completed?'Versamenti completati':'Nessun versamento previsto'}</section>
+${p>f&&p?'<p class="red">Rivedi il piano prima di confermare.</p>':''}
+${late()?salary31():''}
+${p?'<p>Segna solo i versamenti già fatti su Revolut.</p>':''}
+<section class="panel">${ws.filter(w=>pending(w)||paid(w)).map((w) => `<div class="item"><button class="check" onclick="one('${w.id}')" ${pending(w) ? "" : "disabled"}><i class="${pending(w) ? "" : paid(w) ? "paid" : "empty"}">${pending(w) ? "" : paid(w) ? "✓" : "–"}</i><span>${esc(w.name)}${!pending(w) && paid(w) ? "<small>Completato</small>" : ""}</span></button><button onclick="move('cash','${w.id}',${pending(w)})">${pending(w)?money(pending(w))+' ›':'Sposta'}</button></div>`).join("")||'Le proposte appariranno alla prossima entrata.'}</section>
+<button class="primary wide" onclick="customize()">Personalizza il piano</button>
+${p || (data.reopen && c) ? '<button class="secondary" onclick="allocUI()">Modifica importi</button>' : ""}
+<details class="panel"><summary>Dopo i versamenti</summary>${line("Sul conto",cashNow()-p)}${line("Disponibilità dopo gli impegni",f-p)}</details>
  ${p && f >= p ? '<button class="primary" onclick="applyPlan()">Registra tutti i versamenti</button>' : ""}
  <details class="panel"><summary>Perché queste quote?</summary><p>Prima i budget periodici e le spese libere. Svago solo allo stipendio. Il resto segue gli obiettivi e il livello del fondo emergenze.</p><small>${c?.amount ? esc(c.category) + " · " + money(c.amount) + " il " + fmt(c.date) : "In attesa di nuove entrate"}</small></details>
- ${breakdown()}<h2>Scadenze fino al ${fmt(nextPay())}</h2><section class="panel">${
-   dues()
-     .map((r) => line(fmt(r.due) + " · " + esc(r.name), ct(r.amount)))
-     .join("") || "Nessuna scadenza"
- }</section>`;
-      }
-      async function one(id) {
+ ${breakdown()}`;}
+async function one(id) {
         let w = by(id),
           n = pending(w);
         if (!n || totalPlan() > free() || (id === "fun" && n > funRoom()))
@@ -3485,7 +3428,7 @@ function tiles(){
  data.transactions.forEach((t,i)=>{if(t.type!=='expense'||t.fixed||t.partner||!t.description||a.some(x=>normal(x[1])===normal(t.description)))return;
  let k=normal(t.description);counts.set(k,(counts.get(k)||0)+1);if(counts.get(k)>=5)suggestion=i});
  requestAnimationFrame(()=>document.querySelectorAll('.fast').forEach((b,i)=>hold3(b,()=>editFast(i))));
- return `<section class="panel"><div class="section"><b>⚡ Spese rapide</b><button class="secondary" onclick="editFast()">＋ Aggiungi</button></div><div class="tiles">${a.map(([icon,name,n,cat,w],i)=>`<button class="fast" onclick="fast(${i})"><span>${esc(icon)}</span>${esc(name)}<b>${n?money(n):'Inserisci €'}</b><small>${esc(by(w)?.name||'Conto')}</small></button>`).join('')}</div><small>Un tocco registra il prezzo indicato. Tieni premuto per modificarlo.</small><details><summary>Personalizza prezzi e ordine</summary>${a.map((x,i)=>`<button class="secondary" onclick="editFast(${i})">${esc(x[1])}</button>`).join('')}</details>${suggestion<0?'':`<button class="secondary" onclick="editFast(-1,${suggestion})">Spesa frequente · aggiungi ${esc(data.transactions[suggestion].description)}</button>`}</section>`
+ return `<section class="panel"><div class="section"><b>⚡ Spese rapide</b><button class="secondary" onclick="editFast()">＋ Aggiungi</button></div><div class="tiles expenses31">${a.map(([icon,name,n,cat,w],i)=>`<button class="fast" onclick="fast(${i})"><span>${esc(icon)}</span>${esc(name)}<b>${n?money(n):'Inserisci €'}</b><small>${esc(by(w)?.name||'Conto')}</small></button>`).join('')}</div><small>Un tocco registra il prezzo indicato. Tieni premuto per modificarlo.</small><details><summary>Personalizza prezzi e ordine</summary>${a.map((x,i)=>`<button class="secondary" onclick="editFast(${i})">${esc(x[1])}</button>`).join('')}</details>${suggestion<0?'':`<button class="secondary" onclick="editFast(-1,${suggestion})">Spesa frequente · aggiungi ${esc(data.transactions[suggestion].description)}</button>`}</section>`
 }
 function spendOptions(w=''){return '<option value="">Conto principale</option>'+data.wallets.filter(a=>a.id!=='invest').map(a=>`<option value="${a.id}" ${w===a.id?'selected':''}>${esc(a.name)}</option>`).join('')}
 function editFast(i=-1,j=-1){
@@ -3501,7 +3444,7 @@ function saveFast(i,remove=false){
 }
 function expense3(name,n,cat,w){
  openTx();let form=document.querySelector('.modal form'),f=form.elements;
- f.desc.value=name;f.amount.value=n?n/100:'';f.wallet.value=w;f.category.value=cat||'Altro';return form
+ f.desc.value=name;f.amount.value=n?n/100:'';f.wallet.value=w;f.category.value=cat||'Altro';sync31();return form
 }
 function fast(i){
  let [icon,name,n,cat,w]=shortcuts()[i];if(w&&!by(w))return editFast(i);
@@ -3516,7 +3459,7 @@ function calc3(){
  el('impact').innerHTML=n<=0?'Inserisci un importo':w?.id==='fun'&&cash?'🔴 Saldo Svago insufficiente':`<b>${after < -r?'🔴 Impegni o versamenti scoperti':after<0?'🟠 Riserva intaccata':cash>left?'🟡 Oltre la quota di oggi':'🟢 Entro il piano'}</b>${w?row(esc(w.name),b,Math.max(0,b-n))+line('Dal conto',cash):''}${row('Margine fino allo stipendio',f,after)}${row('Media residua · oggi incluso',Math.floor(Math.max(0,f)/d),Math.floor(Math.max(0,after)/d))}${row('Riserva coperta',Math.min(r,Math.max(0,r+f)),Math.min(r,Math.max(0,r+after)))}<small>Prima di eventuali rettifiche del piano</small>`
 }
 function stamp(){let v=data.verify;return data.unresolved?'🟠 Differenza da verificare':!v?'Saldo da verificare':(span(v.d,today())>=7?'🟠 Verifica consigliata · ':span(v.d,today())>=3?'🟡 ':'🟢 ')+'Verificato il '+fmt(v.d)}
-function weekly(){return data.configured||data.transactions.length?((data.unresolved&&data.snooze!==today())||((!data.snooze||data.snooze<today())&&span(data.reviewed||data.samples[0]?.d||today(),today())>=7)?'<div class="actions"><button class="secondary" onclick="review3()">Verifica settimanale</button><button class="secondary" onclick="data.snooze=today();save();render()">Più tardi</button></div>':data.verify&&span(data.verify.d,today())>=3&&data.snooze!==today()?'<button class="secondary" onclick="verifyCash()">Verifica il saldo in 30 secondi</button>':''):''}
+
 function advice(note){
  let due=dues()[0],w=by('food');
  if(free()<totalPlan())return note;
@@ -3524,7 +3467,7 @@ function advice(note){
  if(late()||freeSpent(today())>Math.floor((free()-totalPlan()+freeSpent(today()))/days()))return note;
  if(w.target&&spent(w)>=ct(w.target)*.8)return 'Alimentari · utilizzato il '+Math.round(spent(w)*100/ct(w.target))+'% del budget';
  let saved=ct(config().aim)*7-freeSpent(plus(today(),-6));
- return span(start(),today())>=6&&saved>0?'Ultimi 7 giorni · '+money(saved)+' sotto l’obiettivo':note
+ return data.start&&span(start(),today())>=6&&saved>0?'Ultimi 7 giorni · '+money(saved)+' sotto l’obiettivo':note
 }
 function copies(){
  sheet('Versioni locali','<p>Prima di ripristinare, esporta i dati attuali. Queste copie recenti restano solo su questo dispositivo.</p>'+(snapList().map((s,i)=>{let x=JSON.parse(s);return `<button class="irow" onclick="recover3(${i})">#${i+1} · ${esc(x.samples?.at(-1)?.d||'')} · ${x.transactions.length} movimenti ›</button>`}).reverse().join('')||'Nessuna copia disponibile'))
@@ -3533,22 +3476,26 @@ async function recover3(i){let x=JSON.parse(snapList()[i]);if(!await ask('Ripris
 function verifyCash(){review3(false)}
 function review3(all=true){if(data.unresolved?.all)all=true;
  let ids=all?['cash',...data.wallets.filter(w=>w.id!=='invest').map(w=>w.id)]:['cash'];
- sheet(all?'Verifica settimanale':'Verifica saldo',`<p>Controlla su Revolut. Il conto principale esclude i pocket. Modifica solo i saldi diversi.</p>${Array.isArray(data.unresolved?.items)?'<b>Differenze in sospeso · ricontrolla i valori</b>'+data.unresolved.items.map(([k,n])=>line(esc(k==='cash'?'Conto principale':by(k)?.name||''),n)).join(''):''}<form id="review3" oninput="if(event.target.tagName==='INPUT')diff3()" onsubmit="event.preventDefault();align3(${all})">${ids.map(k=>`<label>${esc(account(k).name)} · ${money(account(k).value)}<input data-check="${k}" type="number" step=".01" ${k==='cash'?'':'min="0"'} required value="${account(k).value/100}"></label>`).join('')}<div id="diff3"></div><button class="primary wide">Conferma verifica</button></form>${all?`<button class="secondary wide" onclick="investments()">Investimenti · ${money(ct(by('invest').balance))} · aggiorna a parte ›</button>`:'<button class="secondary wide" onclick="review3()">Controlla anche i portafogli</button>'}`);diff3()
+ sheet(all?'Verifica settimanale':'Verifica saldo',`<p>${stamp()}<br>Confronta il saldo su Revolut, senza i pocket. Modifica solo i saldi diversi.</p>${Array.isArray(data.unresolved?.items)?'<b>Differenze in sospeso · ricontrolla i valori</b>'+data.unresolved.items.map(([k,n])=>line(esc(k==='cash'?'Conto principale':by(k)?.name||''),n)).join(''):''}<form id="review3" oninput="if(event.target.hasAttribute('data-check'))diff3()" onsubmit="event.preventDefault();align3(${all})">${ids.map(k=>`<label>${esc(account(k).name)} · ${money(account(k).value)}<input data-check="${k}" type="number" step=".01" ${k==='cash'?'':'min="0"'} required value="${account(k).value/100}"></label>`).join('')}<div id="diff3"></div><button class="primary wide">Conferma verifica</button></form>${all?`<button class="secondary wide" onclick="investments()">Investimenti · ${money(ct(by('invest').balance))} · aggiorna a parte ›</button>`:'<button class="secondary wide" onclick="review3()">Controlla anche i portafogli</button>'}`);diff3()
 }
 function differences(){return [...document.querySelectorAll('[data-check]')].map(e=>[e.dataset.check,ct(+e.value)-account(e.dataset.check).value]).filter(r=>r[1])}
-function diff3(){
- let a=differences(),p=a.find(x=>x[1]>0),m=a.find(x=>x[1]<0);
- el('diff3').innerHTML=a.length?`<p>Come vuoi gestire le differenze?</p>${a.map(([k,n],i)=>`${line(esc(account(k).name),n)}<select required id="why${i}"><option value="">Scegli il motivo</option>${n<0?'<option value="expense">Spese cumulative</option>':'<option value="income">Entrata da mantenere qui</option>'}${k!=='cash'?'<option value="adjust">Rettifica senza spesa</option>':''}</select><button class="secondary" onclick="expense3('',${-n},'Altro','${k==='cash'?'':k}')" type="button" ${n>0?'hidden':''}>Inserisci dettagli spesa</button>`).join('')}<p>Se hai spostato soldi, registra prima il trasferimento e ripeti la verifica. Controlla eventuali rate già addebitate.</p><button class="secondary" type="button" onclick="move('${m?.[0]||'cash'}','${p?.[0]||'food'}',${Math.abs(m?.[1]||p?.[1]||0)})">È un trasferimento</button><button type="button" class="secondary" onclick="defer3()">Più tardi</button>`:'<p>Saldi coincidenti</p>'
-}
+
 function defer3(){let e=document.querySelector('[data-check=cash]');data.snooze=today();if(!el('review3').querySelector('input:invalid')){data.unresolved={items:differences().map(([k,n])=>[k,n]),value:ct(+e.value),all:document.querySelectorAll("[data-check]").length>1,d:today()};done('Verifica in sospeso')}}
 async function align3(all){
  let a=differences(),reasons=a.map((_,i)=>el('why'+i).value);
+if(reasons.some(r=>!r))return inform('Indica il motivo per ogni differenza.');
+let ranges=a.map((_,i)=>reasons[i]==='expense'?range31(i):null);
+if(ranges.some(r=>r&&(!r[0]||!r[1]||r[0]>r[1]||r[1]>today()||span(...r)>365)))return inform('Controlla il periodo delle spese (massimo 366 giorni).');
  if(a.some(([k,n])=>!Number.isSafeInteger(n)||(k==='fun'&&n>funRoom())))return inform('Controlla gli importi. Per le vincite usa Nuova entrata.');
- if(a.length&&!await ask('Registrare '+a.length+' differenze? Il piano non verrà ridistribuito automaticamente.',undefined,'Aggiorna saldi','Registra'))return;
+ if(a.length&&!await ask(a.map(([k,n],i)=>account(k).name+' '+signed3(n)+(ranges[i]?' · '+fmt(ranges[i][0])+(ranges[i][1]!==ranges[i][0]?' – '+fmt(ranges[i][1]):''):'')).join(' / ')+'. Il piano non verrà ridistribuito automaticamente.',undefined,'Aggiorna saldi','Registra'))return;
  a.forEach(([k,n],i)=>{
  let w=by(k),type=reasons[i],adjustment=type==='adjust',t={id:uid(),type:adjustment?'value':type,amount:Math.abs(n)/100,description:adjustment?'Rettifica '+w.name:n<0?'Spese cumulative':'Entrata da verifica',category:adjustment?'Rettifica':n>0?'Altra entrata':k==='food'?'Alimentari':k==='fun'?'Svago':'Altro',date:today()};
  if(w){w.balance=(ct(w.balance)+n)/100;t.wallet=k;t.inside=type!=="expense";if(n<0)t.cash=0;if(adjustment)t.amount=w.balance;if(type==='income'){t.group=t.id;t.route='keep'}}
- data.transactions.push(t);if(w?.kind==='periodic'&&pending(w)>budget(w))amend(w,budget(w))
+ if(type==='refund'){t.type='income';t.category='Rimborso';t.description='Rimborso da verifica'}
+if(ranges[i]){
+let [a,b]=ranges[i],days=span(a,b)+1,amt=Math.abs(n);
+for(let j=0;j<days;j++){let v=Math.floor(amt/days)+(j<amt%days?1:0);if(v)data.transactions.push({...t,id:uid(),date:plus(a,j),amount:v/100,description:days>1?'Spese dimenticate · quota stimata':'Spese dimenticate'})}
+}else data.transactions.push(t);if(w?.kind==='periodic'&&pending(w)>budget(w))amend(w,budget(w))
  });
  data.verify={d:today(),diff:a.find(x=>x[0]==='cash')?.[1]||0};if(all)data.reviewed=today();delete data.unresolved;done('Saldi verificati')
 }
@@ -3557,7 +3504,7 @@ function tone(n){return n<0?'var(--red)':'var(--accent)'}
 function hero3(v,c){let n=v-c;return `<div class="investHero">Valore attuale<strong>${money(v)}</strong>Capitale netto ${money(c)}<br><b style="color:${tone(n)}">${signed3(n)} ${c>0?' ('+(100*n/c).toFixed(2).replace('.',',')+'%)':''}</b></div>`}
 function investments(){
  let v=ct(by('invest').balance),c=sum(data.subs,a=>a.capital);
- sheet('Investimenti',`${hero3(v,c)}<small>Ultima verifica · ${fmt(data.checked)}</small><div class="tiles"><button onclick="move('cash','pool')"><span>${glyph3(0)}</span>Versa</button><button onclick="move('pool','cash')"><span>${glyph3(1)}</span>Preleva</button><button onclick="move('pool',data.subs[1].id)"><span>${glyph3(2)}</span>Distribuisci</button></div>${data.subs.map((a,i)=>i||a.value||a.capital?`<button class="irow" onclick="sub3(${i})">${glyph3(i>=1&&i<=3?i+2:2)} ${esc(a.name)}<strong>${money(a.value)}<small style="color:${tone(a.value-a.capital)}">${signed3(a.value-a.capital)}</small></strong> ›</button>`:'').join('')}<button class="primary wide" onclick="marks3()">Aggiorna valori</button><details class="panel"><summary>Andamento e impostazioni</summary>${graph(data.samples,'v','c')}<p>Registra versamenti e prelievi prima di aggiornare i valori. Il risultato è la differenza dal capitale netto. La percentuale risente dei prelievi.</p><button class="secondary" onclick="newSub()">＋ Sottoconto</button><button class="secondary" onclick="splitUI()">Ripartizione versamenti</button></details>`)
+ sheet('Investimenti',`${hero3(v,c)}<small>Ultima verifica · ${fmt(data.checked)}</small><div class="tiles"><button onclick="move('cash','pool')"><span>${glyph3(0)}</span>Versa</button><button onclick="move('pool','cash')"><span>${glyph3(1)}</span>Preleva</button><button onclick="move('pool',data.subs[1].id)"><span>${glyph3(2)}</span>Distribuisci</button></div>${data.subs.map((a,i)=>i||a.value||a.capital?`<button class="irow" onclick="sub3(${i})">${glyph3(i>=1&&i<=3?i+2:2)} ${esc(a.name)}<strong>${money(a.value)}<small style="color:${tone(a.value-a.capital)}">${signed3(a.value-a.capital)} ${pct31(a.value-a.capital,a.capital)}</small></strong> ›</button>`:'').join('')}<button class="primary wide" onclick="marks3()">Aggiorna valori</button><details class="panel"><summary>Andamento e impostazioni</summary>${graph(data.samples,'v','c')}<p>Registra versamenti e prelievi prima di aggiornare i valori. Il risultato è la differenza dal capitale netto. La percentuale risente dei prelievi.</p><button class="secondary" onclick="newSub()">＋ Sottoconto</button><button class="secondary" onclick="splitUI()">Ripartizione versamenti</button></details>`)
 }
 function sub3(i){
  let a=data.subs[i],events=[],rows=new Map();
@@ -3565,13 +3512,16 @@ function sub3(i){
  let src=t.src||t.source||(t.back?t.wallet:'cash'),dst=t.dst||(t.back?'cash':t.wallet);
  let key=k=>k==='invest'?t.sub||'pool':k;
  if(!['transfer','income'].includes(t.type))continue;
- let n=(Number(key(dst)===a.id)-Number(key(src)===a.id))*ct(t.amount);if(n)events.push({d:t.date,n,title:n>0?'Versamento':'Prelievo',info:t.description})
+ let n=(Number(key(dst)===a.id)-Number(key(src)===a.id))*ct(t.amount);if(n)events.push({d:t.date,at:t.at31,n,title:n>0?'Versamento':'Prelievo',info:t.description})
  }
- for(let h of data.history.filter(h=>h.kind==='market'&&(h.sub?h.sub===a.id:h.name===a.name))){
- events.push({d:h.date,n:h.delta,title:'Aggiornamento',info:money(h.value-h.delta)+' → '+money(h.value)});rows.set(h.date,{d:h.date,v:h.value})
+ for(let h of data.history.filter(h=>h.kind==='market'&&(h.sub?h.sub===a.id:h.name===a.name||(!i&&h.name==='Da ripartire')))){
+ if(h.delta)events.push({d:h.date,at:h.at31,n:h.delta,title:(h.delta>0?'Guadagno ':'Perdita ')+pct31(h.delta,h.value-h.delta),info:money(h.value-h.delta)+' → '+money(h.value)});rows.set(h.date,{d:h.date,v:h.value,c:h.capital,change:(rows.get(h.date)?.change||0)+(h.delta||0)})
  }
  let list=[...rows.values()].sort((a,b)=>a.d.localeCompare(b.d));
- sheet(esc(a.name),`<button class="secondary" onclick="investments()">‹ Investimenti</button>${hero3(a.value,a.capital)}<small>Ultimo aggiornamento · ${list.length?fmt(list.at(-1).d):'Nessuna valutazione'}</small><div class="actions"><button class="primary" onclick="marks3(${i})">Aggiorna ${esc(a.name)}</button><button class="secondary" onclick="move('${a.id}','cash')">Sposta</button></div><section class="panel"><b>Valore nel tempo</b>${graph(list,'v').replace('Patrimonio','Valore')}</section><section class="panel"><b>Storico ${esc(a.name)}</b>${events.reverse().sort((a,b)=>b.d.localeCompare(a.d)).map(e=>`<div class="timeline"><small>${fmt(e.d)}</small>${line(e.title,e.n)}<small>${esc(e.info)}</small></div>`).join('')||'<p>Nessun movimento registrato.</p>'}</section>`)
+ sheet(esc(a.name),`<button class="secondary" onclick="investments()">‹ Investimenti</button>${hero3(a.value,a.capital)}<small>Ultimo aggiornamento · ${list.length?fmt(list.at(-1).d):'Nessuna valutazione'}</small><div class="actions"><button class="primary" onclick="marks3(${i})">Aggiorna ${esc(a.name)}</button><button class="secondary" onclick="move('${a.id}','cash')">Sposta</button></div><section class="panel"><b>Valore nel tempo</b><div id="chart31"></div></section><section class="panel"><b>Storico ${esc(a.name)}</b>${events.reverse().sort((a,b)=>b.d.localeCompare(a.d)||String(b.at||"").localeCompare(String(a.at||""))).map(e=>`<div class="timeline"><small>${fmt(e.d)} ${e.at&&Number.isFinite(Date.parse(e.at))?new Date(e.at).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):''}</small><div class="line">${esc(e.title)}<b style="color:${tone(e.n)}">${signed3(e.n)}</b></div><small>${esc(e.info)}</small></div>`).join('')||'<p>Nessun movimento registrato.</p>'}</section>`)
+let delta=0;
+for(let r of list){delta+=r.change;r.c??=r.v-delta}
+series31=list;chart31(0)
 }
 function marks3(i=-1){
  sheet('Aggiorna valori',`<form onsubmit="event.preventDefault();markValues()"><p>Inserisci il valore totale attuale su Revolut, inclusi guadagni o perdite.</p>${data.subs.map((a,j)=>i===j||i<0&&(j||a.value)?`<label>${esc(a.name)} (€)<input type="number" min="0" step=".01" required id="mark${j}" value="${a.value/100}"></label>`:'').join('')}<button class="primary wide">Salva valori</button></form>`)
@@ -3580,13 +3530,116 @@ function markValues(){
  let changes=data.subs.flatMap((a,i)=>el('mark'+i)?[[a,a.value,ct(+el('mark'+i).value)]]:[]);
  if(changes.some(x=>!Number.isSafeInteger(x[2])||x[2]<0))return inform('Controlla i valori');
  let delta=0;
- for(let [a,old,n] of changes){valueEntry(by('invest'),a.name,n,old);data.history.at(-1).sub=a.id;a.value=n;delta+=n-old}
+ for(let [a,old,n] of changes){valueEntry(by('invest'),a.name,n,old);Object.assign(data.history.at(-1),{sub:a.id,at31:new Date().toISOString(),capital:a.capital});a.value=n;delta+=n-old}
  if(changes.length>=data.subs.length-(data.subs[0].value?0:1)&&!data.subs.some((a,i)=>i&&!el('mark'+i)))data.checked=today();
  save();render();sheet('Valori aggiornati',`<div style="text-align:center;font-size:32px;color:var(--accent)">✓</div><small> ${fmt(today())}</small><section class="panel"><b>Prima e dopo</b>${changes.map(([a,x,y])=>`<div class="irow"><div>${esc(a.name)}<small>${money(x)} → ${money(y)}</small></div><strong style="color:${tone(y-x)}">${signed3(y-x)}</strong></div>`).join('')}${line('Variazione totale',delta)}${line('Nuovo totale',ct(by('invest').balance))}</section><button class="primary wide" onclick="investments()">Fatto</button>`)
 }
 function glyph3(i){
  let path=['M12 3v12m-5-5 5 5 5-5M4 14v6h16v-6','M12 16V4m-5 5 5-5 5 5M4 14v6h16v-6','M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5','M4 20V10m6 10V4m6 16v-7m5 7H2','M3 7a7 3 0 1 0 14 0 7 3 0 1 0-14 0v9c0 4 14 4 14 0V7M3 12c0 4 14 4 14 0','M3 18l7-8 4 4 7-10m-7 0h7v7'][i];
  return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'
+}
+
+function sync31(){
+ let w=document.querySelector('.modal select[name=wallet]');if(!w)return;
+ document.querySelectorAll('[data-wallet]').forEach(b=>b.setAttribute('aria-pressed',w.value===b.dataset.wallet))
+}
+function summary31(){
+ let f=free()-totalPlan(),safe=Math.max(f,0),d=days(),out=freeSpent(today()),rate=Math.floor(Math.max(0,f+out)/d);
+ return {f,safe,d,out,rate,left:Math.max(0,rate-out),week:Math.max(0,Math.floor((safe+out)*Math.min(d,7)/d)-out)}
+}
+function tasks31(){
+ let now=today(),a=[],next=dues()[0],first=data.samples[0]?.d||now;
+ if(late())a.push(['Stipendio atteso · controlla l’accredito','income31()']);
+ if(next&&next.due<=plus(now,3))a.push([(next.due<now?'Scadenza arretrata · ':'In scadenza · ')+next.name,"agenda('"+month(next.due)+"')"]);
+ let hint=advice('');if(hint&&(!next||next.due>plus(now,3)))a.push([hint,hint.startsWith('Alimentari')?"detail('food')":"showBalance()"]);
+ if(totalPlan())a.push(['Organizza i tuoi soldi',"go('plan')"]);
+ if(data.unresolved||span(data.reviewed||first,now)>=7||data.verify&&span(data.verify.d,now)>=3)a.push(['Controlla i saldi','review3()']);
+ if(span(localStorage[key()+'export']||first,now)>=7)a.push(['Esporta il backup','closeModal();backup()']);
+ if(data.subs.some(a=>a.value)&&span(data.checked,now)>=7)a.push(['Aggiorna gli investimenti','investments()']);
+ return a
+}
+function inbox31(){sheet('Promemoria',tasks31().map(([l,action])=>`<button class="irow" onclick="${action}">${esc(l)} <strong>›</strong></button>`).join('')||'<p>Sei in pari.</p>')}
+function income31(){openTx('income');document.querySelector('.modal [name=desc]').value='Stipendio'}
+function salary31(){return '<button class="secondary wide" onclick="income31()">Stipendio atteso · Hai ricevuto l’accredito?</button>'}
+function homeView(){
+ let {f,safe,d,out,rate,left}=summary31(),due=dues()[0],init=!data.configured&&!data.transactions.length&&!data.recurring.length&&!totalWallet()&&!data.profile.initial;
+ let note=f<0?'Mancano '+money(-f)+' per riserva e impegni':due&&due.due<today()?'Controlla le scadenze arretrate':out>rate?'Quota di oggi superata di '+money(out-rate):totalPlan()?'Organizza i tuoi soldi':due?'Scadenze coperte':'Controlla le scadenze';
+ return `<h1>Ciao, ${esc(data.profile.name||'Angelo')}</h1>
+ ${init?'<button class="primary wide" onclick="setup()">Configura Revolut</button>':''}
+ <section class="bank ${localStorage.card23==='plain'?'plain':''}">
+ <button onclick="showBalance()">Disponibili fino al ${date(nextPay()).toLocaleDateString('it-IT',{day:'numeric',month:'long'})}<span>›</span><strong>${money(safe)}</strong></button>
+ <div class="ex31">${f<0?'Attenzione · impegni da coprire':'✓ Riserva e impegni già considerati'}</div>
+ <button class="balance31" onclick="verifyCash()">Saldo Revolut · ${money(cashNow())}　›</button></section>
+ ${late()?salary31():''}
+ <section class="panel budget"><button class="ring" onclick="whatIf()" style="--pct:${rate?100*left/rate:0}%;--color:${left<rate*.25?'#ba7737':'#118258'}"><div>Oggi puoi spendere<strong>${money(left)}</strong>${out?'<small>Spesi '+money(out)+'</small>':''}</div></button>
+ <button class="secondary wide" onclick="whatIf()">Posso permettermelo?</button></section>
+ <button class="irow" onclick="showBalance()">Come si calcola?<strong>›</strong></button>
+ <button class="insight ${f<0||out>rate?'red':''}" onclick="${f<0||out>rate?'showBalance()':due&&due.due<today()?"agenda('"+month(due.due)+"')":totalPlan()?"go('plan')":"agenda()"}">${ico('star')}${esc(note)}</button>
+ <details class="panel"><summary>Scadenze</summary>${calendar(3)}</details>
+ <details class="panel"><summary>Spese e patrimonio</summary>${line('Spese libere dal '+fmt(start()),freeSpent(start()))}${line('Da lunedì',freeSpent(plus(today(),-((date(today()).getDay()+6)%7))))}${family()}${line('Portafogli',totalWallet())}${line('Patrimonio',cashNow()+totalWallet())}${graph(data.samples,'p')}<button class="secondary" onclick="summary()">Riepiloghi</button></details>`
+}
+function breakdown(){
+ let groups=new Map();
+ for(let r of dues()){
+ let key=r.due<today()?'Arretrati':r.due<=plus(today(),3)?'Entro 3 giorni':date(r.due).toLocaleDateString('it-IT',{month:'long',year:'numeric'});
+ if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r)
+ }
+ let f=free()-totalPlan();
+ return `<details class="panel"><summary>Come si calcola?</summary>${line('Saldo Revolut',cashNow())}
+ ${[...groups].map(([l,rs])=>`<details class="dues31"><summary>${l} · ${money(-sum(rs,r=>ct(r.amount)))}</summary>${rs.map(r=>line(esc(r.name)+' · '+fmt(r.due),-ct(r.amount))).join('')}</details>`).join('')}
+ ${line('Riserva',-ct(data.profile.cashBuffer))}${totalPlan()?line('Da spostare',-totalPlan()):''}<hr>${line(f<0?'Da coprire':'Disponibili',Math.abs(f))}
+ <button class="secondary" onclick="agenda('${month(dues()[0]?.due||today())}')">Gestisci scadenze</button></details>`
+}
+function showBalance(){
+ let {safe,d,week,out,rate,left}=summary31();
+ sheet('Il budget di oggi',breakdown().replace('<details','<details open')+`<section class="panel">${line('Quota di oggi',rate)}${line('Già spesi oggi',out)}${line('Puoi spendere ancora',left)}<small>La quota divide il margine prima delle spese libere di oggi per ${d} ${d===1?'giorno':'giorni'}. Arrotondiamo per difetto.</small>${line('Entro '+Math.min(d,7)+' giorni',week)}<small>Include oggi e fa parte dei ${money(safe)} disponibili fino allo stipendio.</small></section><p>Il saldo Revolut esclude i portafogli e riflette i pagamenti registrati. Le rate ancora da pagare riducono già la disponibilità.</p><small>${stamp()}</small><button class="secondary" onclick="verifyCash()">Verifica saldo</button>`)
+}
+function walletView(){
+ let spending=w=>['fun','periodic'].includes(w.kind);
+ function list(test){return data.wallets.filter(test).map(w=>`<button class="irow" onclick="detail('${w.id}')"><span class="badge31">${ico(w.id==='invest'?'plan':w.id==='emergency'?'star':'wallets')}</span>${esc(w.name)}<strong>${euro(w.balance)}</strong>›</button>`).join('')}
+ return `<h1>Portafogli</h1><div class="actions"><button class="primary" onclick="move()">Sposta denaro</button><button class="secondary" onclick="openWallet()">＋ Crea</button></div><h2>Spese</h2>${list(spending)}<h2>Risparmi</h2>${list(w=>!spending(w))}<details class="panel"><summary>Totale e obiettivi</summary>${line('Totale',totalWallet())}${cards(data.wallets)}</details>`
+}
+function diff3(){
+ let old=new Map([...document.querySelectorAll('#diff3 [data-k31]')].map(e=>[e.dataset.k31,[...e.querySelectorAll('input,select')].map(x=>x.value)]));
+let a=differences(),p=a.find(x=>x[1]>0),m=a.find(x=>x[1]<0),y=plus(today(),-1);
+ let action=(l,fn)=>`<button class="secondary wide" type="button" onclick="${fn}">${esc(l)}</button>`;
+ el('diff3').innerHTML=a.length?a.map(([k,n],i)=>{
+ let choice=(l,v)=>action(l,`reason31(${i},'${v}',this)`);
+ let matches=k==='cash'&&n<0?data.recurring.filter(r=>r.active&&ct(r.amount)===-n&&r.due<=nextPay()):[];
+ return `<section class="panel" data-k31="${k}:${n}">${line(esc(account(k).name),n)}<b>${n<0?'Dove sono andati?':'Da dove arrivano?'}</b>
+ ${matches.map(r=>action('Possibile pagamento · '+r.name+' del '+fmt(r.due),`pay('${r.id}','${r.due}')`)).join('')}
+ <input id="why${i}" type="hidden"><div id="options${i}">${n<0?choice('Spese dimenticate','expense'):choice('Entrata da lasciare qui','income')+choice('Rimborso ricevuto','refund')}${k!=='cash'?choice('Correggi saldo senza spesa','adjust'):''}</div>
+ ${n<0?`<div id="when${i}" hidden><label>Quando hai speso?<select id="dateMode${i}" onchange="period31(${i})"><option value="now">Oggi</option><option value="y">Ieri</option>${data.verify?.d<today()?'<option value="since">Dall’ultima verifica a ieri</option>':''}<option value="range">Periodo personalizzato</option></select></label><div hidden id="custom${i}"><label>Dal<input id="first${i}" type="date" max="${today()}" value="${y}"></label><label>Al<input id="last${i}" type="date" max="${today()}" value="${y}"></label></div><small>Su più giorni dividiamo la cifra in quote stimate. Se includi oggi, la quota odierna incide sul budget.</small></div>${action('Inserisci i dettagli della spesa',`expense3('',${-n},'Altro','${k==='cash'?'':k}')`)}${k==='cash'?action('Ho pagato una scadenza',`agenda('${month(dues()[0]?.due||today())}')`):''}`:action('Specifica entrata o stipendio',`openTx('income');document.querySelector('.modal [name=amount]').value=${n/100}`)}
+ ${action(n<0?'Ho spostato dei soldi':'Ho ricevuto un trasferimento',`move('${n<0?k:m?.[0]||(k==='cash'?'food':'cash')}','${n>0?k:p?.[0]||(k==='cash'?'food':'cash')}',${Math.abs(n)})`)}
+ </section>`
+ }).join('')+'<small>Per rate, dettagli o trasferimenti registra il movimento, poi ricontrolla i saldi. Conferma qui solo le differenze residue.</small>'+action('Verifica più tardi','defer3()'):'<p>Saldi coincidenti</p>'
+document.querySelectorAll('#diff3 [data-k31]').forEach((e,i)=>{
+let prev=old.get(e.dataset.k31);if(!prev)return;
+e.querySelectorAll('input,select').forEach((x,j)=>x.value=prev[j]);
+if(prev[0]){let b=el('options'+i).querySelector('button[onclick*="'+prev[0]+'"]');if(b)reason31(i,prev[0],b)}
+if(el('dateMode'+i))period31(i)
+})
+}
+function reason31(i,v,b){
+ el('why'+i).value=v;
+ el('options'+i).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ if(el('when'+i))el('when'+i).hidden=v!=='expense'
+}
+function period31(i){el('custom'+i).hidden=el('dateMode'+i).value!=='range'}
+function range31(i){
+ let m=el('dateMode'+i).value,y=plus(today(),-1);
+ return m==='range'?[el('first'+i).value,el('last'+i).value]:m==='since'?[data.verify.d,y]:m==='y'?[y,y]:[today(),today()]
+}
+function pct31(n,c){return c>0?'('+ (n>0?'+':'')+(100*n/c).toFixed(2).replace('.',',')+'%)':''}
+let series31=[];
+function chart31(days){
+ let last=series31.at(-1),a=series31.filter(r=>!days||span(r.d,last.d)<days),box=el('chart31');
+ box.innerHTML='<div class="range31">'+[7,30,90,365,0].map((n,i)=>`<button class="${days===n?'primary':'secondary'}" onclick="chart31(${n})">${['7 g','30 g','90 g','1 anno','Tutto'][i]}</button>`).join('')+'</div>';
+ if(a.length<2){box.innerHTML+='<small>Servono due giorni di valutazioni nel periodo selezionato.</small>';return}
+ let first=a[0],lo=Math.min(...a.flatMap(r=>[r.c,r.v])),hi=Math.max(...a.flatMap(r=>[r.c,r.v])),x=r=>82+234*span(first.d,r.d)/span(first.d,last.d),y=v=>12+108*(hi-v)/(hi-lo||1);
+ let path=(k,c,dash)=>`<polyline fill="none" stroke="${c}" stroke-dasharray="${dash}" stroke-width="2.6" points="${a.map(r=>x(r)+','+y(r[k])).join(' ')}"/>`;
+ box.innerHTML+=`<svg viewBox="0 0 325 136" width="100%"><g fill="currentColor" font-size="11"><text y="16">${money(hi)}</text><text y="123">${money(lo)}</text></g>${path('v','#178663','none')}${path('c','#c49236','5 3')}${a.map((r,i)=>`<circle cx="${x(r)}" cy="${y(r.v)}" r="4" fill="#178663" onclick="this.closest('section').querySelector('input').value=${i};this.closest('section').querySelector('input').oninput()"/>`).join('')}</svg><small>Verde · valore　 Oro · capitale netto</small><input type="range" aria-label="Giorno" min="0" max="${a.length-1}" value="${a.length-1}"><div id="point31"></div>${line('Risultato tra le due date',last.v-last.c-first.v+first.c)}<small>${fmt(first.d)} – ${fmt(last.d)}</small>`;
+ let slider=box.querySelector('input');slider.oninput=()=>{let r=a[+slider.value];el('point31').innerHTML=fmt(r.d)+line('Valore',r.v)+line('Capitale netto',r.c)};slider.oninput()
 }
 
 setInterval(refresh, 30000);
